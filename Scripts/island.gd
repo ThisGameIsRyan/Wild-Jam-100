@@ -22,8 +22,3 @@ func _ready():
 			point.add_child(resource)
 	else:
 		print("JSON parse error: ", json.get_error_message())
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass

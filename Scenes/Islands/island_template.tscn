@@ -14,6 +14,15 @@ albedo_texture = ExtResource("2_lex73")
 material = SubResource("StandardMaterial3D_8od7v")
 size = Vector2(10, 10)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lex73"]
+
+[sub_resource type="Sky" id="Sky_qc4db"]
+sky_material = SubResource("ProceduralSkyMaterial_lex73")
+
+[sub_resource type="Environment" id="Environment_8f4h4"]
+background_mode = 2
+sky = SubResource("Sky_qc4db")
+
 [node name="IslandTemplate" type="Node3D" unique_id=1984904066]
 script = ExtResource("1_i8d7i")
 
@@ -38,3 +47,10 @@ shape = SubResource("BoxShape3D_l1ui6")
 mesh = SubResource("PlaneMesh_b53ye")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1199926897]
+transform = Transform3D(0.89100647, -0.25714305, 0.37414545, 0, 0.8241261, 0.5664062, -0.4539905, -0.50467163, 0.73430175, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1871883421]
+environment = SubResource("Environment_8f4h4")
