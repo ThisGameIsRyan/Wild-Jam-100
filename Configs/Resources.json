@@ -7,16 +7,18 @@
 		],
 		"max_hp": 4,
 		"tool_type": "axe",
-		"sprite": "uid://butqy3ronlts4"
+		"sprite": "uid://butqy3ronlts4",
+		"item_type": "wood"
 	},
 	{
-		"name": "stone",
+		"name": "rock",
 		"drop_count_range": [
 			0,
 			3
 		],
 		"max_hp": 6,
 		"tool_type": "pickaxe",
-		"sprite": "res://Assets/Temp/beerevil.png"
+		"sprite": "res://Assets/Temp/beerevil.png",
+		"item_type": "stone"
 	}
 ]

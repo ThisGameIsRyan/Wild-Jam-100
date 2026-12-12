@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/player_controller.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
-[ext_resource type="PackedScene" uid="uid://bvaod4fhp2ois" path="res://Scenes/shadow.tscn" id="3_6t5aa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
 radius = 0.2
@@ -25,15 +24,14 @@ shape = SubResource("CapsuleShape3D_87osi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24334942, 0)
 layers = 1024
 billboard = 2
+shaded = true
 double_sided = false
+alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("1_v0iea")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1195735215]
 fov = 42.0
-
-[node name="Shadow" parent="." unique_id=166157192 instance=ExtResource("3_6t5aa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1709487448]
 
