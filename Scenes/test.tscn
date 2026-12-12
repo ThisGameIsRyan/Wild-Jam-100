@@ -55,3 +55,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4146616, 0, -2.2224746)
 shape = SubResource("BoxShape3D_8od7v")
 
 [node name="ResourceNodeTemplate" parent="." unique_id=150546462 instance=ExtResource("3_qc4db")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.782445, 0, 0)

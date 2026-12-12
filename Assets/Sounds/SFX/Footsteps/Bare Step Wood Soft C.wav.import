@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bm0xv82y8rq81"
+path="res://.godot/imported/Bare Step Wood Soft C.wav-519d4fea391224efcd7ff29223306eae.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Soft C.wav"
+dest_files=["res://.godot/imported/Bare Step Wood Soft C.wav-519d4fea391224efcd7ff29223306eae.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

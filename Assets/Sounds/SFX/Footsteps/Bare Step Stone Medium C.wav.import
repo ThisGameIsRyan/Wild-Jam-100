@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfdwi1uhxr4o3"
+path="res://.godot/imported/Bare Step Stone Medium C.wav-696b9ab922914ea72032d4aba0763a0b.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Stone Medium C.wav"
+dest_files=["res://.godot/imported/Bare Step Stone Medium C.wav-696b9ab922914ea72032d4aba0763a0b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

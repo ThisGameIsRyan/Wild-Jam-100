@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bltlum752aovh"
+path="res://.godot/imported/Bare Step Grass Hard B.wav-f71bdc06262cb6e2ee71acdc797d5b07.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Hard B.wav"
+dest_files=["res://.godot/imported/Bare Step Grass Hard B.wav-f71bdc06262cb6e2ee71acdc797d5b07.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

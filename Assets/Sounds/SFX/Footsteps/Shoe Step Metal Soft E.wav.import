@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://kdrsxeam6n1k"
+path="res://.godot/imported/Shoe Step Metal Soft E.wav-0dfeca738ed926011ad4c0e8ab91b8bb.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Metal Soft E.wav"
+dest_files=["res://.godot/imported/Shoe Step Metal Soft E.wav-0dfeca738ed926011ad4c0e8ab91b8bb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

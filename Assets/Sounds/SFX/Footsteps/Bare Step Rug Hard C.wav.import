@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxyjj6hfmmbre"
+path="res://.godot/imported/Bare Step Rug Hard C.wav-d11731a0a0dae23e0207dc25cac0efc1.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Rug Hard C.wav"
+dest_files=["res://.godot/imported/Bare Step Rug Hard C.wav-d11731a0a0dae23e0207dc25cac0efc1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

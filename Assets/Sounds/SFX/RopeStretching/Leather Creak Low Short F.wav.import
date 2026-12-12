@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0svo48y6w65c"
+path="res://.godot/imported/Leather Creak Low Short F.wav-16563810267389321f91448b23db115d.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/RopeStretching/Leather Creak Low Short F.wav"
+dest_files=["res://.godot/imported/Leather Creak Low Short F.wav-16563810267389321f91448b23db115d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

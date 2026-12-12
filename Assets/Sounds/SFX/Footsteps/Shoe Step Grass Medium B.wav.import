@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d4kquhu8u7aph"
+path="res://.godot/imported/Shoe Step Grass Medium B.wav-2f905dd1cd2ddd98ae9c980813397765.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Grass Medium B.wav"
+dest_files=["res://.godot/imported/Shoe Step Grass Medium B.wav-2f905dd1cd2ddd98ae9c980813397765.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

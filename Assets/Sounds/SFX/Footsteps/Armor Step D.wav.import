@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dp3cq8td2d5kb"
+path="res://.godot/imported/Armor Step D.wav-ecac63c4bbaa3ca9687cfc965e8b581c.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Armor Step D.wav"
+dest_files=["res://.godot/imported/Armor Step D.wav-ecac63c4bbaa3ca9687cfc965e8b581c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

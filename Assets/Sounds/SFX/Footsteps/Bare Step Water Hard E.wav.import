@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://6s4rx86i4k3e"
+path="res://.godot/imported/Bare Step Water Hard E.wav-4aec0961117de6a6529ec43ad5d182b0.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Water Hard E.wav"
+dest_files=["res://.godot/imported/Bare Step Water Hard E.wav-4aec0961117de6a6529ec43ad5d182b0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

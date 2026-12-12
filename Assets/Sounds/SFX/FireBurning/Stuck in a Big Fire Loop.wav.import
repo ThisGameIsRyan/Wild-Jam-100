@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ja4xkbihmnw"
+path="res://.godot/imported/Stuck in a Big Fire Loop.wav-1d2a0edbf604ebb40462c0e22a4ec44f.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/FireBurning/Stuck in a Big Fire Loop.wav"
+dest_files=["res://.godot/imported/Stuck in a Big Fire Loop.wav-1d2a0edbf604ebb40462c0e22a4ec44f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

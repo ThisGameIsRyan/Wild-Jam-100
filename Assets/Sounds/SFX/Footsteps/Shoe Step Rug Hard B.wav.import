@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://duc8s7xgx7sag"
+path="res://.godot/imported/Shoe Step Rug Hard B.wav-5ba806838c7855b3568953af903de725.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Rug Hard B.wav"
+dest_files=["res://.godot/imported/Shoe Step Rug Hard B.wav-5ba806838c7855b3568953af903de725.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c6j3hhaoltd12"
+path="res://.godot/imported/FlushWhoosh2 WHO02_91_2.wav-17ec6ae3eef10c2c8923a983a1bcd576.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Whooshes/FlushWhoosh2 WHO02_91_2.wav"
+dest_files=["res://.godot/imported/FlushWhoosh2 WHO02_91_2.wav-17ec6ae3eef10c2c8923a983a1bcd576.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

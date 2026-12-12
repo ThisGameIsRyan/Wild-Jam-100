@@ -1,12 +1,12 @@
 [
-    {
-        "name": "tree",
-        "drop_count_range": [
-            3,
-            5
-        ],
-        "max_hp": 4,
-        "tool_type": "axe",
-        "sprite": "uid://butqy3ronlts4"
-    }
+	{
+		"name": "tree",
+		"drop_count_range": [
+			3,
+			5
+		],
+		"max_hp": 4,
+		"tool_type": "axe",
+		"sprite": "uid://butqy3ronlts4"
+	}
 ]

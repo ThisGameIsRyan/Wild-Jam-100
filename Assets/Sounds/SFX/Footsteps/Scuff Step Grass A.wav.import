@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dr8q6oo7mflgy"
+path="res://.godot/imported/Scuff Step Grass A.wav-8bd240a687bab38d09511cf93312cf8b.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Scuff Step Grass A.wav"
+dest_files=["res://.godot/imported/Scuff Step Grass A.wav-8bd240a687bab38d09511cf93312cf8b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

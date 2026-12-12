@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bxby7y63gqrv8"
+path="res://.godot/imported/Bare Step Metal Soft C.wav-200f73bcab4b485e2c795067bd38357a.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Metal Soft C.wav"
+dest_files=["res://.godot/imported/Bare Step Metal Soft C.wav-200f73bcab4b485e2c795067bd38357a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

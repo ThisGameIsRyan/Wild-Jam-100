@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cwftyumiko58i"
+path="res://.godot/imported/Land Step Gravel A.wav-49afe9c0013fd3494ca6f520eca2fcc3.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Land Step Gravel A.wav"
+dest_files=["res://.godot/imported/Land Step Gravel A.wav-49afe9c0013fd3494ca6f520eca2fcc3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

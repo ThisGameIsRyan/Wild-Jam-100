@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bj8q4g21d5wng"
+path="res://.godot/imported/Bare Step Sand Medium E.wav-26c33a09293132d3db03cd13c168ba28.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Sand Medium E.wav"
+dest_files=["res://.godot/imported/Bare Step Sand Medium E.wav-26c33a09293132d3db03cd13c168ba28.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

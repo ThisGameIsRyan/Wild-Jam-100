@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bt2ncamaf788x"
+path="res://.godot/imported/Shoe Step Snow Medium B.wav-4022d27348e2d826e3b43fae80917392.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Snow Medium B.wav"
+dest_files=["res://.godot/imported/Shoe Step Snow Medium B.wav-4022d27348e2d826e3b43fae80917392.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

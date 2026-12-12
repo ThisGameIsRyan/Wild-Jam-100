@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://duw6rkfca75bi"
+path="res://.godot/imported/Jump Step Wood B.wav-da34f9374f38a16fa0fb47bd078d1c08.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Jump Step Wood B.wav"
+dest_files=["res://.godot/imported/Jump Step Wood B.wav-da34f9374f38a16fa0fb47bd078d1c08.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
