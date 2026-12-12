@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://by4d1crftq4kh"]
 
 [ext_resource type="Texture2D" uid="uid://butqy3ronlts4" path="res://Assets/Temp/beer.png" id="1_214wv"]
-[ext_resource type="PackedScene" uid="uid://bvaod4fhp2ois" path="res://Scenes/shadow.tscn" id="2_f3uvm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3uvm"]
 radius = 0.3
@@ -12,13 +11,11 @@ height = 1.2504883
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2107785219]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.48079225, 0)
 billboard = 2
+shaded = true
 double_sided = false
+alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("1_214wv")
-
-[node name="Shadow" parent="." unique_id=166157192 instance=ExtResource("2_f3uvm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-shadow_size = 0.8
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1369799634]
 collision_layer = 2
