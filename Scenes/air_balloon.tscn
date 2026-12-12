@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bh13ucs33hvtk"]
+
+[ext_resource type="Script" uid="uid://b6tevrbk3um23" path="res://Scripts/air_balloon.gd" id="1_ksahd"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_6a3i2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
+
+[sub_resource type="Sky" id="Sky_6a3i2"]
+sky_material = SubResource("ProceduralSkyMaterial_ksahd")
+
+[sub_resource type="Environment" id="Environment_t7nd6"]
+background_mode = 2
+sky = SubResource("Sky_6a3i2")
+
+[node name="AirBalloon" type="Node3D" unique_id=1646913794]
+script = ExtResource("1_ksahd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=469891897]
+transform = Transform3D(0.8910065, -0.25714308, 0.37414548, 0, 0.82412624, 0.56640625, -0.45399052, -0.5046717, 0.7343018, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
+environment = SubResource("Environment_t7nd6")
+
+[node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
