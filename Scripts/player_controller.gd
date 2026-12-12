@@ -44,4 +44,4 @@ func _input(event):
 		camera.rotation.x = lerp(CAMERA_START_ANGLE_X - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_X + CAMERA_ANGLE_RANGE, relatve_mouse_position.y)
 		camera.rotation.y = lerp(CAMERA_START_ANGLE_Y - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_Y + CAMERA_ANGLE_RANGE, relatve_mouse_position.x)
 		
-		print("Mouse Motion at: ", event.position / viewport_size)
+		# print("Mouse Motion at: ", event.position / viewport_size)

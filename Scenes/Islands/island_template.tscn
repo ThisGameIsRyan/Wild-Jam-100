@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://dl0ec3vdfcj8f"]
 
-[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_xfxh1"]
+[ext_resource type="Script" uid="uid://cullkaosw7h1" path="res://Scripts/island.gd" id="1_i8d7i"]
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="2_lex73"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="3_lex73"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l1ui6"]
 size = Vector3(10, 1, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8od7v"]
-albedo_texture = ExtResource("1_xfxh1")
+albedo_texture = ExtResource("2_lex73")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_b53ye"]
 material = SubResource("StandardMaterial3D_8od7v")
 size = Vector2(10, 10)
 
 [node name="IslandTemplate" type="Node3D" unique_id=1984904066]
+script = ExtResource("1_i8d7i")
 
 [node name="ResourceSpawns" type="Node3D" parent="." unique_id=841291245]
 
@@ -33,3 +36,5 @@ shape = SubResource("BoxShape3D_l1ui6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1046480167]
 mesh = SubResource("PlaneMesh_b53ye")
+
+[node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
