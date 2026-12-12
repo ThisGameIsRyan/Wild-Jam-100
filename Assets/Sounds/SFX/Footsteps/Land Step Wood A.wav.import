@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c5eb1ggnh2sbn"
+path="res://.godot/imported/Land Step Wood A.wav-9c99bb1001e0edb244bbe649e7f279c4.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Land Step Wood A.wav"
+dest_files=["res://.godot/imported/Land Step Wood A.wav-9c99bb1001e0edb244bbe649e7f279c4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cyopg6c5bdhex"
+path="res://.godot/imported/SciFiSpaceShip 6038_32.wav-d4de6be0762360498d3978caaa9529bf.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Whooshes/SciFiSpaceShip 6038_32.wav"
+dest_files=["res://.godot/imported/SciFiSpaceShip 6038_32.wav-d4de6be0762360498d3978caaa9529bf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

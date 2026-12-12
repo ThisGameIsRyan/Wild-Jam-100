@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://u5cowf4t85rq"
+path="res://.godot/imported/Bare Step Grass Medium A.wav-3c684b7d0714e3c01a6c17f6aa189093.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Medium A.wav"
+dest_files=["res://.godot/imported/Bare Step Grass Medium A.wav-3c684b7d0714e3c01a6c17f6aa189093.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

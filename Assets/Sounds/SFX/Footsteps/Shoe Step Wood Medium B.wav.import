@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ckvyf88o7f3t7"
+path="res://.godot/imported/Shoe Step Wood Medium B.wav-a1d857787b0ce32a0b2d3d01b89be70b.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Wood Medium B.wav"
+dest_files=["res://.godot/imported/Shoe Step Wood Medium B.wav-a1d857787b0ce32a0b2d3d01b89be70b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

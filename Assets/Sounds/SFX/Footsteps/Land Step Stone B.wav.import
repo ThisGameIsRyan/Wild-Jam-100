@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjd81htobmuc4"
+path="res://.godot/imported/Land Step Stone B.wav-ae59be4e21a0010bc8856e786dd14ee8.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Land Step Stone B.wav"
+dest_files=["res://.godot/imported/Land Step Stone B.wav-ae59be4e21a0010bc8856e786dd14ee8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b6vntstpr8ebn"
+path="res://.godot/imported/Shoe Step Rug Soft D.wav-52fec829f8a7931b1ca27be087fc3e28.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Rug Soft D.wav"
+dest_files=["res://.godot/imported/Shoe Step Rug Soft D.wav-52fec829f8a7931b1ca27be087fc3e28.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

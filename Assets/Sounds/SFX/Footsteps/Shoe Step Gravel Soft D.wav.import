@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ftln64ysm144"
+path="res://.godot/imported/Shoe Step Gravel Soft D.wav-976e6912b9f281c308044272606cad4c.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Gravel Soft D.wav"
+dest_files=["res://.godot/imported/Shoe Step Gravel Soft D.wav-976e6912b9f281c308044272606cad4c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b0j57mlb7au0w"
+path="res://.godot/imported/Jump Step Water A.wav-4fcf1a66ca597e58af32153d57cd4fbf.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Jump Step Water A.wav"
+dest_files=["res://.godot/imported/Jump Step Water A.wav-4fcf1a66ca597e58af32153d57cd4fbf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

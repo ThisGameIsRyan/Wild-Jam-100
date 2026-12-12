@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ci0xhoetnauhv"
+path="res://.godot/imported/Shoe Step Stone Hard C.wav-a8285b10d622c943a55c7c4c4ddb803b.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Shoe Step Stone Hard C.wav"
+dest_files=["res://.godot/imported/Shoe Step Stone Hard C.wav-a8285b10d622c943a55c7c4c4ddb803b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

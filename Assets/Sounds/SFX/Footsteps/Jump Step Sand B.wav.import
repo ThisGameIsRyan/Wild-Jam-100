@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cseobfrs3pmr7"
+path="res://.godot/imported/Jump Step Sand B.wav-15b59755b61e1e3c720269366d632228.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/SFX/Footsteps/Jump Step Sand B.wav"
+dest_files=["res://.godot/imported/Jump Step Sand B.wav-15b59755b61e1e3c720269366d632228.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
