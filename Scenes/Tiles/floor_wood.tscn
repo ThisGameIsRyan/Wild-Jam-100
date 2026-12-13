@@ -1,3 +1,24 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:49a594e123babdc4ef1e8caa9cfedf45df131b66357073264370e8be23c65475
-size 1014
+[gd_scene format=3 uid="uid://xri6300nrou2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wxe08"]
+load_path = "res://.godot/imported/placeholder.png-3ee1ae30d17ac79b6d51565c698f54df.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ki401"]
+albedo_color = Color(0.8086326, 0.5474539, 0.322199, 1)
+albedo_texture = SubResource("CompressedTexture2D_wxe08")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_efslx"]
+material = SubResource("StandardMaterial3D_ki401")
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="HeightMapShape3D" id="HeightMapShape3D_wxe08"]
+
+[node name="FloorWood" type="MeshInstance3D" unique_id=639028578]
+mesh = SubResource("BoxMesh_efslx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1133161103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1382720859]
+shape = SubResource("HeightMapShape3D_wxe08")
