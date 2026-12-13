@@ -51,7 +51,7 @@ _subresources={
 "save_to_file/fallback_path": "res://Assets/Models/Meshes/air_balloon_rings.mesh",
 "save_to_file/path": "uid://c04yy3rmeeuog"
 },
-"WTAB_Air_Balloon_Cylinder_001": {
+"WTAB_Air_Balloon_Sphere_001": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,
