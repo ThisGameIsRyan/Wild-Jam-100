@@ -1,18 +1,3 @@
-[gd_scene format=3 uid="uid://bvaod4fhp2ois"]
-
-[ext_resource type="Script" uid="uid://v0shfwtl07q7" path="res://Scripts/shadow.gd" id="1_8pobm"]
-[ext_resource type="Texture2D" uid="uid://c2xbx3rqsc7tu" path="res://Assets/circle.svg" id="2_rxdv1"]
-
-[node name="Shadow" type="Node3D" unique_id=166157192]
-script = ExtResource("1_8pobm")
-
-[node name="RayCast3D" type="RayCast3D" parent="." unique_id=970959606]
-
-[node name="Decal" type="Decal" parent="." unique_id=848201433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
-size = Vector3(0.4, 0.5, 0.4)
-texture_albedo = ExtResource("2_rxdv1")
-modulate = Color(1, 1, 1, 0.85490197)
-upper_fade = 1.0
-lower_fade = 2.0
-cull_mask = 1023
+version https://git-lfs.github.com/spec/v1
+oid sha256:33d7e632f0111fc22c0d8c97616be53d6e32c7145defd23b3b65cde801f63d6b
+size 695
