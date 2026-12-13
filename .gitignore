@@ -6,6 +6,9 @@
 *.clip
 *.psd
 
+# Blender
+*.blend1
+
 # Archives
 *.zip
 
