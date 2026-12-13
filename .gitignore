@@ -2,10 +2,6 @@
 .godot/
 /android/
 
-# Clip Studio Paint/Photoshop files (2D art assets)
-*.clip
-*.psd
-
 # Blender
 *.blend1
 
