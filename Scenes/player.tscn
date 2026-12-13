@@ -1,3 +1,39 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:5394e6d3cea82c56ffd303de31f999f2a464f6fc64740b8e08f95f08ad15950d
-size 1352
+[gd_scene format=3 uid="uid://bj3rs2qcxf5xt"]
+
+[ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/player_controller.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
+radius = 0.2
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
+radius = 3.0
+
+[node name="Player" type="CharacterBody3D" unique_id=995331674]
+collision_layer = 256
+collision_mask = 255
+platform_floor_layers = 4278190335
+script = ExtResource("1_cvnsp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964124975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_87osi")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=823443556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24334942, 0)
+layers = 1024
+billboard = 2
+shaded = true
+double_sided = false
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("1_v0iea")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1195735215]
+fov = 42.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1709487448]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=611648276]
+shape = SubResource("SphereShape3D_xfxh1")
