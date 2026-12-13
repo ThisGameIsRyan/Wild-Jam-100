@@ -40,12 +40,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.571, 5.23, 1.571)
 top_level = true
 
 [node name="Lift" parent="." unique_id=1623470758 instance=ExtResource("5_ue805")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
 [node name="Ropes" type="Node3D" parent="." unique_id=1327430371]
 
 [node name="Rope" parent="Ropes" unique_id=784803813 instance=ExtResource("6_y78vn")]
 end_point = Vector3(1.571, 5.23, 1.571)
 start_point = Vector3(2.181, 3.784, 2.181)
-end_rotaion = 45.0
-start_rotaion = 45.0
+end_rotation = 45.0
+start_rotation = 45.0
+subdivisions = 1
+
+[node name="Rope2" parent="Ropes" unique_id=130378999 instance=ExtResource("6_y78vn")]
+end_point = Vector3(-1.571, 5.23, 1.571)
+start_point = Vector3(-2.181, 3.784, 2.181)
+end_rotation = -45.0
+start_rotation = -45.0
+subdivisions = 1
+
+[node name="Rope3" parent="Ropes" unique_id=1068735685 instance=ExtResource("6_y78vn")]
+end_point = Vector3(-1.571, 5.23, -1.571)
+start_point = Vector3(-2.181, 3.784, -2.181)
+end_rotation = -135.0
+start_rotation = -135.0
+subdivisions = 1
+
+[node name="Rope4" parent="Ropes" unique_id=1834338210 instance=ExtResource("6_y78vn")]
+end_point = Vector3(1.571, 5.23, -1.571)
+start_point = Vector3(2.181, 3.784, -2.181)
+end_rotation = 135.0
+start_rotation = 135.0
+subdivisions = 1
