@@ -27,6 +27,10 @@ func _ready():
 		for j in range(5):
 			_add_tile(0, Vector3i(i - 2, 0, j - 2))
 	
+	for i in range(3):
+		for j in range(2):
+			_add_tile(0, Vector3i(i - 5, 0, j * 4 - 2))
+	
 	for i in range(2):
 		for j in range(2):
 			var spawn_position: Vector3i = Vector3i(i * 4 - 2, 0, j * 4 - 2)
@@ -34,12 +38,14 @@ func _ready():
 			
 			var new_pole = pole_scene.instantiate()
 			new_pole.position = spawn_position
+			new_pole.get_node("Rope").end_point = Vector3(2.181, 3.784, 2.181) * Vector3(sign(new_pole.position.x), 1, sign(new_pole.position.z))
+			new_pole.get_node("Rope").start_point = new_pole.position + Vector3(0, 0.9, 0)
 			object_container.add_child(new_pole)
 	
 	_recalculate_stability()
 
-	for pos in floor_tiles.keys():
-		print(str(pos, ", ", floor_tiles[pos]["stability"]))
+	# for pos in floor_tiles.keys():
+	# 	print(str(pos, ", ", floor_tiles[pos]["stability"]))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
