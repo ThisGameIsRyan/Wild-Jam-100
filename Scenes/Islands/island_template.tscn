@@ -1,3 +1,56 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:323a4624bbc5813a383d57991c3f8ec233d255ebf05cf41f946159cce62d2572
-size 2509
+[gd_scene format=3 uid="uid://dl0ec3vdfcj8f"]
+
+[ext_resource type="Script" uid="uid://cullkaosw7h1" path="res://Scripts/island.gd" id="1_i8d7i"]
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="2_lex73"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="3_lex73"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l1ui6"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8od7v"]
+albedo_texture = ExtResource("2_lex73")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b53ye"]
+material = SubResource("StandardMaterial3D_8od7v")
+size = Vector2(10, 10)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lex73"]
+
+[sub_resource type="Sky" id="Sky_qc4db"]
+sky_material = SubResource("ProceduralSkyMaterial_lex73")
+
+[sub_resource type="Environment" id="Environment_8f4h4"]
+background_mode = 2
+sky = SubResource("Sky_qc4db")
+
+[node name="IslandTemplate" type="Node3D" unique_id=1984904066]
+script = ExtResource("1_i8d7i")
+
+[node name="ResourceSpawns" type="Node3D" parent="." unique_id=841291245]
+
+[node name="Marker3D" type="Marker3D" parent="ResourceSpawns" unique_id=447254225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8833077, 0, 3.956654)
+
+[node name="Marker3D2" type="Marker3D" parent="ResourceSpawns" unique_id=205083054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8822868, 0, -1.1295838)
+
+[node name="Marker3D3" type="Marker3D" parent="ResourceSpawns" unique_id=1826805062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1112893, 0, -3.5137572)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2078804669]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2099344160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_l1ui6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1046480167]
+mesh = SubResource("PlaneMesh_b53ye")
+
+[node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1199926897]
+transform = Transform3D(0.89100647, -0.25714305, 0.37414545, 0, 0.8241261, 0.5664062, -0.4539905, -0.50467163, 0.73430175, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1871883421]
+environment = SubResource("Environment_8f4h4")
