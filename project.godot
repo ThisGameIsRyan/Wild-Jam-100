@@ -24,9 +24,14 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Assets/": "red",
+"res://NonAssets/": "gray",
 "res://Scenes/": "green",
 "res://Scripts/": "purple"
 }
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
