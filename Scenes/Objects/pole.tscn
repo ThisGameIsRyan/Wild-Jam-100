@@ -22,5 +22,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4798584, 0)
 shape = SubResource("CapsuleShape3D_wxe08")
 
 [node name="Rope" parent="." unique_id=784803813 instance=ExtResource("2_rtcv1")]
-end_rotaion = 45.0
-start_rotaion = -45.0
+use_world = true
+subdivisions = 4
