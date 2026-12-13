@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dmg80mo4jeotl"]
+
+[ext_resource type="Script" uid="uid://fr7ad1cgtu7m" path="res://Scripts/rope.gd" id="1_pycgv"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bnq5y"]
+
+[node name="Rope" type="MeshInstance3D" unique_id=784803813]
+top_level = true
+mesh = SubResource("ArrayMesh_bnq5y")
+script = ExtResource("1_pycgv")
+subdivisions = 32
