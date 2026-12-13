@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b6tevrbk3um23" path="res://Scripts/air_balloon.gd" id="1_ksahd"]
 [ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_6a3i2"]
+[ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
+[ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -23,3 +25,10 @@ shadow_enabled = true
 environment = SubResource("Environment_t7nd6")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755108867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7841725, 0)
+mesh = ExtResource("3_t7nd6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=729731738]
+mesh = ExtResource("4_ue805")
