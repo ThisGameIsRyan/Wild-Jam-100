@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dofclsvp15eff"]
 
 [ext_resource type="Script" uid="uid://c5g8dln17rbw4" path="res://Scenes/global_audio_manager.gd" id="1_rxukv"]
-[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/wind_background_noise.ogg" id="2_rxukv"]
 [ext_resource type="AudioStream" uid="uid://iuojdhmh2rpn" path="res://Assets/Sounds/Ambience/Wind Gusts/low_rumble.mp3" id="3_tor1k"]
 [ext_resource type="AudioStream" uid="uid://dymggs61cdy4i" path="res://Assets/Sounds/Ambience/Wind Gusts/main_light_gust.mp3" id="4_ouf1u"]
 [ext_resource type="AudioStream" uid="uid://csaifa41bxao0" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_long_drawn.mp3" id="5_cw8g3"]
@@ -18,7 +17,6 @@ stream_3/stream = ExtResource("6_g7esh")
 script = ExtResource("1_rxukv")
 
 [node name="Wind_Background" type="AudioStreamPlayer" parent="." unique_id=984191886]
-stream = ExtResource("2_rxukv")
 volume_db = -7.28
 autoplay = true
 bus = &"Ambience"
