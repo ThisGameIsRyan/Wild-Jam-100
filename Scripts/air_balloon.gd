@@ -70,7 +70,7 @@ func _add_tile(index: int, spawn_position: Vector3i, stability: int = -1) -> Nod
 		stability = max_stability
 
 	var new_tile: Node3D = tile_scenes[index].instantiate()
-	new_tile.position = Vector3(spawn_position) - Vector3(0, 0.1, 0)
+	new_tile.position = Vector3(spawn_position)
 	new_tile.rotation.y = PI
 	tile_container.add_child(new_tile)
 
