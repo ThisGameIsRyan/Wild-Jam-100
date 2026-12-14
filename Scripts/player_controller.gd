@@ -9,6 +9,8 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 
 @export var can_jump = true
 
+@export var hit_delay := 0.0 #seconds
+
 @onready var camera: Camera3D = $Camera3D
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
@@ -20,6 +22,10 @@ var _step_timer := 0.0
 
 @onready var grass_step: AudioStreamPlayer3D = $Node3D/grass_step
 @onready var wood_step: AudioStreamPlayer3D = $Node3D/wood_step
+#Resource hitting
+var resources_in_range: Array[Node3D] = []
+var can_hit := true
+var time_since_last_hit := 0.5
 
 func _ready() -> void:
 	camera.position = CAMERA_OFFSET
@@ -27,6 +33,12 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	viewport_size = get_viewport().get_visible_rect().size
+	
+	if (not can_hit):
+		time_since_last_hit += _delta
+		if (time_since_last_hit > hit_delay):
+			can_hit = true
+			time_since_last_hit = 0.0
 
 func _physics_process(delta):
 	if can_jump and is_on_floor() and Input.is_action_just_pressed("jump"):
@@ -73,3 +85,29 @@ func play_step_sounds():
 		if collider.is_in_group("wood"):
 			wood_step.play()	
 	
+		
+	if Input.is_action_just_pressed("interact"):
+		if (can_hit and !resources_in_range.is_empty()):
+			var closest_resource: Node3D
+			var closest_dist = 2^32 #so much higher than the interact radius will ever be
+			for resource_node in resources_in_range:
+				if (resource_node.position.distance_to(position) < closest_dist):
+					closest_resource = resource_node
+					closest_dist = resource_node.position.distance_to(position)
+			if (closest_resource.has_method("interact")):
+				closest_resource.interact()
+				can_hit = false
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	var parent_ref = body.get_parent()
+	if (parent_ref):
+		if (parent_ref.has_method("interact")):
+			resources_in_range.append(parent_ref)
+
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	var parent_ref = body.get_parent()
+	if (parent_ref):
+		if (parent_ref.has_method("interact")):
+			if (parent_ref in resources_in_range):
+				resources_in_range.erase(parent_ref)
