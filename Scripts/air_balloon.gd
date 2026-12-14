@@ -1,5 +1,7 @@
 extends Node3D
 
+@export var ambience: AmbienceProfile
+
 const adjacent_directions: Array[Vector3i] = [Vector3i(-1, 0, 0), Vector3i(1, 0, 0), Vector3i(0, 0, 1), Vector3i(0, 0, -1)]
 
 var tile_scenes: Array[PackedScene] = [
@@ -48,10 +50,10 @@ func _ready():
 			object_container.add_child(new_pole)
 	
 	_recalculate_stability()
-
+	
 	# for pos in floor_tiles.keys():
 	# 	print(str(pos, ", ", floor_tiles[pos]["stability"]))
-
+	GlobalAudioPlayer.apply_profile(ambience)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -70,7 +72,7 @@ func _add_tile(index: int, spawn_position: Vector3i, stability: int = -1) -> Nod
 		stability = max_stability
 
 	var new_tile: Node3D = tile_scenes[index].instantiate()
-	new_tile.position = Vector3(spawn_position) - Vector3(0, 0.1, 0)
+	new_tile.position = Vector3(spawn_position)
 	new_tile.rotation.y = PI
 	tile_container.add_child(new_tile)
 

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dl0ec3vdfcj8f"]
 
 [ext_resource type="Script" uid="uid://cullkaosw7h1" path="res://Scripts/island.gd" id="1_i8d7i"]
-[ext_resource type="ArrayMesh" uid="uid://cpwiydh4xnvfd" path="res://Assets/Models/Meshes/island_2.mesh" id="2_lex73"]
+[ext_resource type="Resource" uid="uid://u3qcyrhh3gdt" path="res://Assets/Sounds/Ambience/island_ambience.tres" id="2_8f4h4"]
+[ext_resource type="ArrayMesh" uid="uid://b3xax7dsjw1me" path="res://Assets/Models/Meshes/island_2.mesh" id="2_lex73"]
 [ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="3_lex73"]
+[ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="5_o52tu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lex73"]
 
@@ -18,6 +20,7 @@ data = PackedVector3Array(8.149799, 0, -6.1440997, -0.1248, 0, -1.0052999, 7.43,
 
 [node name="IslandTemplate" type="Node3D" unique_id=1984904066]
 script = ExtResource("1_i8d7i")
+ambience = ExtResource("2_8f4h4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1199926897]
 transform = Transform3D(0.8910065, -0.25714308, 0.37414548, 0, 0.82412624, 0.56640625, -0.45399052, -0.5046717, 0.7343018, 0, 0, 0)
@@ -46,4 +49,6 @@ mesh = ExtResource("2_lex73")
 shape = SubResource("ConcavePolygonShape3D_lex73")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6063614, 9.536743e-07, 1.5334313)
+
+[node name="Water" parent="." unique_id=1775580744 instance=ExtResource("5_o52tu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3661952, -0.39885855, -0.12141514)
