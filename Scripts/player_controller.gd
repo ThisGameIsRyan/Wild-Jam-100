@@ -17,7 +17,8 @@ func _ready() -> void:
 	camera.rotation.x = CAMERA_START_ANGLE_X
 
 func _process(_delta: float) -> void:
-	viewport_size = get_viewport().get_visible_rect().size
+	if get_viewport().get_visible_rect().size != viewport_size:
+		viewport_size = get_viewport().get_visible_rect().size
 
 func _physics_process(delta):
 	if can_jump and is_on_floor() and Input.is_action_just_pressed("jump"):
