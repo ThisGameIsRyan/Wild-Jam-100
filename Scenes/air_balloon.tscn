@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b6tevrbk3um23" path="res://Scripts/air_balloon.gd" id="1_ksahd"]
 [ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_6a3i2"]
+[ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
+[ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
+[ext_resource type="PackedScene" uid="uid://g6uk50grvciq" path="res://Scenes/Objects/lift.tscn" id="5_ue805"]
+[ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -23,3 +27,47 @@ shadow_enabled = true
 environment = SubResource("Environment_t7nd6")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755108867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7841725, 0)
+mesh = ExtResource("3_t7nd6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=729731738]
+mesh = ExtResource("4_ue805")
+
+[node name="Marker3D" type="Marker3D" parent="MeshInstance3D" unique_id=1332852399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.571, 5.23, 1.571)
+top_level = true
+
+[node name="Lift" parent="." unique_id=1623470758 instance=ExtResource("5_ue805")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Ropes" type="Node3D" parent="." unique_id=1327430371]
+
+[node name="Rope" parent="Ropes" unique_id=784803813 instance=ExtResource("6_y78vn")]
+end_point = Vector3(1.571, 5.23, 1.571)
+start_point = Vector3(2.181, 3.784, 2.181)
+end_rotation = 45.0
+start_rotation = 45.0
+subdivisions = 1
+
+[node name="Rope2" parent="Ropes" unique_id=130378999 instance=ExtResource("6_y78vn")]
+end_point = Vector3(-1.571, 5.23, 1.571)
+start_point = Vector3(-2.181, 3.784, 2.181)
+end_rotation = -45.0
+start_rotation = -45.0
+subdivisions = 1
+
+[node name="Rope3" parent="Ropes" unique_id=1068735685 instance=ExtResource("6_y78vn")]
+end_point = Vector3(-1.571, 5.23, -1.571)
+start_point = Vector3(-2.181, 3.784, -2.181)
+end_rotation = -135.0
+start_rotation = -135.0
+subdivisions = 1
+
+[node name="Rope4" parent="Ropes" unique_id=1834338210 instance=ExtResource("6_y78vn")]
+end_point = Vector3(1.571, 5.23, -1.571)
+start_point = Vector3(2.181, 3.784, -2.181)
+end_rotation = 135.0
+start_rotation = 135.0
+subdivisions = 1
