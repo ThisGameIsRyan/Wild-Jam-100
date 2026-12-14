@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cvd4xq08q7l4u"]
 
 [ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_lc1oi"]
+[ext_resource type="Script" uid="uid://7fyuo2y1spv" path="res://Scenes/test.gd" id="1_ys1qc"]
 [ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_8od7v"]
+[ext_resource type="Resource" uid="uid://u3qcyrhh3gdt" path="res://Assets/Sounds/Ambience/island_ambience.tres" id="2_35xla"]
 [ext_resource type="PackedScene" uid="uid://by4d1crftq4kh" path="res://Scenes/Resources/resource_node_template.tscn" id="3_qc4db"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_35xla"]
@@ -26,6 +28,8 @@ size = Vector2(10, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8od7v"]
 
 [node name="Test" type="Node3D" unique_id=1525079804]
+script = ExtResource("1_ys1qc")
+ambience = ExtResource("2_35xla")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=893451003]
 transform = Transform3D(0.89100647, -0.25714305, 0.37414545, 0, 0.8241261, 0.5664062, -0.4539905, -0.50467163, 0.73430175, 0, 0, 0)
