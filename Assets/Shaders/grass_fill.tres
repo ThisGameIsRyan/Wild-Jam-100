@@ -1,6 +1,24 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://fm3oh82np6g5"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://fm3oh82np6g5"]
 
-[ext_resource type="Texture2D" uid="uid://cwmic4a264rf" path="res://Assets/Sprites/grass_fill.png" id="1_0cubm"]
+[ext_resource type="Shader" uid="uid://bxn5gxwju7363" path="res://Assets/Shaders/GDShader/noise_grass.gdshader" id="1_0cubm"]
+[ext_resource type="Texture2D" uid="uid://bodnglf7t3jkg" path="res://Assets/Sprites/grass_fill_bw.png" id="2_gkyrh"]
+
+[sub_resource type="Gradient" id="Gradient_bg5yo"]
+offsets = PackedFloat32Array(0, 0.67741936)
+colors = PackedColorArray(0.88, 0.77117336, 0.41360003, 1, 1, 0.93833333, 0.63, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gkyrh"]
+noise_type = 3
+frequency = 0.0204
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rhpft"]
+width = 500
+height = 300
+noise = SubResource("FastNoiseLite_gkyrh")
+color_ramp = SubResource("Gradient_bg5yo")
 
 [resource]
-albedo_texture = ExtResource("1_0cubm")
+render_priority = 0
+shader = ExtResource("1_0cubm")
+shader_parameter/texture_albedo = ExtResource("2_gkyrh")
+shader_parameter/noise = SubResource("NoiseTexture2D_rhpft")
