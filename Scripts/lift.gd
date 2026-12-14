@@ -39,6 +39,7 @@ func _ready():
 func _process(delta):
 	if Input.is_action_just_pressed("interact"):
 		is_platform_moving = true
+		platform.get_node("PlayerLock").disabled = false
 	if is_platform_moving:
 		velocity = velocity.move_toward(Vector3.DOWN * lift_speed, lift_speed * delta / 5.0)
 		platform.position += velocity
