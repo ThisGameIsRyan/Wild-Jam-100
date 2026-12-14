@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1nx5j0w4aakt"
+path="res://.godot/imported/island_wind_background.ogg-2ed766ebb9216bb85fe0c25c2884e6da.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sounds/Ambience/Wind Background/island_wind_background.ogg"
+dest_files=["res://.godot/imported/island_wind_background.ogg-2ed766ebb9216bb85fe0c25c2884e6da.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
