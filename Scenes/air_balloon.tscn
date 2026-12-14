@@ -15,6 +15,12 @@ sky_material = SubResource("ProceduralSkyMaterial_ksahd")
 [sub_resource type="Environment" id="Environment_t7nd6"]
 background_mode = 2
 sky = SubResource("Sky_6a3i2")
+fog_mode = 1
+fog_light_color = Color(0.8133849, 0.8322655, 0.8616446, 1)
+fog_light_energy = 0.2
+fog_density = 0.0
+fog_height = -10.0
+fog_height_density = 0.3
 
 [node name="AirBalloon" type="Node3D" unique_id=1646913794]
 script = ExtResource("1_ksahd")
@@ -22,6 +28,7 @@ script = ExtResource("1_ksahd")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=469891897]
 transform = Transform3D(0.8910065, -0.25714308, 0.37414548, 0, 0.82412624, 0.56640625, -0.45399052, -0.5046717, 0.7343018, 0, 0, 0)
 shadow_enabled = true
+directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
 environment = SubResource("Environment_t7nd6")
