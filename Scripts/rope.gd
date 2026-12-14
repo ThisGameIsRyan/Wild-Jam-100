@@ -5,6 +5,7 @@ extends MeshInstance3D
 @export var use_world: bool = false
 @export var end_rotation: float = 0
 @export var start_rotation: float = 0
+@export var width: float = 0.15
 @export var subdivisions: int = 8
 
 var distance_to_end: float = 0
@@ -32,7 +33,7 @@ func update_rope() -> void:
 		indices.append_array([index, index + 1, index + 2, index + 1, index + 3, index + 2])
 		
 	for i in range(subdivisions + 1):
-		var v: float = 1 - i / float(subdivisions)
+		var v: float = 1 - i / float(subdivisions) * distance_to_end / width
 		uvs.append(Vector2(1, v))
 		uvs.append(Vector2(0, v))
 
@@ -53,7 +54,7 @@ func _get_points() -> PackedVector3Array:
 	var vertices = PackedVector3Array()
 	var direction = end_point - start_point
 	var angle = Vector2(direction.x, direction.y).angle() - PI / 2
-	var side = Vector3(0.075, 0, 0).rotated(Vector3.BACK, angle)
+	var side = Vector3(width / 2.0, 0, 0).rotated(Vector3.BACK, angle)
 	var start_side = side.rotated(direction.normalized(), deg_to_rad(start_rotation))
 	var end_side = side.rotated(direction.normalized(), deg_to_rad(end_rotation))
 
