@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ba2c7nve12idh" path="res://Assets/Sounds/Ambience/ambience_profile.gd" id="2_3v4o3"]
 [ext_resource type="AudioStream" uid="uid://dymggs61cdy4i" path="res://Assets/Sounds/Ambience/Wind Gusts/main_light_gust.mp3" id="2_m7wv0"]
 [ext_resource type="AudioStream" uid="uid://iuojdhmh2rpn" path="res://Assets/Sounds/Ambience/Wind Gusts/low_rumble.mp3" id="3_2l680"]
-[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/wind_background_noise.ogg" id="3_hixdh"]
+[ext_resource type="AudioStream" uid="uid://1nx5j0w4aakt" path="res://Assets/Sounds/Ambience/Wind Background/island_wind_background.ogg" id="4_hixdh"]
 
 [sub_resource type="Resource" id="Resource_m7wv0"]
 script = ExtResource("1_4v0kw")
@@ -25,6 +25,7 @@ metadata/_custom_type_script = "uid://c1ugadlj8rhyy"
 
 [resource]
 script = ExtResource("2_3v4o3")
-loop = ExtResource("3_hixdh")
+loop = ExtResource("4_hixdh")
 gusts = Array[ExtResource("1_4v0kw")]([SubResource("Resource_m7wv0"), SubResource("Resource_35xla")])
+loop_volume_db = 6.0
 metadata/_custom_type_script = "uid://ba2c7nve12idh"
