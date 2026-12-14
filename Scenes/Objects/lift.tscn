@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://g6uk50grvciq"]
+
+[ext_resource type="Script" uid="uid://bgejw20wle0tj" path="res://Scripts/lift.gd" id="1_smoqu"]
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_wf2ht"]
+[ext_resource type="ArrayMesh" uid="uid://yu7466d62aqn" path="res://Assets/Models/Meshes/lift_log_Cylinder.res" id="2_ob6qx"]
+[ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="4_3db5y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoqu"]
+albedo_texture = ExtResource("1_wf2ht")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ob6qx"]
+material = SubResource("StandardMaterial3D_smoqu")
+size = Vector2(3, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tteii"]
+points = PackedVector3Array(-1.5, 0, -1.5, 1.5, 0, 1.5, -1.5, 0, 1.5, 1.5, 0, -1.5)
+
+[node name="Lift" type="Node3D" unique_id=1623470758]
+script = ExtResource("1_smoqu")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=815269146]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.5, 2.1855698e-08)
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_wf2ht")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=2000649699]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.5, -2.1855698e-08)
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_wf2ht")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=740771626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = ExtResource("2_ob6qx")
+
+[node name="StaticBody3D" type="AnimatableBody3D" parent="." unique_id=1096369086]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1278942331]
+mesh = SubResource("PlaneMesh_ob6qx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=455773506]
+shape = SubResource("ConvexPolygonShape3D_tteii")
+
+[node name="Ropes" type="Node3D" parent="." unique_id=574469743]
+
+[node name="Rope" parent="Ropes" unique_id=784803813 instance=ExtResource("4_3db5y")]
+
+[node name="Rope2" parent="Ropes" unique_id=2095040026 instance=ExtResource("4_3db5y")]
+
+[node name="Rope3" parent="Ropes" unique_id=1047583943 instance=ExtResource("4_3db5y")]
+
+[node name="Rope4" parent="Ropes" unique_id=1165721533 instance=ExtResource("4_3db5y")]
+
+[node name="Rope5" parent="Ropes" unique_id=1435284834 instance=ExtResource("4_3db5y")]
