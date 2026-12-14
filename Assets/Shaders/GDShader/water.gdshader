@@ -31,4 +31,5 @@ void fragment() {
 	vec4 ramp_color = texture(color_ramp, vec2(ramp_position, 0.5));
 	
 	ALBEDO = ramp_color.rgb;
+	ALPHA = 0.4 + smoothstep(0.0, 0.5, depth_difference);
 }
