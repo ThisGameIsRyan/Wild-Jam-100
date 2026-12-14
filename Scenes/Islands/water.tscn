@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://8oapasdtgbpg"]
+
+[ext_resource type="Shader" uid="uid://bwqmia1ber52m" path="res://Assets/Shaders/GDShader/water.gdshader" id="1_lrmro"]
+
+[sub_resource type="Gradient" id="Gradient_8f4h4"]
+colors = PackedColorArray(0.5589, 0.69, 0.648485, 1, 0.7708, 0.82, 0.80442, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7kx3l"]
+gradient = SubResource("Gradient_8f4h4")
+
+[sub_resource type="Gradient" id="Gradient_w6do1"]
+offsets = PackedFloat32Array(0.7718631, 0.8973384)
+colors = PackedColorArray(0, 0, 0, 1, 0.99, 0.99, 0.99, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8f4h4"]
+frequency = 0.0615
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s7ftk"]
+width = 500
+height = 500
+noise = SubResource("FastNoiseLite_8f4h4")
+color_ramp = SubResource("Gradient_w6do1")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_o52tu"]
+offsets = PackedFloat32Array(0.7718631, 0.8973384)
+colors = PackedColorArray(0, 0, 0, 1, 0.99, 0.99, 0.99, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7ftk"]
+frequency = 0.0615
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w6do1"]
+width = 500
+height = 500
+noise = SubResource("FastNoiseLite_s7ftk")
+color_ramp = SubResource("Gradient_o52tu")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o52tu"]
+render_priority = 0
+shader = ExtResource("1_lrmro")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_7kx3l")
+shader_parameter/noise1 = SubResource("NoiseTexture2D_s7ftk")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_w6do1")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8f4h4"]
+material = SubResource("ShaderMaterial_o52tu")
+size = Vector2(300, 300)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gkyrh"]
+size = Vector2(300, 300)
+
+[node name="Water" type="MeshInstance3D" unique_id=1775580744]
+mesh = SubResource("PlaneMesh_8f4h4")
+
+[node name="SeaFloor" type="MeshInstance3D" parent="." unique_id=2039024557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("PlaneMesh_gkyrh")
