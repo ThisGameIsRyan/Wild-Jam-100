@@ -21,6 +21,6 @@ scale_curve = SubResource("CurveTexture_tteii")
 amount = 8000
 lifetime = 60.0
 preprocess = 60.0
-visibility_aabb = AABB(-50, -7.5, -50, 100, 15, 100)
+visibility_aabb = AABB(-150, -7.5, -100, 300, 15, 200)
 process_material = SubResource("ParticleProcessMaterial_1v7af")
 draw_pass_1 = ExtResource("1_a27o4")

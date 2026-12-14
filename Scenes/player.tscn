@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
-radius = 0.2
-height = 1.8
+radius = 0.3
+height = 0.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
 radius = 1.0046462
@@ -17,7 +17,7 @@ platform_floor_layers = 4278190335
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964124975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_87osi")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=823443556]
