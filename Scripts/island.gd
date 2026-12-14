@@ -1,6 +1,7 @@
 extends Node3D
 
 @onready var resource_spawns: Node3D = $ResourceSpawns
+@export var ambience: AmbienceProfile
 
 var resource_node_scene: PackedScene = preload("res://Scenes/Resources/resource_node_template.tscn")
 
@@ -22,3 +23,4 @@ func _ready():
 			point.add_child(resource)
 	else:
 		print("JSON parse error: ", json.get_error_message())
+	GlobalAudioPlayer.apply_profile(ambience)
