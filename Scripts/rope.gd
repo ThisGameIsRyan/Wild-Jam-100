@@ -33,7 +33,7 @@ func update_rope() -> void:
 		indices.append_array([index, index + 1, index + 2, index + 1, index + 3, index + 2])
 		
 	for i in range(subdivisions + 1):
-		var v: float = 1 - i / float(subdivisions) * distance_to_end / width
+		var v: float = 1 - i / float(subdivisions) * distance_to_end / width * 0.2
 		uvs.append(Vector2(1, v))
 		uvs.append(Vector2(0, v))
 
