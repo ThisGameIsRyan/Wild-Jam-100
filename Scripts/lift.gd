@@ -21,7 +21,6 @@ func _ready():
 		rope.subdivisions = 1
 
 		rope.end_point = Vector3(0, lift_height + 2, 0)
-		print(rope.end_point)
 
 		var offset = Vector3(1.4, 0, 1.4).rotated(Vector3.UP, PI / 2 * (i - 1))
 
