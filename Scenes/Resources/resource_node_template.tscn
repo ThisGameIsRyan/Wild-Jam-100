@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://by4d1crftq4kh"]
 
 [ext_resource type="Texture2D" uid="uid://butqy3ronlts4" path="res://Assets/Temp/beer.png" id="1_214wv"]
+[ext_resource type="Script" uid="uid://gq41un0wygvo" path="res://Scripts/Resources/resource_node_template.gd" id="1_f3uvm"]
+[ext_resource type="PackedScene" uid="uid://bajqh6qo56en8" path="res://Scenes/Resources/resource_minigame.tscn" id="3_4rn7j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3uvm"]
-radius = 0.3
+radius = 0.38427734
 height = 1.2504883
 
 [node name="ResourceNodeTemplate" type="Node3D" unique_id=150546462]
+script = ExtResource("1_f3uvm")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2107785219]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.48079225, 0)
@@ -22,5 +25,17 @@ collision_layer = 2
 collision_mask = 256
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=585232694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32524413, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42599118, 0)
 shape = SubResource("CapsuleShape3D_f3uvm")
+
+[node name="ResourceMinigame" parent="." unique_id=1280425637 instance=ExtResource("3_4rn7j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1818788, -0.051078916)
+visible = false
+fill_wait = 1.0
+
+[node name="DestoryDelay" type="Timer" parent="." unique_id=578909425]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="end_minigame" from="ResourceMinigame" to="." method="_on_resource_minigame_end_minigame"]
+[connection signal="timeout" from="DestoryDelay" to="." method="destory"]
