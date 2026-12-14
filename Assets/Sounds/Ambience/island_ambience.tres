@@ -27,5 +27,5 @@ metadata/_custom_type_script = "uid://c1ugadlj8rhyy"
 script = ExtResource("2_3v4o3")
 loop = ExtResource("4_hixdh")
 gusts = Array[ExtResource("1_4v0kw")]([SubResource("Resource_m7wv0"), SubResource("Resource_35xla")])
-loop_volume_db = 0.0
+loop_volume_db = 6.0
 metadata/_custom_type_script = "uid://ba2c7nve12idh"
