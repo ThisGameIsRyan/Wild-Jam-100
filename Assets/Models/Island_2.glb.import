@@ -41,6 +41,13 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"dirt_to_grass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Shaders/dirt_to_grass.tres",
+"use_external/path": "uid://dppnaho3afanx"
+}
+},
 "meshes": {
 "Island_2_Plane": {
 "generate/lightmap_uv": 0,
