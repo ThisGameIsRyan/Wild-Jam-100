@@ -68,6 +68,8 @@ func _process(delta):
 			is_platform_moving = false
 			platform.get_node("PlayerLock").disabled = true
 		elif !is_in_sky and lift_height <= 0:
+			platform.position.y = 0
+			lift_height = 0
 			velocity = Vector3.ZERO
 			is_in_sky = true
 			is_platform_moving = false

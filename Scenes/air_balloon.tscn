@@ -34,6 +34,7 @@ ambience = ExtResource("2_tteii")
 transform = Transform3D(0.8910065, -0.25714308, 0.37414548, 0, 0.82412624, 0.56640625, -0.45399052, -0.5046717, 0.7343018, 0, 0, 0)
 light_energy = 0.1
 shadow_enabled = true
+directional_shadow_split_3 = 0.66
 directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
@@ -48,10 +49,6 @@ mesh = ExtResource("3_t7nd6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=729731738]
 mesh = ExtResource("4_ue805")
-
-[node name="Marker3D" type="Marker3D" parent="MeshInstance3D" unique_id=1332852399]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.571, 5.23, 1.571)
-top_level = true
 
 [node name="Lift" parent="." unique_id=1623470758 instance=ExtResource("5_ue805")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 4)
