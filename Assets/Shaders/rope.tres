@@ -6,4 +6,3 @@
 cull_mode = 2
 albedo_color = Color(0.75, 0.55525, 0.44250003, 1)
 albedo_texture = ExtResource("1_3mg4u")
-uv1_scale = Vector3(1, 15, 1)
