@@ -40,7 +40,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8822868, 0, -1.1295838)
 [node name="Marker3D3" type="Marker3D" parent="ResourceSpawns" unique_id=1826805062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.111, 2, -3.514)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2078804669]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2078804669 groups=["grass"]]
+collision_layer = 5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1046480167]
 mesh = ExtResource("2_lex73")
@@ -49,6 +50,7 @@ mesh = ExtResource("2_lex73")
 shape = SubResource("ConcavePolygonShape3D_lex73")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
+step_interval = 0.6
 
 [node name="Water" parent="." unique_id=1775580744 instance=ExtResource("5_o52tu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3661952, -0.39885855, -0.12141514)
