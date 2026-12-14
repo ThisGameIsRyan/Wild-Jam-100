@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dofclsvp15eff"]
+
+[ext_resource type="Script" uid="uid://c5g8dln17rbw4" path="res://Scenes/global_audio_manager.gd" id="1_rxukv"]
+[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/wind_background_noise.ogg" id="2_rxukv"]
+[ext_resource type="AudioStream" uid="uid://iuojdhmh2rpn" path="res://Assets/Sounds/Ambience/Wind Gusts/low_rumble.mp3" id="3_tor1k"]
+[ext_resource type="AudioStream" uid="uid://dymggs61cdy4i" path="res://Assets/Sounds/Ambience/Wind Gusts/main_light_gust.mp3" id="4_ouf1u"]
+[ext_resource type="AudioStream" uid="uid://csaifa41bxao0" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_long_drawn.mp3" id="5_cw8g3"]
+[ext_resource type="AudioStream" uid="uid://cniigr1r5c1r1" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_oooh.mp3" id="6_g7esh"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wglmf"]
+streams_count = 4
+stream_0/stream = ExtResource("3_tor1k")
+stream_1/stream = ExtResource("4_ouf1u")
+stream_2/stream = ExtResource("5_cw8g3")
+stream_3/stream = ExtResource("6_g7esh")
+
+[node name="AudioManager" type="Node2D" unique_id=425087437]
+script = ExtResource("1_rxukv")
+
+[node name="Wind_Background" type="AudioStreamPlayer" parent="." unique_id=984191886]
+stream = ExtResource("2_rxukv")
+volume_db = -7.28
+autoplay = true
+bus = &"Ambience"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=747384908]
+bus = &"Music"
+
+[node name="Gusts" type="AudioStreamPlayer" parent="." unique_id=784103561]
+stream = SubResource("AudioStreamRandomizer_wglmf")
+bus = &"Gusts"
