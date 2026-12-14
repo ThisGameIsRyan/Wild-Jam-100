@@ -86,6 +86,13 @@ subdivisions = 1
 
 [node name="Clouds" parent="." unique_id=1734881044 instance=ExtResource("8_yqh36")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -80)
+cast_shadow = 0
+
+[node name="GPUParticlesAttractorBox3D" type="GPUParticlesAttractorBox3D" parent="Clouds" unique_id=1530845312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28.368408)
+strength = -0.1
+directionality = 1.0
+size = Vector3(300, 20, 150)
 
 [node name="Water" parent="." unique_id=1775580744 instance=ExtResource("9_5morp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)

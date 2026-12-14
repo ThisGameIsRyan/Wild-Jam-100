@@ -39,6 +39,7 @@ func _ready():
 func _process(delta):
 	if Input.is_action_just_pressed("interact"):
 		is_platform_moving = true
+		# TODO: Make player not jump
 		platform.get_node("PlayerLock").disabled = false
 	if is_platform_moving:
 		var acceleration = lift_speed / 2.0
