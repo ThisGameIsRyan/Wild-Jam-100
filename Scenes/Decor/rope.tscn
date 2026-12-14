@@ -7,3 +7,4 @@
 [node name="Rope" type="MeshInstance3D" unique_id=784803813]
 mesh = SubResource("ArrayMesh_bnq5y")
 script = ExtResource("1_pycgv")
+end_point = Vector3(0, 1, 0)

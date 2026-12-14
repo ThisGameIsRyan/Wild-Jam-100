@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://g6uk50grvciq" path="res://Scenes/Objects/lift.tscn" id="5_ue805"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
+[ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -39,9 +40,10 @@ directional_shadow_blend_splits = true
 environment = SubResource("Environment_t7nd6")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755108867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7841725, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 63.784172, 0)
 mesh = ExtResource("3_t7nd6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=729731738]
@@ -52,9 +54,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.571, 5.23, 1.571)
 top_level = true
 
 [node name="Lift" parent="." unique_id=1623470758 instance=ExtResource("5_ue805")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 4)
 
 [node name="Ropes" type="Node3D" parent="." unique_id=1327430371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
 
 [node name="Rope" parent="Ropes" unique_id=784803813 instance=ExtResource("6_y78vn")]
 end_point = Vector3(1.571, 5.23, 1.571)
@@ -85,4 +88,7 @@ start_rotation = 135.0
 subdivisions = 1
 
 [node name="Clouds" parent="." unique_id=1734881044 instance=ExtResource("8_yqh36")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -80)
+
+[node name="Water" parent="." unique_id=1775580744 instance=ExtResource("9_5morp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
