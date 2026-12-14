@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AmbienceProfile" format=3 uid="uid://tmkiqw3sf1k3"]
+
+[ext_resource type="Script" uid="uid://c1ugadlj8rhyy" path="res://Assets/Sounds/Ambience/gust_entry.gd" id="1_swv6q"]
+[ext_resource type="Script" uid="uid://ba2c7nve12idh" path="res://Assets/Sounds/Ambience/ambience_profile.gd" id="2_hr2xq"]
+[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/balloon_wind_background_noise.ogg" id="2_ny53b"]
+
+[resource]
+script = ExtResource("2_hr2xq")
+loop = ExtResource("2_ny53b")
+metadata/_custom_type_script = "uid://ba2c7nve12idh"
