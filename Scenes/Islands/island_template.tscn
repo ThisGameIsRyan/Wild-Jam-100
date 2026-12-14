@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cullkaosw7h1" path="res://Scripts/island.gd" id="1_i8d7i"]
 [ext_resource type="ArrayMesh" uid="uid://cpwiydh4xnvfd" path="res://Assets/Models/Meshes/island_2.mesh" id="2_lex73"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="3_lex73"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lex73"]
 
@@ -43,3 +44,6 @@ mesh = ExtResource("2_lex73")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=937126669]
 shape = SubResource("ConcavePolygonShape3D_lex73")
+
+[node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6063614, 9.536743e-07, 1.5334313)
