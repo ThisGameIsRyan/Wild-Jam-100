@@ -2,7 +2,7 @@ extends Node3D
 
 
 @export var health: int = 4
-var minigame_ref : ResourceMinigame
+var minigame_ref: ResourceMinigame
 var hittable := true
 
 # Called when the node enters the scene tree for the first time.
@@ -37,7 +37,7 @@ func update_health():
 	if (health <= 0):
 		hittable = false
 		var destroy_timer: Timer = get_node("DestoryDelay")
-		destroy_timer.start() 
+		destroy_timer.start()
 
 func destory():
 	#TODO Signal player to get my resource
