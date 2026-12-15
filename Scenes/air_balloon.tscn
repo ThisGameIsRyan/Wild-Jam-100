@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://tmkiqw3sf1k3" path="res://Assets/Sounds/Ambience/balloon_ambience.tres" id="2_tteii"]
 [ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
 [ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
-[ext_resource type="PackedScene" uid="uid://g6uk50grvciq" path="res://Scenes/Objects/lift.tscn" id="5_ue805"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
@@ -53,9 +52,6 @@ mesh = ExtResource("3_t7nd6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=729731738]
 mesh = ExtResource("4_ue805")
-
-[node name="Lift" parent="." unique_id=1623470758 instance=ExtResource("5_ue805")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 4)
 
 [node name="Ropes" type="Node3D" parent="." unique_id=1327430371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
