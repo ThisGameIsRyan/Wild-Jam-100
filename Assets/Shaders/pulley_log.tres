@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cuxla168kjr4p"]
+
+[ext_resource type="Texture2D" uid="uid://spsjf5olkm3o" path="res://Assets/Sprites/logsprite.png" id="1_mqgs0"]
+
+[resource]
+albedo_texture = ExtResource("1_mqgs0")

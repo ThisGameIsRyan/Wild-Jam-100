@@ -11,11 +11,11 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 
 @export var hit_delay := 0.0 # seconds
 
-@onready var camera: Camera3D = $Camera3D
+@onready var camera: Camera3D = $PlayerCamera
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
 # audio vars
-@export var step_interval := 0.5  # seconds between steps
+@export var step_interval := 0.5 # seconds between steps
 var _step_timer := 0.0
 
 @onready var floor_type_detector: RayCast3D = $FloorTypeDetector
@@ -85,7 +85,7 @@ func play_step_sounds():
 		if collider.is_in_group("grass"):
 			grass_step.play()
 		if collider.is_in_group("wood"):
-			wood_step.play()	
+			wood_step.play()
 	
 		
 	if Input.is_action_just_pressed("interact"):
