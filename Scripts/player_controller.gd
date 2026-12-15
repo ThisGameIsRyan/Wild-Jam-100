@@ -82,7 +82,7 @@ func _input(event):
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
 			var closest_resource: Node3D
-			var closest_dist = 2 ^ 32 # so much higher than the interact radius will ever be
+			var closest_dist: float = INF # so much higher than the interact radius will ever be
 			for resource_node in resources_in_range:
 				if (resource_node.position.distance_to(position) < closest_dist):
 					closest_resource = resource_node
