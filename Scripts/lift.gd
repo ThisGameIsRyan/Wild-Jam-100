@@ -42,13 +42,11 @@ func _ready():
 
 	_update_ropes()
 
-
+func _process(delta):
+	if is_in_sky:
+		pass
+		# pivot_node.rotation.z = lerp_angle()
 func _physics_process(delta):
-	if Input.is_action_just_pressed("interact"):
-		is_platform_moving = true
-		# TODO: Make player not jump
-		platform.get_node("PlayerLock").disabled = false
-	
 	if not is_platform_moving:
 		return
 
@@ -67,10 +65,7 @@ func _physics_process(delta):
 		velocity = 0.0
 		is_in_sky = not is_in_sky
 		is_platform_moving = false
-<<<<<<< Updated upstream
-=======
 		player.can_jump = true
->>>>>>> Stashed changes
 		platform.get_node("PlayerLock").disabled = true
 
 
@@ -78,8 +73,6 @@ func _update_ropes() -> void:
 	main_rope.end_point = Vector3(0, lift_height + 2.5, 0)
 	main_rope.update_rope()
 
-<<<<<<< Updated upstream
-=======
 func interact() -> void:
 	if is_platform_moving:
 		is_in_sky = !is_in_sky
@@ -88,6 +81,5 @@ func interact() -> void:
 	player.can_jump = false
 	platform.get_node("PlayerLock").disabled = false
 
->>>>>>> Stashed changes
 func play_sound():
 	is_up = not is_up
