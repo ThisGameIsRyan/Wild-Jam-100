@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/player_controller.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/player_camera.tscn" id="3_6t5aa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
-radius = 0.2
-height = 1.8
+radius = 0.3
+height = 0.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
 radius = 1.0046462
@@ -17,7 +18,7 @@ platform_floor_layers = 4278190335
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964124975]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_87osi")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=823443556]
@@ -30,8 +31,7 @@ alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("1_v0iea")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1195735215]
-fov = 42.0
+[node name="Camera3D" parent="." unique_id=2094592138 instance=ExtResource("3_6t5aa")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1709487448]
 collision_mask = 3

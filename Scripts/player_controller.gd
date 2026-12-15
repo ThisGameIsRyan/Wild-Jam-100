@@ -9,7 +9,7 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 
 @export var can_jump = true
 
-@export var hit_delay := 0.0 #seconds
+@export var hit_delay := 0.0 # seconds
 
 @onready var camera: Camera3D = $Camera3D
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
@@ -24,7 +24,8 @@ func _ready() -> void:
 	camera.rotation.x = CAMERA_START_ANGLE_X
 
 func _process(_delta: float) -> void:
-	viewport_size = get_viewport().get_visible_rect().size
+	if get_viewport().get_visible_rect().size != viewport_size:
+		viewport_size = get_viewport().get_visible_rect().size
 	
 	if (not can_hit):
 		time_since_last_hit += _delta
@@ -62,7 +63,7 @@ func _input(event):
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
 			var closest_resource: Node3D
-			var closest_dist = 2^32 #so much higher than the interact radius will ever be
+			var closest_dist = 2 ^ 32 # so much higher than the interact radius will ever be
 			for resource_node in resources_in_range:
 				if (resource_node.position.distance_to(position) < closest_dist):
 					closest_resource = resource_node

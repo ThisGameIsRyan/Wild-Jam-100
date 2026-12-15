@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ubgiwunmdaqa"]
+
+[ext_resource type="Texture2D" uid="uid://c5a7a760660d1" path="res://Assets/Sprites/wood_fill.png" id="1_wot8c"]
+
+[resource]
+albedo_texture = ExtResource("1_wot8c")
