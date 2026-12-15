@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bgejw20wle0tj" path="res://Scripts/lift.gd" id="1_smoqu"]
 [ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_wf2ht"]
+[ext_resource type="AudioStream" uid="uid://de6vorfraj6f1" path="res://Assets/Sounds/SFX/Custom/lift_up.ogg" id="2_6ctja"]
 [ext_resource type="ArrayMesh" uid="uid://yu7466d62aqn" path="res://Assets/Models/Meshes/lift_log_Cylinder.res" id="2_ob6qx"]
+[ext_resource type="AudioStream" uid="uid://bv45sty3cx7mw" path="res://Assets/Sounds/SFX/Custom/lift_down.ogg" id="3_j8avt"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="4_3db5y"]
 [ext_resource type="ArrayMesh" uid="uid://b8t5ab40j1j8" path="res://Assets/Models/Meshes/lever_base.res" id="4_smoqu"]
 [ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="5_3db5y"]
@@ -26,6 +28,8 @@ data = PackedVector3Array(-1.5, -1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, -1.5, -1
 
 [node name="Lift" type="Node3D" unique_id=1623470758]
 script = ExtResource("1_smoqu")
+rope_up = ExtResource("2_6ctja")
+rope_down = ExtResource("3_j8avt")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=815269146]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.5, 2.1855698e-08)
