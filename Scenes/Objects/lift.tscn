@@ -38,6 +38,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 mesh = ExtResource("2_ob6qx")
 
 [node name="Platform" type="AnimatableBody3D" parent="." unique_id=1096369086]
+<<<<<<< Updated upstream
+=======
+collision_mask = 0
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+>>>>>>> Stashed changes
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Platform" unique_id=1278942331]
 mesh = SubResource("PlaneMesh_ob6qx")
