@@ -64,7 +64,11 @@ texture = ExtResource("1_v0iea")
 [node name="PlayerCamera" parent="." unique_id=2094592138 instance=ExtResource("3_igrcy")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1709487448]
+<<<<<<< Updated upstream
 collision_mask = 3
+=======
+collision_mask = 6
+>>>>>>> Stashed changes
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=611648276]
 shape = SubResource("SphereShape3D_xfxh1")
