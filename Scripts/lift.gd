@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var platform: AnimatableBody3D = $Platform
 @onready var lever: AnimatableBody3D = $Lever
+@onready var lever_pivot: Node3D = $Lever/Lever/Pivot
 @onready var rope_container = $Platform/Ropes
 @onready var player = get_tree().current_scene.get_node("Player")
 var main_rope: MeshInstance3D
@@ -11,6 +12,8 @@ var is_in_sky: bool = true
 var lift_height: float = 0.0
 var lift_speed: float = 15.0
 var velocity: float = 0.0
+
+var flip_lever: bool = false
 
 # sfx
 @onready var rope_sound: AudioStreamPlayer3D = $RopeSound
@@ -42,9 +45,8 @@ func _ready():
 	_update_ropes()
 
 func _process(delta):
-	if is_in_sky:
-		pass
-		# pivot_node.rotation.z = lerp_angle()
+	lever_pivot.rotation.z = move_toward(lever_pivot.rotation.z, PI / 3.0, delta * 10.0) if flip_lever else move_toward(lever_pivot.rotation.z, -PI / 3.0, delta * 10.0)
+
 func _physics_process(delta):
 	if not is_platform_moving:
 		return
@@ -79,6 +81,7 @@ func interact() -> void:
 		velocity = - velocity
 	is_platform_moving = true
 	player.can_jump = false
+	flip_lever = !flip_lever
 	platform.get_node("PlayerLock").disabled = false
 	play_sound()
 
