@@ -2,5 +2,41 @@
 
 [ext_resource type="Script" uid="uid://d4b63cvr8l426" path="res://Scripts/Player/combo_component.gd" id="1_ufl4p"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_ufl4p"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_khvse"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw2e0"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+
 [node name="ComboComponent" type="Node3D" unique_id=1410578524]
 script = ExtResource("1_ufl4p")
+
+[node name="ComboDecay" type="Timer" parent="." unique_id=1539055179]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=704922435]
+billboard = 2
+texture = SubResource("ViewportTexture_ufl4p")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=64886408]
+transparent_bg = true
+size = Vector2i(10, 100)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=1016723778]
+visible = false
+offset_top = 100.0
+offset_right = 100.0
+offset_bottom = 109.0
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxEmpty_khvse")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jw2e0")
+value = 50.0
+show_percentage = false
+
+[connection signal="timeout" from="ComboDecay" to="." method="_on_combo_timeout"]
