@@ -31,11 +31,15 @@ script = ExtResource("1_ksahd")
 ambience = ExtResource("2_tteii")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=469891897]
-transform = Transform3D(0.8910065, -0.25714308, 0.37414548, 0, 0.82412624, 0.56640625, -0.45399052, -0.5046717, 0.7343018, 0, 0, 0)
+transform = Transform3D(0.80385685, -0.33691135, 0.49020907, 0, 0.8241262, 0.56640625, -0.5948228, -0.45530954, 0.66247946, 0, 0, 0)
 light_energy = 0.1
 shadow_enabled = true
-directional_shadow_split_3 = 0.66
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.3
+directional_shadow_split_3 = 0.71
 directional_shadow_blend_splits = true
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 145.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
 environment = SubResource("Environment_t7nd6")
@@ -84,15 +88,8 @@ end_rotation = 135.0
 start_rotation = 135.0
 subdivisions = 1
 
-[node name="Clouds" parent="." unique_id=1734881044 instance=ExtResource("8_yqh36")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -80)
-cast_shadow = 0
-
-[node name="GPUParticlesAttractorBox3D" type="GPUParticlesAttractorBox3D" parent="Clouds" unique_id=1530845312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28.368408)
-strength = -0.1
-directionality = 1.0
-size = Vector3(300, 20, 150)
-
 [node name="Water" parent="." unique_id=1775580744 instance=ExtResource("9_5morp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Clouds" parent="." unique_id=1734881044 instance=ExtResource("8_yqh36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, 0)

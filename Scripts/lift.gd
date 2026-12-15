@@ -58,9 +58,6 @@ func _process(delta):
 			elif velocity.y != lift_speed:
 				velocity = velocity.move_toward(Vector3.UP * lift_speed, acceleration * delta)
 			
-
-		platform.position += velocity * delta
-		lift_height = - platform.position.y
 		if is_in_sky and lift_height >= 59.5:
 			platform.position.y = -59.5
 			lift_height = 59.5
@@ -75,6 +72,9 @@ func _process(delta):
 			is_in_sky = true
 			is_platform_moving = false
 			platform.get_node("PlayerLock").disabled = true
+
+		platform.position += velocity * delta
+		lift_height = - platform.position.y
 		_update_ropes()
 
 
