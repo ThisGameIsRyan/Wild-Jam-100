@@ -8,6 +8,7 @@ var tile_scenes: Array[PackedScene] = [
 	preload("res://Scenes/Tiles/floor_wood.tscn")
 ]
 var pole_scene: PackedScene = preload("res://Scenes/Objects/pole.tscn")
+var lift_scene: PackedScene = preload("res://Scenes/Objects/lift.tscn")
 
 var floor_tiles: Dictionary
 var pole_node_positions: Array
@@ -48,6 +49,10 @@ func _ready():
 			new_rope.start_rotation = -45 * sign(new_pole.position.x) * sign(new_pole.position.z)
 
 			object_container.add_child(new_pole)
+
+	var lift: Node3D = lift_scene.instantiate()
+	lift.position = Vector3(0.0, 60.0, 4.0)
+	object_container.add_child(lift)
 	
 	_recalculate_stability()
 	
