@@ -50,7 +50,7 @@ mesh = ExtResource("2_lex73")
 shape = SubResource("ConcavePolygonShape3D_lex73")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("3_lex73")]
-step_interval = 0.6
+step_interval = 0.4
 
 [node name="Water" parent="." unique_id=1775580744 instance=ExtResource("5_o52tu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3661952, -0.39885855, -0.12141514)

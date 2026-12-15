@@ -18,10 +18,11 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 @export var step_interval := 0.5  # seconds between steps
 var _step_timer := 0.0
 
-@onready var floor_type: RayCast3D = $"Floor Type"
+@onready var floor_type_detector: RayCast3D = $FloorTypeDetector
 
-@onready var grass_step: AudioStreamPlayer3D = $Node3D/grass_step
-@onready var wood_step: AudioStreamPlayer3D = $Node3D/wood_step
+@onready var grass_step: AudioStreamPlayer3D = $FootstepSounds/grass_step
+@onready var wood_step: AudioStreamPlayer3D = $FootstepSounds/wood_step
+
 #Resource hitting
 var resources_in_range: Array[Node3D] = []
 var can_hit := true
@@ -78,8 +79,8 @@ func _input(event):
 		# print("Mouse Motion at: ", event.position / viewport_size)
 
 func play_step_sounds():
-	if floor_type.is_colliding():
-		var collider = floor_type.get_collider()
+	if floor_type_detector.is_colliding():
+		var collider = floor_type_detector.get_collider()
 		if collider.is_in_group("grass"):
 			grass_step.play()
 		if collider.is_in_group("wood"):

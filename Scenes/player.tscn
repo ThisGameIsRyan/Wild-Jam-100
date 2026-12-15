@@ -8,10 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://b01cvgixad3kw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft D.wav" id="6_h4iuc"]
 [ext_resource type="AudioStream" uid="uid://bige0fe0mr060" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft E.wav" id="7_fd4e3"]
 [ext_resource type="AudioStream" uid="uid://6s20hxpqinxr" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard A.wav" id="8_qqcod"]
-[ext_resource type="AudioStream" uid="uid://knctbax5fdye" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard B.wav" id="9_igrcy"]
 [ext_resource type="AudioStream" uid="uid://begea7i701h2c" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard C.wav" id="10_fs7ks"]
 [ext_resource type="AudioStream" uid="uid://bhynbfj4qycqw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard D.wav" id="11_l6n3p"]
 [ext_resource type="AudioStream" uid="uid://desspa0fg6rpm" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard E.wav" id="12_olqyp"]
+[ext_resource type="Script" uid="uid://cm76rddgv66s3" path="res://Scenes/enviorment_detector.gd" id="12_pu2lt"]
+[ext_resource type="AudioStream" uid="uid://csuhul7dwolw4" path="res://Assets/Sounds/Ambience/Waves/wave_1.mp3" id="13_qqcod"]
+[ext_resource type="AudioStream" uid="uid://dm1qvijxjj02a" path="res://Assets/Sounds/Ambience/Waves/wave_2.mp3" id="14_igrcy"]
+[ext_resource type="AudioStream" uid="uid://dn1q6dvmsy5f0" path="res://Assets/Sounds/Ambience/Waves/wave_3.mp3" id="15_fs7ks"]
+[ext_resource type="AudioStream" uid="uid://k1hvval6mklo" path="res://Assets/Sounds/Ambience/Waves/wave_4.mp3" id="16_l6n3p"]
+[ext_resource type="AudioStream" uid="uid://bjbj1wpptpaaf" path="res://Assets/Sounds/Ambience/Waves/wave_5.mp3" id="17_olqyp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
 radius = 0.2
@@ -29,12 +34,11 @@ stream_3/stream = ExtResource("6_h4iuc")
 stream_4/stream = ExtResource("7_fd4e3")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4pgej"]
-streams_count = 5
+streams_count = 4
 stream_0/stream = ExtResource("8_qqcod")
-stream_1/stream = ExtResource("9_igrcy")
-stream_2/stream = ExtResource("10_fs7ks")
-stream_3/stream = ExtResource("11_l6n3p")
-stream_4/stream = ExtResource("12_olqyp")
+stream_1/stream = ExtResource("10_fs7ks")
+stream_2/stream = ExtResource("11_l6n3p")
+stream_3/stream = ExtResource("12_olqyp")
 
 [node name="Player" type="CharacterBody3D" unique_id=995331674]
 collision_layer = 256
@@ -65,16 +69,29 @@ collision_mask = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=611648276]
 shape = SubResource("SphereShape3D_xfxh1")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=2105675399]
+[node name="FootstepSounds" type="Node3D" parent="." unique_id=2105675399]
 
-[node name="grass_step" type="AudioStreamPlayer3D" parent="Node3D" unique_id=1468837044]
+[node name="grass_step" type="AudioStreamPlayer3D" parent="FootstepSounds" unique_id=1468837044]
 stream = SubResource("AudioStreamRandomizer_g3esq")
 
-[node name="wood_step" type="AudioStreamPlayer3D" parent="Node3D" unique_id=344209297]
+[node name="wood_step" type="AudioStreamPlayer3D" parent="FootstepSounds" unique_id=344209297]
 stream = SubResource("AudioStreamRandomizer_4pgej")
 
-[node name="Floor Type" type="RayCast3D" parent="." unique_id=1853533762]
+[node name="FloorTypeDetector" type="RayCast3D" parent="." unique_id=1853533762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18625219, 0)
 collision_mask = 4
+
+[node name="EnviormentDetector" type="Node3D" parent="." unique_id=2057014252]
+script = ExtResource("12_pu2lt")
+ring_spacing = 0.7
+debug_draw = false
+wave_sounds = Array[AudioStream]([ExtResource("13_qqcod"), ExtResource("14_igrcy"), ExtResource("15_fs7ks"), ExtResource("16_l6n3p"), ExtResource("17_olqyp")])
+wave_wait = Vector2(-2.485, 1.575)
+wave_pitch = Vector2(0.95, 1.05)
+
+[node name="Waves" type="AudioStreamPlayer3D" parent="EnviormentDetector" unique_id=652262741]
+autoplay = true
+attenuation_filter_db = 0.0
+
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://ba2c7nve12idh" path="res://Assets/Sounds/Ambience/ambience_profile.gd" id="2_hr2xq"]
 [ext_resource type="AudioStream" uid="uid://csaifa41bxao0" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_long_drawn.mp3" id="3_ra6uh"]
 [ext_resource type="AudioStream" uid="uid://cniigr1r5c1r1" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_oooh.mp3" id="4_4230n"]
-[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/Wind Background/balloon_wind_background_noise.ogg" id="5_s0bkb"]
+[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/Background/balloon_wind_background_noise.ogg" id="5_s0bkb"]
 [ext_resource type="AudioStream" uid="uid://b7l6orclspth1" path="res://Assets/Sounds/Music/Air Balloon Music_pt1_v3.mp3" id="6_ra6uh"]
 
 [sub_resource type="Resource" id="Resource_yqh36"]
