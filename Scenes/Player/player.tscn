@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://dn1q6dvmsy5f0" path="res://Assets/Sounds/Ambience/Waves/wave_3.mp3" id="15_fs7ks"]
 [ext_resource type="AudioStream" uid="uid://k1hvval6mklo" path="res://Assets/Sounds/Ambience/Waves/wave_4.mp3" id="16_l6n3p"]
 [ext_resource type="AudioStream" uid="uid://bjbj1wpptpaaf" path="res://Assets/Sounds/Ambience/Waves/wave_5.mp3" id="17_olqyp"]
+[ext_resource type="PackedScene" uid="uid://dj267wvaollr7" path="res://Scenes/Player/combo_component.tscn" id="19_aqm4k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
 radius = 0.3
@@ -92,6 +93,9 @@ wave_pitch = Vector2(0.95, 1.05)
 [node name="Waves" type="AudioStreamPlayer3D" parent="EnviormentDetector" unique_id=652262741]
 autoplay = true
 attenuation_filter_db = 0.0
+
+[node name="ComboComponent" parent="." unique_id=1410578524 instance=ExtResource("19_aqm4k")]
+transform = Transform3D(0.99997216, -0.0072013875, 0.0019511451, 0.0072017917, 0.9999741, -0.00020017836, -0.0019496541, 0.00021421447, 0.9999981, 0.3067042, 0.63124835, 0)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

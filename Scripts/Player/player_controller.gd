@@ -27,10 +27,13 @@ var _step_timer := 0.0
 var resources_in_range: Array[Node3D] = []
 var can_hit := true
 var time_since_last_hit := 0.5
+var combo_comp : ComboComponent
 
 func _ready() -> void:
 	camera.position = CAMERA_OFFSET
 	camera.rotation.x = CAMERA_START_ANGLE_X
+
+	combo_comp = get_node("ComboComponent")
 
 func _process(_delta: float) -> void:
 	if get_viewport().get_visible_rect().size != viewport_size:
@@ -88,7 +91,7 @@ func _input(event):
 					closest_resource = resource_node
 					closest_dist = resource_node.position.distance_to(position)
 			if (closest_resource != null and closest_resource.has_method("interact")):
-				closest_resource.interact()
+				closest_resource.interact(combo_comp.current_combo, self)
 				can_hit = false
 
 func play_step_sounds():
@@ -112,3 +115,6 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		if (parent_ref.has_method("interact")):
 			if (parent_ref in resources_in_range):
 				resources_in_range.erase(parent_ref)
+
+func handle_minigame_end(damage: ResourceMinigame.DamageType):
+	combo_comp.process_input(damage)
