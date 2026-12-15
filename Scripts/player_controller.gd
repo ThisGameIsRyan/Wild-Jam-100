@@ -14,6 +14,15 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 @onready var camera: Camera3D = $Camera3D
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
+# audio vars
+@export var step_interval := 0.5  # seconds between steps
+var _step_timer := 0.0
+
+@onready var floor_type_detector: RayCast3D = $FloorTypeDetector
+
+@onready var grass_step: AudioStreamPlayer3D = $FootstepSounds/grass_step
+@onready var wood_step: AudioStreamPlayer3D = $FootstepSounds/wood_step
+
 #Resource hitting
 var resources_in_range: Array[Node3D] = []
 var can_hit := true
@@ -50,6 +59,16 @@ func _physics_process(delta):
 		velocity.z = velocity.move_toward(Vector3.ZERO, SPEED * delta * 3).z
 
 	move_and_slide()
+	
+	# footstep audio
+	var moving := is_on_floor() and velocity.length() > 1
+	if moving:
+		_step_timer -= delta
+		if _step_timer <= 0:
+			play_step_sounds()
+			_step_timer = step_interval
+	else:
+		_step_timer = 0
 
 
 func _input(event):
@@ -59,6 +78,15 @@ func _input(event):
 		camera.rotation.y = lerp(CAMERA_START_ANGLE_Y - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_Y + CAMERA_ANGLE_RANGE, relatve_mouse_position.x)
 		
 		# print("Mouse Motion at: ", event.position / viewport_size)
+
+func play_step_sounds():
+	if floor_type_detector.is_colliding():
+		var collider = floor_type_detector.get_collider()
+		if collider.is_in_group("grass"):
+			grass_step.play()
+		if collider.is_in_group("wood"):
+			wood_step.play()	
+	
 		
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
