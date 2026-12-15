@@ -87,7 +87,7 @@ func _input(event):
 				if (resource_node.position.distance_to(position) < closest_dist):
 					closest_resource = resource_node
 					closest_dist = resource_node.position.distance_to(position)
-			if (closest_resource.has_method("interact")):
+			if (closest_resource != null and closest_resource.has_method("interact")):
 				closest_resource.interact()
 				can_hit = false
 
