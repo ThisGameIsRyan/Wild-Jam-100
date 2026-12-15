@@ -5,14 +5,24 @@ uniform sampler2D color_ramp : source_color, filter_nearest;
 uniform sampler2D noise1 : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D noise2 : source_color, filter_linear_mipmap, repeat_enable;
 
+uniform float tile_size = 300.0;
+
+global uniform float wind_speed = 5.0;
+
+varying vec3 world_pos;
+
 void vertex() {
-	// Called for every vertex the material is visible on.
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
 	float depth = texture(Depth, SCREEN_UV).x;
-	vec4 noise_tex1 = texture(noise1, UV * vec2(50.0) + vec2(sin(PI /6.0), cos(PI /6.0)) * TIME * 0.00793);
-	vec4 noise_tex2 = texture(noise2, UV * vec2(50.0) + vec2(sin(PI /16.0), cos(PI /16.0)) * TIME * 0.00845);
+	
+	vec2 scroll = vec2(0.0, -TIME * wind_speed / tile_size) * 50.0;
+	vec2 base_uv = world_pos.xz / tile_size * 50.0;
+	
+	vec4 noise_tex1 = texture(noise1, base_uv + vec2(sin(PI / 6.0), cos(PI / 6.0)) * TIME * 0.00793 + scroll);
+	vec4 noise_tex2 = texture(noise2, base_uv + vec2(sin(PI / 16.0), cos(PI / 16.0)) * TIME * 0.00845 + scroll);
 	vec4 full_noise = noise_tex1 * noise_tex2;
 	
 	vec3 ndc = vec3(SCREEN_UV, depth) * 2.0 - 1.0;

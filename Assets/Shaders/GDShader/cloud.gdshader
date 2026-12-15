@@ -2,10 +2,11 @@ shader_type particles;
 
 uniform float spawn_radius = 150.0;
 uniform float density = 0.3;
-uniform float wind_speed = 5.0;
 
 uniform sampler2D noise_texture : filter_linear;
 uniform vec2 noise_scale  = vec2(1.0);
+
+global uniform float wind_speed = 5.0;
 
 float hash( uint x ) {
 	x += ( x << 10u );

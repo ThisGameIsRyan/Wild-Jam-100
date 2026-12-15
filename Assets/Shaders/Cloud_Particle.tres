@@ -19,6 +19,5 @@ seamless = true
 shader = ExtResource("1_hv51y")
 shader_parameter/spawn_radius = 300.0
 shader_parameter/density = 0.3
-shader_parameter/wind_speed = 5.0
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_h17ot")
 shader_parameter/noise_scale = Vector2(1, 0.1)
