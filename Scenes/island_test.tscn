@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cv2cq2kkvn1rh"]
 
 [ext_resource type="PackedScene" uid="uid://dl0ec3vdfcj8f" path="res://Scenes/Islands/island_template.tscn" id="1_gpupi"]
-[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_15ufq"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/Player/player.tscn" id="2_15ufq"]
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="3_bq58n"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nvy74"]

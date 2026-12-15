@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dj267wvaollr7"]
+
+[ext_resource type="Script" uid="uid://d4b63cvr8l426" path="res://Scripts/Player/combo_component.gd" id="1_ufl4p"]
+
+[node name="ComboComponent" type="Node3D" unique_id=1410578524]
+script = ExtResource("1_ufl4p")
