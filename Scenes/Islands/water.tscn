@@ -50,9 +50,18 @@ size = Vector2(300, 300)
 [sub_resource type="PlaneMesh" id="PlaneMesh_gkyrh"]
 size = Vector2(300, 300)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lrmro"]
+size = Vector3(200, 0.001, 200)
+
 [node name="Water" type="MeshInstance3D" unique_id=1775580744]
 mesh = SubResource("PlaneMesh_8f4h4")
 
 [node name="SeaFloor" type="MeshInstance3D" parent="." unique_id=2039024557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("PlaneMesh_gkyrh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=532524397 groups=["water"]]
+collision_layer = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1055217513]
+shape = SubResource("BoxShape3D_lrmro")

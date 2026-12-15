@@ -9,6 +9,13 @@ var lift_height: float = 0.0
 var lift_speed: float = 0.5
 var velocity: Vector3 = Vector3.ZERO
 
+# sfx
+@onready var rope_sound: AudioStreamPlayer3D = $RopeSound
+
+@export var rope_up: AudioStream
+@export var rope_down: AudioStream
+
+var is_up := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -49,3 +56,6 @@ func _process(delta):
 func _update_ropes() -> void:
 	main_rope.end_point = Vector3(0, lift_height + 2.5, 0)
 	main_rope.update_rope()
+
+func play_sound():
+	is_up = not is_up

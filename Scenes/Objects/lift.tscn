@@ -61,3 +61,5 @@ disabled = true
 [node name="Rope4" parent="Platform/Ropes" unique_id=1165721533 instance=ExtResource("4_3db5y")]
 
 [node name="Rope5" parent="Platform/Ropes" unique_id=1435284834 instance=ExtResource("4_3db5y")]
+
+[node name="RopeSound" type="AudioStreamPlayer3D" parent="." unique_id=1072604032]
