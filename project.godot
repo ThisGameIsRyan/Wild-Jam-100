@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Wild Jam 100"
-run/main_scene="uid://56ygw52m5r0m"
+run/main_scene="uid://cv2cq2kkvn1rh"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
