@@ -7,8 +7,8 @@ var main_rope: MeshInstance3D
 var is_platform_moving: bool = false
 var is_in_sky: bool = true
 var lift_height: float = 0.0
-var lift_speed: float = 60.0
-var velocity: Vector3 = Vector3.ZERO
+var lift_speed: float = 15.0
+var velocity: float = 0.0
 
 # sfx
 @onready var rope_sound: AudioStreamPlayer3D = $RopeSound
@@ -42,47 +42,31 @@ func _ready():
 	_update_ropes()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _physics_process(delta):
 	if Input.is_action_just_pressed("interact"):
 		is_platform_moving = true
 		# TODO: Make player not jump
 		platform.get_node("PlayerLock").disabled = false
-	if is_platform_moving:
-		var acceleration = lift_speed / 2.0
-		if is_in_sky:
-			var remaining_distance = 59.5 - lift_height
-			var stopping_distance = velocity.y * velocity.y / (2.0 * acceleration)
-			if remaining_distance <= stopping_distance:
-				velocity = velocity.move_toward(Vector3.ZERO, acceleration * delta)
-			elif velocity.y != lift_speed:
-				velocity = velocity.move_toward(Vector3.DOWN * lift_speed, acceleration * delta)
-		else:
-			var remaining_distance = lift_height
-			var stopping_distance = velocity.y * velocity.y / (2.0 * acceleration)
-			if remaining_distance <= stopping_distance:
-				velocity = velocity.move_toward(Vector3.ZERO, acceleration * delta)
-			elif velocity.y != lift_speed:
-				velocity = velocity.move_toward(Vector3.UP * lift_speed, acceleration * delta)
-			
-		if is_in_sky and lift_height >= 59.5:
-			platform.position.y = -59.5
-			lift_height = 59.5
-			velocity = Vector3.ZERO
-			is_in_sky = false
-			is_platform_moving = false
-			platform.get_node("PlayerLock").disabled = true
-		elif !is_in_sky and lift_height <= 0:
-			platform.position.y = 0
-			lift_height = 0
-			velocity = Vector3.ZERO
-			is_in_sky = true
-			is_platform_moving = false
-			platform.get_node("PlayerLock").disabled = true
+	
+	if not is_platform_moving:
+		return
 
-		platform.position += velocity * delta
-		lift_height = - platform.position.y
-		_update_ropes()
+	var target := 59.5 if is_in_sky else 0.0
+	var acceleration = lift_speed / 2.0
+	var remaining := absf(target - lift_height)
+
+	var max_speed := minf(lift_speed, sqrt(2.0 * acceleration * remaining))
+	velocity = minf(velocity + acceleration * delta, max_speed)
+		
+	lift_height = move_toward(lift_height, target, velocity * delta)
+	platform.position.y = - lift_height
+	_update_ropes()
+
+	if lift_height == target:
+		velocity = 0.0
+		is_in_sky = not is_in_sky
+		is_platform_moving = false
+		platform.get_node("PlayerLock").disabled = true
 
 
 func _update_ropes() -> void:
