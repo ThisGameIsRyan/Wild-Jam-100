@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bj3rs2qcxf5xt"]
 
-[ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/player_controller.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/Player/player_controller.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
-[ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/player_camera.tscn" id="3_igrcy"]
+[ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/Player/player_camera.tscn" id="3_igrcy"]
 [ext_resource type="AudioStream" uid="uid://dwdxkg6q0oer3" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft A.wav" id="3_pu2lt"]
 [ext_resource type="AudioStream" uid="uid://bvl4balnwcjsf" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft B.wav" id="4_ukyrk"]
 [ext_resource type="AudioStream" uid="uid://ibpboxrdhipw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft C.wav" id="5_7dp3o"]
