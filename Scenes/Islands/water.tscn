@@ -45,6 +45,7 @@ shader = ExtResource("1_lrmro")
 shader_parameter/color_ramp = SubResource("GradientTexture1D_7kx3l")
 shader_parameter/noise1 = SubResource("NoiseTexture2D_s7ftk")
 shader_parameter/noise2 = SubResource("NoiseTexture2D_hv51y")
+shader_parameter/tile_size = 300.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8f4h4"]
 material = SubResource("ShaderMaterial_o52tu")
