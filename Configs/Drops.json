@@ -1,0 +1,12 @@
+[
+	{
+		"name": "wood",
+		"sprite": "res://Assets/Temp/placeholder.png",
+		"sources": "tree"
+	},
+	{
+		"name": "stone",
+		"sprite": "res://Assets/ConceptArt.jpg",
+		"sources": "rock",
+	}
+]
