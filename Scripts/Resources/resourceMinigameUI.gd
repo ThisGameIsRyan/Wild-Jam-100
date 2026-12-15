@@ -5,6 +5,7 @@ extends Node3D
 @export var weak_max: float = 30.0 #Upper bound on weak damage
 @export var crit_min: float = 90.0 #Lower bound on critcal damage
 @export var crit_max: float = 100.0 #Upper bound on critcal damage
+@export var combo_speed_scale: float = 10
 
 @export var weak_hit_tint : Color
 @export var normal_hit_tint : Color
@@ -13,6 +14,9 @@ var bar : TextureProgressBar
 
 var charging := false
 var hide_timer : Timer
+
+var current_combo : int = 0
+var combo_text: RichTextLabel
 
 enum DamageType {WEAK, NORMAL, CRITICAL}
 
@@ -23,6 +27,7 @@ func _ready() -> void:
 	visible = false #ensure invisble on start
 	bar = get_node("SubViewport/TextureProgressBar")
 	hide_timer = get_node("HideDelayTimer")
+	combo_text = get_node("SubViewport/ComboText")
 	
 	var perfect_mark : ColorRect = get_node("SubViewport/ColorRect")
 	perfect_mark.size.x = (crit_max - crit_min) * bar.scale.x
@@ -30,6 +35,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	combo_text.text = str(current_combo)
 	if (charging):
 		if (bar.value < weak_max):
 			bar.tint_progress = weak_hit_tint
@@ -45,7 +51,8 @@ func _process(delta: float) -> void:
 			end_minigame.emit(DamageType.WEAK)
 			hide_timer.start()
 			
-		bar.value += delta * max((100 / fill_wait), bar.step)
+		bar.value += delta * max(
+			((100 + combo_speed_scale * current_combo) / fill_wait), bar.step)
 
 func StartMinigame():
 	visible = true

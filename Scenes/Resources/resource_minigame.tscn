@@ -12,17 +12,18 @@ script = ExtResource("1_o7jjd")
 crit_min = 70.0
 crit_max = 80.0
 weak_hit_tint = Color(1, 0, 0, 1)
-normal_hit_tint = Color(0, 1, 0, 1)
-critical_hit_tint = Color(1, 0.79655224, 0, 1)
+normal_hit_tint = Color(0.99522096, 0.79854167, 0, 1)
+critical_hit_tint = Color(0, 1, 0, 1)
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=985963100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5031297)
 billboard = 2
 texture_filter = 0
 texture = SubResource("ViewportTexture_0qtro")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1770044796]
 transparent_bg = true
-size = Vector2i(193, 32)
+size = Vector2i(300, 32)
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=2091733491]
 texture_filter = 1
@@ -43,6 +44,15 @@ offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 grow_vertical = 2
+
+[node name="ComboText" type="RichTextLabel" parent="SubViewport" unique_id=1672662727]
+offset_left = 195.0
+offset_top = -5.0
+offset_right = 395.0
+offset_bottom = 35.0
+theme_override_font_sizes/normal_font_size = 30
+text = "999999"
+autowrap_mode = 0
 
 [node name="HideDelayTimer" type="Timer" parent="." unique_id=1718467946]
 wait_time = 0.1

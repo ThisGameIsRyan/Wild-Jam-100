@@ -10,6 +10,7 @@ height = 1.2504883
 
 [node name="ResourceNodeTemplate" type="Node3D" unique_id=150546462]
 script = ExtResource("1_f3uvm")
+critical_damage = 4
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2107785219]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.48079225, 0)
