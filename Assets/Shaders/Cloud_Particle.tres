@@ -2,18 +2,22 @@
 
 [ext_resource type="Shader" uid="uid://b1p0bdl36hnhq" path="res://Assets/Shaders/GDShader/cloud.gdshader" id="1_hv51y"]
 
+[sub_resource type="Gradient" id="Gradient_cnr7e"]
+offsets = PackedFloat32Array(0.3088803, 1)
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_1adhj"]
 fractal_octaves = 3
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h17ot"]
-width = 300
-height = 3000
+width = 600
+height = 6000
 noise = SubResource("FastNoiseLite_1adhj")
+color_ramp = SubResource("Gradient_cnr7e")
 seamless = true
 
 [resource]
 shader = ExtResource("1_hv51y")
-shader_parameter/spawn_radius = 150.0
+shader_parameter/spawn_radius = 300.0
 shader_parameter/density = 0.3
 shader_parameter/wind_speed = 5.0
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_h17ot")

@@ -33,7 +33,6 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Assets/": "red",
-"res://NonAssets/": "gray",
 "res://Scenes/": "green",
 "res://Scripts/": "purple"
 }
@@ -303,6 +302,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 3d_physics/layer_2="Resource"
 3d_physics/layer_3="Object"
 3d_physics/layer_9="Player"
+3d_physics/layer_10="Blueprint"
 
 [physics]
 
