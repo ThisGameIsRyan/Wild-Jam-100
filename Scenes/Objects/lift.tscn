@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_wf2ht"]
 [ext_resource type="ArrayMesh" uid="uid://yu7466d62aqn" path="res://Assets/Models/Meshes/lift_log_Cylinder.res" id="2_ob6qx"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="4_3db5y"]
+[ext_resource type="ArrayMesh" uid="uid://b8t5ab40j1j8" path="res://Assets/Models/Meshes/lever_base.res" id="4_smoqu"]
+[ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="5_3db5y"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e5sko"]
+height = 0.4
+radius = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoqu"]
 albedo_texture = ExtResource("1_wf2ht")
@@ -37,7 +43,35 @@ texture = ExtResource("1_wf2ht")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 mesh = ExtResource("2_ob6qx")
 
+[node name="Lever" type="AnimatableBody3D" parent="." unique_id=572427124]
+collision_layer = 4
+collision_mask = 256
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="Lever" type="MeshInstance3D" parent="Lever" unique_id=1719447060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = ExtResource("4_smoqu")
+
+[node name="Pivot" type="Node3D" parent="Lever/Lever" unique_id=1468816830]
+
+[node name="Sprite3D" type="Sprite3D" parent="Lever/Lever/Pivot" unique_id=1619269177]
+transform = Transform3D(-4.371139e-08, -0.5, 0, 1, -2.1855694e-08, 0, 0, 0, 1, 0, 0.5, 0)
+texture = ExtResource("5_3db5y")
+
+[node name="LeverCollider" type="CollisionShape3D" parent="Lever" unique_id=1579814311]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 1)
+shape = SubResource("CylinderShape3D_e5sko")
+
 [node name="Platform" type="AnimatableBody3D" parent="." unique_id=1096369086]
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Platform" unique_id=1278942331]
 mesh = SubResource("PlaneMesh_ob6qx")

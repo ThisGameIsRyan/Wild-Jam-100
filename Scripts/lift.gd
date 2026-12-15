@@ -43,11 +43,6 @@ func _ready():
 
 
 func _physics_process(delta):
-	if Input.is_action_just_pressed("interact"):
-		is_platform_moving = true
-		# TODO: Make player not jump
-		platform.get_node("PlayerLock").disabled = false
-	
 	if not is_platform_moving:
 		return
 
@@ -66,12 +61,21 @@ func _physics_process(delta):
 		velocity = 0.0
 		is_in_sky = not is_in_sky
 		is_platform_moving = false
+		get_tree().current_scene.get_node("Player").can_jump = true
 		platform.get_node("PlayerLock").disabled = true
 
 
 func _update_ropes() -> void:
 	main_rope.end_point = Vector3(0, lift_height + 2.5, 0)
 	main_rope.update_rope()
+
+func interact() -> void:
+	if is_platform_moving:
+		is_in_sky = !is_in_sky
+		velocity = - velocity
+	is_platform_moving = true
+	get_tree().current_scene.get_node("Player").can_jump = false
+	platform.get_node("PlayerLock").disabled = false
 
 func play_sound():
 	is_up = not is_up
