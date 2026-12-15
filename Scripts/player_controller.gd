@@ -78,16 +78,7 @@ func _input(event):
 		camera.rotation.y = lerp(CAMERA_START_ANGLE_Y - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_Y + CAMERA_ANGLE_RANGE, relatve_mouse_position.x)
 		
 		# print("Mouse Motion at: ", event.position / viewport_size)
-
-func play_step_sounds():
-	if floor_type_detector.is_colliding():
-		var collider = floor_type_detector.get_collider()
-		if collider.is_in_group("grass"):
-			grass_step.play()
-		if collider.is_in_group("wood"):
-			wood_step.play()
 	
-		
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
 			var closest_resource: Node3D
@@ -99,6 +90,14 @@ func play_step_sounds():
 			if (closest_resource.has_method("interact")):
 				closest_resource.interact()
 				can_hit = false
+
+func play_step_sounds():
+	if floor_type_detector.is_colliding():
+		var collider = floor_type_detector.get_collider()
+		if collider.is_in_group("grass"):
+			grass_step.play()
+		if collider.is_in_group("wood"):
+			wood_step.play()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	var parent_ref = body.get_parent()

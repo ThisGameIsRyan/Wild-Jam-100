@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var platform: AnimatableBody3D = $Platform
 @onready var rope_container = $Platform/Ropes
+@onready var player = get_tree().current_scene.get_node("Player")
 var main_rope: MeshInstance3D
 
 var is_platform_moving: bool = false
@@ -41,7 +42,10 @@ func _ready():
 
 	_update_ropes()
 
-
+func _process(delta):
+	if is_in_sky:
+		pass
+		# pivot_node.rotation.z = lerp_angle()
 func _physics_process(delta):
 	if not is_platform_moving:
 		return
@@ -61,7 +65,7 @@ func _physics_process(delta):
 		velocity = 0.0
 		is_in_sky = not is_in_sky
 		is_platform_moving = false
-		get_tree().current_scene.get_node("Player").can_jump = true
+		player.can_jump = true
 		platform.get_node("PlayerLock").disabled = true
 
 
@@ -74,7 +78,7 @@ func interact() -> void:
 		is_in_sky = !is_in_sky
 		velocity = - velocity
 	is_platform_moving = true
-	get_tree().current_scene.get_node("Player").can_jump = false
+	player.can_jump = false
 	platform.get_node("PlayerLock").disabled = false
 
 func play_sound():
