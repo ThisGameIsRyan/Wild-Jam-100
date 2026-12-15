@@ -7,12 +7,14 @@ uniform sampler2D noise2 : source_color, filter_linear_mipmap, repeat_enable;
 
 uniform float tile_size = 300.0;
 
-global uniform float wind_speed = 5.0;
+global uniform float wind_speed;
 
 varying vec3 world_pos;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	
+	VERTEX.y += min(wind_speed / 5.0, 1.0) * sin(TIME) * 0.5;
 }
 
 void fragment() {
