@@ -5,7 +5,7 @@ extends Node3D
 @onready var lever_pivot: Node3D = $Lever/Lever/Pivot
 @onready var rope_container = $Platform/Ropes
 @onready var player = get_tree().current_scene.get_node("Player")
-var main_rope: MeshInstance3D
+@onready var main_rope: MeshInstance3D = rope_container.get_child(0)
 
 var is_platform_moving: bool = false
 var is_in_sky: bool = true
@@ -23,7 +23,6 @@ var flip_lever: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	main_rope = rope_container.get_child(0)
 	main_rope.start_point = Vector3(0, 2.0, 0)
 	main_rope.subdivisions = 1
 	
