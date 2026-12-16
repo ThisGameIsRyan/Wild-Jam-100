@@ -1,0 +1,42 @@
+[
+	{
+		"name": "wood",
+		"type": "tile",
+		"has_proxy": false,
+		"scene_file": "floor_wood.tscn"
+	},
+	{
+		"name": "pole",
+		"type": "object",
+		"has_proxy": true,
+		"scene_file": "pole.tscn"
+	},
+	{
+		"name": "lift",
+		"type": "object",
+		"has_proxy": true,
+		"scene_file": "lift.tscn",
+		"offset": [
+			-2.0,
+			-1.0
+		],
+		"blocked_size_x": 5.0,
+		"blocked_tiles": [
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false
+		]
+	}
+]

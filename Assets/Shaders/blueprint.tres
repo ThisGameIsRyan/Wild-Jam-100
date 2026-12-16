@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0u6cvgfi2kvs"]
+
+[ext_resource type="Shader" uid="uid://cppaed06veu1i" path="res://Assets/Shaders/GDShader/blueprint.gdshader" id="1_v7kqy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v7kqy")
+shader_parameter/is_active = true
+shader_parameter/number_of_bands = 200
+shader_parameter/alpha_fall_off = 1.0
+shader_parameter/alpha_offset = 0.4
+shader_parameter/alpha_contrast = 0.1
+shader_parameter/fresnel_intensty = 1.0
+shader_parameter/noise_intensty = 0.2
+shader_parameter/color = Color(0.2236, 0.60543996, 0.86, 1)
+shader_parameter/fresnel_color = Color(0.4959, 0.726595, 0.87, 1)
