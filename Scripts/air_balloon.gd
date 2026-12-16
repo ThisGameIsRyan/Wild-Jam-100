@@ -50,6 +50,9 @@ func _ready():
 			placeables_proxy_scenes[placeable_name] = load(str(main_path, "proxy_", placeable.scene_file))
 		placeables_scenes[placeable_name] = load(str(main_path, placeable.scene_file))
 
+		if !placeable.has("categoty") or placeable.categoty == "":
+			continue
+
 		var button_path = str("UI/Blueprint/HBoxContainer/", placeable.categoty, "Button/", placeable.categoty, "Categoty/VBoxContainer/ScrollContainer/MarginContainer/GridContainer")
 		var button_Container = get_node(button_path)
 
@@ -82,6 +85,10 @@ func _ready():
 		for j in range(3):
 			bluprint_spawn_location = Vector3i(i * 4 - 2, 60, j + 3)
 			_add_placeable()
+
+	bluprint_spawn_location = Vector3i(0, 60, 0)
+	bluprint_spawn_name = "burner"
+	_add_placeable()
 	
 	bluprint_spawn_name = "pole"
 	for i in range(2):
@@ -93,6 +100,8 @@ func _ready():
 	bluprint_spawn_name = "lift"
 	_add_placeable()
 	
+	bluprint_spawn_name = ""
+
 	_recalculate_stability()
 	
 	GlobalAudioPlayer.apply_profile(ambience)
@@ -129,6 +138,9 @@ func _input(event: InputEvent) -> void:
 		bluprint_node.position = Vector3(bluprint_spawn_location)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if bluprint_spawn_name == "" or !bluprint_mode:
+		return
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
 		_add_placeable()
 		if placeables_info[bluprint_spawn_name].type == "tile":
