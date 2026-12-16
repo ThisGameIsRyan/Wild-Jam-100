@@ -18,6 +18,7 @@ var tile_materials: Dictionary = {
 }
 
 var floor_tiles: Dictionary
+var objects_positions: Dictionary
 var blocked_tiles: Array
 var pole_node_positions: Array
 
@@ -183,6 +184,7 @@ func _add_placeable(stability: int = -1):
 	
 	if placeable.type == "object":
 		object_container.add_child(placeable_node)
+		objects_positions[bluprint_spawn_location] = placeable_node
 		floor_tiles.merge(tiles_to_add)
 		placeable_node.placement()
 		return
