@@ -14,10 +14,11 @@ func _ready() -> void:
 	position = CAMERA_OFFSET
 	rotation.x = CAMERA_START_ANGLE_X
 
-	current_scene.get_node("UI/Blueprint").visible = current_scene.bluprint_mode
-	if !current_scene.bluprint_mode:
-		current_scene.clear_blueprint()
-	blueprint_raycast.enabled = current_scene.bluprint_mode
+	if current_scene.name == "AirBalloon":
+		current_scene.get_node("UI/Blueprint").visible = current_scene.bluprint_mode
+		if !current_scene.bluprint_mode:
+			current_scene.clear_blueprint()
+		blueprint_raycast.enabled = current_scene.bluprint_mode
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta) -> void:
@@ -34,7 +35,7 @@ func _input(event) -> void:
 
 		blueprint_raycast.target_position = project_ray_normal(event.position) * 150.0
 
-	if Input.is_action_just_pressed("bluprint_mode") and current_scene.name == "AirBalloon":
+	if current_scene.name == "AirBalloon" and Input.is_action_just_pressed("bluprint_mode") and current_scene.name == "AirBalloon":
 		current_scene.bluprint_mode = !current_scene.bluprint_mode;
 		current_scene.bluprint_ui.visible = current_scene.bluprint_mode
 		if !current_scene.bluprint_mode:
