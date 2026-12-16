@@ -8,6 +8,7 @@ uniform sampler2D noise2 : source_color, filter_linear_mipmap, repeat_enable;
 uniform float tile_size = 300.0;
 
 global uniform float wind_speed;
+global uniform float wind_offset;
 
 varying vec3 world_pos;
 
@@ -20,7 +21,7 @@ void vertex() {
 void fragment() {
 	float depth = texture(Depth, SCREEN_UV).x;
 	
-	vec2 scroll = vec2(0.0, -TIME * wind_speed / tile_size) * 50.0;
+	vec2 scroll = vec2(0.0, -wind_offset / tile_size * 50.0);
 	vec2 base_uv = world_pos.xz / tile_size * 50.0;
 	
 	vec4 noise_tex1 = texture(noise1, base_uv + vec2(sin(PI / 6.0), cos(PI / 6.0)) * TIME * 0.00793 + scroll);
