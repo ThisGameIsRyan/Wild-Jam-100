@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b6tevrbk3um23" path="res://Scripts/air_balloon.gd" id="1_ksahd"]
 [ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/Player/player.tscn" id="2_6a3i2"]
 [ext_resource type="Resource" uid="uid://tmkiqw3sf1k3" path="res://Assets/Sounds/Ambience/balloon_ambience.tres" id="2_tteii"]
+[ext_resource type="PackedScene" uid="uid://t50qg15xgev1" path="res://Scenes/air_balloon_defense.tscn" id="3_hkc6s"]
 [ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
 [ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
@@ -82,6 +83,9 @@ directional_shadow_max_distance = 295.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
 environment = SubResource("Environment_t7nd6")
+
+[node name="AirBalloonDefense" parent="." unique_id=1102369575 instance=ExtResource("3_hkc6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)

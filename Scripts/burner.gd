@@ -13,6 +13,7 @@ var wind_offset: float = 0.0
 var nearby_logs: Array
 
 # Signals
+signal burner_damage
 signal burner_destroyed
 
 # Called when the node enters the scene tree for the first time.
@@ -35,6 +36,8 @@ func placement():
 
 func change_health(amount: int):
 	health = min(health + amount, max_health)
+
+	burner_damage.emit()
 
 	if health <= 0:
 		sprite.visible = false

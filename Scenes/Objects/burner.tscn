@@ -11,7 +11,7 @@ height = 3.0
 script = ExtResource("1_hlmkr")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1007819174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(0.667, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 2.25, 0)
 layers = 4
 billboard = 2
 transparent = false
