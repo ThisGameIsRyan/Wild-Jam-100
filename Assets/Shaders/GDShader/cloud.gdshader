@@ -7,6 +7,7 @@ uniform sampler2D noise_texture : filter_linear;
 uniform vec2 noise_scale  = vec2(1.0);
 
 global uniform float wind_speed;
+global uniform float wind_offset; 
 
 float hash( uint x ) {
 	x += ( x << 10u );
@@ -24,7 +25,7 @@ float random(inout uint random_index, uint seed, uint index, uint amount){
 
 vec2 pick_spawn(uint seed, uint index, uint amount, float time) {
 	uint random_index = -1u;
-	vec2 scroll = vec2(0.0, -time * wind_speed / (2.0 * spawn_radius));
+	vec2 scroll = vec2(0.0, -wind_offset / (2.0 * spawn_radius));
 
 	float dist = sqrt(abs(random(random_index, seed, index, amount)));
 	float angle = random(random_index, seed, index, amount) * TAU;
@@ -82,7 +83,7 @@ void process(){
 	CUSTOM.z = min(1.0, CUSTOM.z + DELTA);
 	life_fade *= smoothstep(0.0, 1.0, CUSTOM.z) * (1.0 - smoothstep(0.85, 1.0, dist));
 	
-	vec2 scroll = vec2(0.0, -TIME * wind_speed / (2.0 * spawn_radius));
+	vec2 scroll = vec2(0.0, -wind_offset / (2.0 * spawn_radius));
 	float noise = texture(noise_texture, ((local_pos + 1.0) / 2.0 + scroll) * noise_scale).r;
 	
 	TRANSFORM[0].xyz = vec3(random_scale, 0.0, 0.0) * life_fade * noise;

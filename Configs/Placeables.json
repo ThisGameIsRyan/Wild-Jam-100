@@ -41,5 +41,12 @@
 			true,
 			false
 		]
+	},
+	"burner": {
+		"type": "object",
+		"categoty": "",
+		"has_proxy": false,
+		"scene_file": "burner.tscn",
+		"icon_file": ""
 	}
 }
