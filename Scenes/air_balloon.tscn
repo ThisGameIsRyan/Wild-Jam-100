@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bh13ucs33hvtk"]
 
 [ext_resource type="Script" uid="uid://b6tevrbk3um23" path="res://Scripts/air_balloon.gd" id="1_ksahd"]
-[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/player.tscn" id="2_6a3i2"]
+[ext_resource type="PackedScene" uid="uid://bj3rs2qcxf5xt" path="res://Scenes/Player/player.tscn" id="2_6a3i2"]
 [ext_resource type="Resource" uid="uid://tmkiqw3sf1k3" path="res://Assets/Sounds/Ambience/balloon_ambience.tres" id="2_tteii"]
 [ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
 [ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
