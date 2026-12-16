@@ -1,10 +1,25 @@
 [gd_scene format=3 uid="uid://xri6300nrou2"]
 
-[ext_resource type="ArrayMesh" uid="uid://cogwvmpey1gcr" path="res://Assets/Models/Meshes/tile_base.res" id="1_ki401"]
+[ext_resource type="Shader" uid="uid://cppaed06veu1i" path="res://Assets/Shaders/GDShader/blueprint.gdshader" id="1_efslx"]
+[ext_resource type="ArrayMesh" uid="uid://ioy0da0qwxka" path="res://Assets/Models/Meshes/tile_base.res" id="1_ki401"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_asj12"]
+render_priority = 0
+shader = ExtResource("1_efslx")
+shader_parameter/is_active = true
+shader_parameter/number_of_bands = 200
+shader_parameter/alpha_fall_off = 1.0
+shader_parameter/alpha_offset = 0.4
+shader_parameter/alpha_contrast = 0.1
+shader_parameter/fresnel_intensty = 1.0
+shader_parameter/noise_intensty = 0.2
+shader_parameter/color = Color(0.2236, 0.60543996, 0.86, 1)
+shader_parameter/fresnel_color = Color(0.4959, 0.726595, 0.87, 1)
 
 [sub_resource type="HeightMapShape3D" id="HeightMapShape3D_wxe08"]
 
 [node name="FloorWood" type="MeshInstance3D" unique_id=639028578]
+material_overlay = SubResource("ShaderMaterial_asj12")
 mesh = ExtResource("1_ki401")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1133161103 groups=["wood"]]

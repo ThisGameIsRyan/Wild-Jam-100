@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsm6behhm2ban"]
 
 [ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="1_65igj"]
+[ext_resource type="Script" uid="uid://duhq3j43pwe42" path="res://Scripts/pole.gd" id="1_ed6ud"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="2_rtcv1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wxe08"]
@@ -8,6 +9,7 @@ radius = 0.075
 height = 0.9597168
 
 [node name="Pole" type="StaticBody3D" unique_id=1582608091]
+script = ExtResource("1_ed6ud")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=822782286]
 transform = Transform3D(0.15, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0.48, 0)

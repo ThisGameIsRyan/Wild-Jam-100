@@ -1,0 +1,45 @@
+{
+	"wood": {
+		"type": "tile",
+		"categoty": "Base",
+		"has_proxy": false,
+		"scene_file": "floor_wood.tscn",
+		"icon_file": ""
+	},
+	"pole": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "pole.tscn",
+		"icon_file": ""
+	},
+	"lift": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "lift.tscn",
+		"icon_file": "",
+		"offset": [
+			-2.0,
+			-1.0
+		],
+		"blocked_size_x": 5,
+		"blocked_tiles": [
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false
+		]
+	}
+}

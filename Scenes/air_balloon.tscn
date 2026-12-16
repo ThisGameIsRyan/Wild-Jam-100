@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
+[ext_resource type="Shader" uid="uid://dfpvacq4sd0ex" path="res://Assets/Shaders/GDShader/blueprint_vignette.gdshader" id="9_lkpfx"]
+[ext_resource type="Theme" uid="uid://ivdytnifypts" path="res://Assets/GUI/Themes/Blueprint.tres" id="10_lkpfx"]
+[ext_resource type="Script" uid="uid://dooh23tqbmhul" path="res://Scripts/GUI/categoty_button.gd" id="11_hkc6s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -22,8 +25,45 @@ fog_mode = 1
 fog_light_color = Color(0.85, 0.92249995, 1, 1)
 fog_light_energy = 0.8
 fog_density = 1.0
-fog_depth_begin = 100.0
-fog_depth_end = 150.0
+fog_depth_begin = 250.0
+fog_depth_end = 300.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_c66w7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ctja"]
+shader = ExtResource("9_lkpfx")
+shader_parameter/alpha = 1.0
+shader_parameter/inner_radius = 0.0
+shader_parameter/outer_radius = 1.6
+
+[sub_resource type="Gradient" id="Gradient_5morp"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qgys2"]
+gradient = SubResource("Gradient_5morp")
+width = 1
+
+[sub_resource type="Gradient" id="Gradient_lkpfx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n7m1d"]
+gradient = SubResource("Gradient_lkpfx")
+width = 100
+height = 100
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkpfx"]
+bg_color = Color(0.714, 0.84, 0.8316, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.05490196, 0.047058824, 0.16862746, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_detail = 4
+expand_margin_left = 1.0
+expand_margin_right = 1.0
 
 [node name="AirBalloon" type="Node3D" unique_id=1646913794]
 script = ExtResource("1_ksahd")
@@ -33,12 +73,12 @@ ambience = ExtResource("2_tteii")
 transform = Transform3D(0.80385685, -0.33691135, 0.49020907, 0, 0.8241262, 0.56640625, -0.5948228, -0.45530954, 0.66247946, 0, 0, 0)
 light_energy = 0.1
 shadow_enabled = true
-directional_shadow_split_1 = 0.055
-directional_shadow_split_2 = 0.3
-directional_shadow_split_3 = 0.71
+directional_shadow_split_1 = 0.172
+directional_shadow_split_2 = 0.435
+directional_shadow_split_3 = 0.667
 directional_shadow_blend_splits = true
 directional_shadow_fade_start = 1.0
-directional_shadow_max_distance = 145.0
+directional_shadow_max_distance = 295.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
 environment = SubResource("Environment_t7nd6")
@@ -89,3 +129,95 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="Clouds" parent="." unique_id=1734881044 instance=ExtResource("8_yqh36")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=610438809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
+collision_layer = 512
+collision_mask = 512
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2095872196]
+shape = SubResource("WorldBoundaryShape3D_c66w7")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=951562440]
+
+[node name="Blueprint" type="TextureRect" parent="UI" unique_id=1831348385]
+material = SubResource("ShaderMaterial_6ctja")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_lkpfx")
+texture = SubResource("GradientTexture1D_qgys2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Blueprint" unique_id=589716055]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -55.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BaseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=604206080]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("GradientTexture2D_n7m1d")
+stretch_mode = 0
+script = ExtResource("11_hkc6s")
+
+[node name="BaseCategoty" type="Panel" parent="UI/Blueprint/HBoxContainer/BaseButton" unique_id=2083191051]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -351.0
+offset_right = 151.0
+offset_bottom = -51.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty" unique_id=79399947]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="CategotyLabel" type="Panel" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer" unique_id=346060650]
+custom_minimum_size = Vector2(0, 11)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lkpfx")
+
+[node name="Label" type="Label" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/CategotyLabel" unique_id=298759450]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = -1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+text = "Base"
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer" unique_id=2089958472]
+custom_minimum_size = Vector2(0, 288)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/ScrollContainer" unique_id=1985100551]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+
+[node name="GridContainer" type="GridContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/ScrollContainer/MarginContainer" unique_id=609959034]
+layout_mode = 2
+size_flags_horizontal = 20
+theme_override_constants/h_separation = 4
+columns = 3

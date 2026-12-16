@@ -9,31 +9,34 @@ colors = PackedColorArray(0.5589, 0.69, 0.648485, 1, 0.7708, 0.82, 0.80442, 1)
 gradient = SubResource("Gradient_8f4h4")
 
 [sub_resource type="Gradient" id="Gradient_w6do1"]
-offsets = PackedFloat32Array(0.7718631, 0.8973384)
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.7338403)
 colors = PackedColorArray(0, 0, 0, 1, 0.99, 0.99, 0.99, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8f4h4"]
-frequency = 0.0615
+frequency = 0.0204
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s7ftk"]
 width = 500
-height = 500
+height = 2000
 noise = SubResource("FastNoiseLite_8f4h4")
 color_ramp = SubResource("Gradient_w6do1")
 seamless = true
 
-[sub_resource type="Gradient" id="Gradient_o52tu"]
-offsets = PackedFloat32Array(0.7718631, 0.8973384)
+[sub_resource type="Gradient" id="Gradient_lrmro"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.62737644)
 colors = PackedColorArray(0, 0, 0, 1, 0.99, 0.99, 0.99, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_s7ftk"]
-frequency = 0.0615
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lrmro"]
+seed = 1
+frequency = 0.0083
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w6do1"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hv51y"]
 width = 500
-height = 500
-noise = SubResource("FastNoiseLite_s7ftk")
-color_ramp = SubResource("Gradient_o52tu")
+height = 2000
+noise = SubResource("FastNoiseLite_lrmro")
+color_ramp = SubResource("Gradient_lrmro")
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o52tu"]
@@ -41,14 +44,15 @@ render_priority = 0
 shader = ExtResource("1_lrmro")
 shader_parameter/color_ramp = SubResource("GradientTexture1D_7kx3l")
 shader_parameter/noise1 = SubResource("NoiseTexture2D_s7ftk")
-shader_parameter/noise2 = SubResource("NoiseTexture2D_w6do1")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_hv51y")
+shader_parameter/tile_size = 300.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_8f4h4"]
 material = SubResource("ShaderMaterial_o52tu")
-size = Vector2(300, 300)
+size = Vector2(600, 600)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gkyrh"]
-size = Vector2(300, 300)
+size = Vector2(600, 600)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lrmro"]
 size = Vector3(200, 0.001, 200)
@@ -57,7 +61,7 @@ size = Vector3(200, 0.001, 200)
 mesh = SubResource("PlaneMesh_8f4h4")
 
 [node name="SeaFloor" type="MeshInstance3D" parent="." unique_id=2039024557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
 mesh = SubResource("PlaneMesh_gkyrh")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=532524397 groups=["water"]]
