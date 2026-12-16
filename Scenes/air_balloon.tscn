@@ -158,14 +158,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 5.0
 offset_top = -55.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="BaseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=604206080]
 custom_minimum_size = Vector2(50, 50)
-custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = SubResource("GradientTexture2D_n7m1d")
+ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("11_hkc6s")
 
