@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
 [ext_resource type="Shader" uid="uid://dfpvacq4sd0ex" path="res://Assets/Shaders/GDShader/blueprint_vignette.gdshader" id="9_lkpfx"]
 [ext_resource type="Theme" uid="uid://ivdytnifypts" path="res://Assets/GUI/Themes/Blueprint.tres" id="10_lkpfx"]
-[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="11_ws8vy"]
+[ext_resource type="Script" uid="uid://dooh23tqbmhul" path="res://Scripts/GUI/categoty_button.gd" id="11_hkc6s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -161,14 +161,15 @@ offset_top = -55.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="TextureButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=604206080]
+[node name="BaseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=604206080]
 custom_minimum_size = Vector2(50, 50)
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = SubResource("GradientTexture2D_n7m1d")
 stretch_mode = 0
+script = ExtResource("11_hkc6s")
 
-[node name="Panel" type="Panel" parent="UI/Blueprint/HBoxContainer/TextureButton" unique_id=2083191051]
+[node name="BaseCategoty" type="Panel" parent="UI/Blueprint/HBoxContainer/BaseButton" unique_id=2083191051]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -180,19 +181,19 @@ offset_bottom = -51.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 
-[node name="BaseCategoty" type="VBoxContainer" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel" unique_id=79399947]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty" unique_id=79399947]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 
-[node name="CategotyLabel" type="Panel" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty" unique_id=346060650]
+[node name="CategotyLabel" type="Panel" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer" unique_id=346060650]
 custom_minimum_size = Vector2(0, 11)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lkpfx")
 
-[node name="Label" type="Label" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/CategotyLabel" unique_id=298759450]
+[node name="Label" type="Label" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/CategotyLabel" unique_id=298759450]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -204,44 +205,19 @@ grow_horizontal = 2
 text = "Base"
 vertical_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty" unique_id=2089958472]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer" unique_id=2089958472]
 custom_minimum_size = Vector2(0, 288)
 layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer" unique_id=1985100551]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/ScrollContainer" unique_id=1985100551]
 layout_mode = 2
 theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 4
 
-[node name="GridContainer" type="GridContainer" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer" unique_id=609959034]
+[node name="GridContainer" type="GridContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/ScrollContainer/MarginContainer" unique_id=609959034]
 layout_mode = 2
 size_flags_horizontal = 20
 theme_override_constants/h_separation = 4
 columns = 3
-
-[node name="TextureButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer" unique_id=2019753048]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-texture_normal = ExtResource("11_ws8vy")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="TextureButton2" type="TextureButton" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer" unique_id=312241010]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-texture_normal = ExtResource("11_ws8vy")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="TextureButton3" type="TextureButton" parent="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer" unique_id=1850672708]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-texture_normal = ExtResource("11_ws8vy")
-ignore_texture_size = true
-stretch_mode = 0
-
-[connection signal="pressed" from="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer/TextureButton" to="." method="_select" binds= [0]]
-[connection signal="pressed" from="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer/TextureButton2" to="." method="_select" binds= [1]]
-[connection signal="pressed" from="UI/Blueprint/HBoxContainer/TextureButton/Panel/BaseCategoty/ScrollContainer/MarginContainer/GridContainer/TextureButton3" to="." method="_select" binds= [2]]
