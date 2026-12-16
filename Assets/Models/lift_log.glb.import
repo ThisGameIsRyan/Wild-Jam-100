@@ -41,6 +41,13 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Cylinder_1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Shaders/pulley_log.tres",
+"use_external/path": "uid://cuxla168kjr4p"
+}
+},
 "meshes": {
 "lift_log_Cylinder": {
 "generate/lightmap_uv": 0,

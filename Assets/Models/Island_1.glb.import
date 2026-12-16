@@ -41,6 +41,13 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Top": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Shaders/grass_fill.tres",
+"use_external/path": "uid://fm3oh82np6g5"
+}
+},
 "meshes": {
 "Island_1_Plane": {
 "generate/lightmap_uv": 0,
