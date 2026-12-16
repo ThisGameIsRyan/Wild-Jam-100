@@ -2,16 +2,11 @@ extends CharacterBody3D
 
 const SPEED := 3.0
 const JUMP_VELOCITY := 4.5
-const CAMERA_OFFSET := Vector3(0, 6, 10)
-const CAMERA_START_ANGLE_X := -PI / 6
-const CAMERA_START_ANGLE_Y := 0
-const CAMERA_ANGLE_RANGE := -PI / 128
 
 @export var can_jump = true
 
 @export var hit_delay := 0.0 # seconds
 
-@onready var camera: Camera3D = $PlayerCamera
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
 # audio vars
@@ -29,8 +24,7 @@ var can_hit := true
 var time_since_last_hit := 0.5
 
 func _ready() -> void:
-	camera.position = CAMERA_OFFSET
-	camera.rotation.x = CAMERA_START_ANGLE_X
+	pass
 
 func _process(_delta: float) -> void:
 	if get_viewport().get_visible_rect().size != viewport_size:
@@ -71,14 +65,7 @@ func _physics_process(delta):
 		_step_timer = 0
 
 
-func _input(event):
-	if event is InputEventMouseMotion:
-		var relatve_mouse_position: Vector2 = event.position / viewport_size
-		camera.rotation.x = lerp(CAMERA_START_ANGLE_X - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_X + CAMERA_ANGLE_RANGE, relatve_mouse_position.y)
-		camera.rotation.y = lerp(CAMERA_START_ANGLE_Y - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_Y + CAMERA_ANGLE_RANGE, relatve_mouse_position.x)
-		
-		# print("Mouse Motion at: ", event.position / viewport_size)
-	
+func _input(_event):
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
 			var closest_resource: Node3D

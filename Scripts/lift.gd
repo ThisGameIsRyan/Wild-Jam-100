@@ -23,6 +23,9 @@ var flip_lever: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	platform.position = Vector3.ZERO
+	lever.position = Vector3.ZERO
+	
 	main_rope.start_point = Vector3(0, 2.0, 0)
 	main_rope.subdivisions = 1
 	
