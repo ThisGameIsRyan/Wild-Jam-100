@@ -4,8 +4,9 @@
 [ext_resource type="ArrayMesh" uid="uid://4wee2o1g2dlo" path="res://Assets/Models/Meshes/icosphere.res" id="1_a27o4"]
 
 [node name="Clouds" type="GPUParticles3D" unique_id=1734881044]
+cast_shadow = 2
 gi_mode = 2
-amount = 8000
+amount = 16000
 lifetime = 20.0
 preprocess = 20.0
 visibility_aabb = AABB(-160, -30, -160, 320, 40, 320)

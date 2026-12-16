@@ -1,5 +1,7 @@
 shader_type spatial;
-render_mode unshaded;
+render_mode unshaded, cull_disabled;
+
+uniform bool is_active = true;
 
 uniform int number_of_bands = 200;
 uniform float alpha_fall_off = 1.0;
@@ -16,6 +18,8 @@ float fresnel(vec3 normal, vec3 view)
 }
 
 void fragment() {
+	if (!is_active)
+		discard;
 	float noise = (fract(sin(dot(SCREEN_UV, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0;
 	vec2 uv = vec2(SCREEN_UV.x, mix(SCREEN_UV.y, noise + TIME * 20.0, 0.001 * noise_intensty));
 	float fresnel = fresnel(NORMAL, VIEW);

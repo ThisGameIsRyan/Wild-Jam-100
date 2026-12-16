@@ -2,10 +2,11 @@ shader_type particles;
 
 uniform float spawn_radius = 150.0;
 uniform float density = 0.3;
-uniform float wind_speed = 5.0;
 
 uniform sampler2D noise_texture : filter_linear;
 uniform vec2 noise_scale  = vec2(1.0);
+
+global uniform float wind_speed;
 
 float hash( uint x ) {
 	x += ( x << 10u );
@@ -64,6 +65,8 @@ void process(){
 	
 	float random_scale = mix(4.0, 8.0, random(random_index, RANDOM_SEED, INDEX, NUMBER));
 	TRANSFORM[3].z -= wind_speed * -DELTA;
+	
+	TRANSFORM[3].y = EMISSION_TRANSFORM[3].y + min(wind_speed / 5.0, 1.0) * sin(TIME) * 0.5;
 	
 	vec2 local_pos = (TRANSFORM[3].xz - EMISSION_TRANSFORM[3].xz) / spawn_radius;
 	float dist = length(local_pos); 
