@@ -2,10 +2,6 @@ extends CharacterBody3D
 
 #const SPEED := 3.0
 const JUMP_VELOCITY := 4.5
-const CAMERA_OFFSET := Vector3(0, 6, 10)
-const CAMERA_START_ANGLE_X := -PI / 6
-const CAMERA_START_ANGLE_Y := 0
-const CAMERA_ANGLE_RANGE := -PI / 128
 
 @export var can_jump = true
 
@@ -46,16 +42,16 @@ var _step_timer := 0.0
 @onready var grass_step: AudioStreamPlayer3D = $FootstepSounds/grass_step
 @onready var wood_step: AudioStreamPlayer3D = $FootstepSounds/wood_step
 
-#Resource hitting
+# Resource hitting
 var resources_in_range: Array[Node3D] = []
 var can_hit := true
 var time_since_last_hit := 0.5
-var combo_comp : ComboComponent
+var combo_comp: ComboComponent
+
+# Objects Interaction
+var objects_in_range: Array[Node3D] = []
 
 func _ready() -> void:
-	camera.position = CAMERA_OFFSET
-	camera.rotation.x = CAMERA_START_ANGLE_X
-
 	combo_comp = get_node("ComboComponent")
 
 	# var material := StandardMaterial3D.new()
@@ -81,7 +77,7 @@ func _physics_process(delta):
 	var drag_direction = Vector3.ZERO
 	
 	if player_velocity.length() > 0.1:
-		drag_direction = -player_velocity.normalized()
+		drag_direction = - player_velocity.normalized()
 	
 	var target_position = global_position + drag_direction * spring_length
 
@@ -142,47 +138,50 @@ func _physics_process(delta):
 	else:
 		_step_timer = 0
 
-func _input(event):
-	if event is InputEventMouseMotion:
-		var relatve_mouse_position: Vector2 = event.position / viewport_size
-		camera.rotation.x = lerp(CAMERA_START_ANGLE_X - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_X + CAMERA_ANGLE_RANGE, relatve_mouse_position.y)
-		camera.rotation.y = lerp(CAMERA_START_ANGLE_Y - CAMERA_ANGLE_RANGE, CAMERA_START_ANGLE_Y + CAMERA_ANGLE_RANGE, relatve_mouse_position.x)
-		
-		# print("Mouse Motion at: ", event.position / viewport_size)
-	
+func _input(_event):
 	if Input.is_action_just_pressed("interact"):
 		if (can_hit and !resources_in_range.is_empty()):
 			var closest_resource: Node3D
 			var closest_dist: float = INF # so much higher than the interact radius will ever be
 			for resource_node in resources_in_range:
-				if (resource_node.position.distance_to(position) < closest_dist):
+				if (resource_node.position.distance_squared_to(position) < closest_dist):
 					closest_resource = resource_node
-					closest_dist = resource_node.position.distance_to(position)
+					closest_dist = resource_node.position.distance_squared_to(position)
 			if (closest_resource != null and closest_resource.has_method("interact")):
 				closest_resource.interact(combo_comp.current_combo, self)
 				can_hit = false
+				get_viewport().set_input_as_handled()
+		elif !objects_in_range.is_empty():
+			var closest_object: Node3D
+			var closest_dist: float = INF
+			for object_node in objects_in_range:
+				if object_node.position.distance_squared_to(position) < closest_dist:
+					closest_object = object_node
+					closest_dist = object_node.position.distance_squared_to(position)
+			if (closest_object != null and closest_object.has_method("object_interact")):
+				closest_object.object_interact()
+				can_hit = false
+				get_viewport().set_input_as_handled()
 
 # connecting and releasing resources
-func _unhandled_input(event:InputEvent)->void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
-		print("INTERACT PRESSED!")
-		
-		var items: = area.get_overlapping_bodies()
-		print("Detected ", items.size())
+		# print("INTERACT PRESSED!")
+		var items := area.get_overlapping_bodies()
+		# print("Detected ", items.size())
 		
 		for item in items:
-			print("Connecting to: ", item.name)
-			print("Class: ", item.get_class())
-			print("Is RigidBody3D: ", item is RigidBody3D)
-			
+			# print("Connecting to: ", item.name)
+			# print("Class: ", item.get_class())
+			# print("Is RigidBody3D: ", item is RigidBody3D)
 			# if !itemList.has(item):
 			if item is RigidBody3D and not itemList.has(item):
 			# if item is StaticBody3D and not itemList.has(item):
-				print("Connecting to: ", item.name)
+				# print("Connecting to: ", item.name)
 				ConnectItem(item)
 				return
 	
-		print("No new resource found!")
+		# print("No new resource found!")
 		RemoveItem()
 
 func ConnectItem(item: RigidBody3D) -> void:
@@ -252,6 +251,8 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if (parent_ref):
 		if (parent_ref.has_method("interact")):
 			resources_in_range.append(parent_ref)
+		elif (parent_ref.has_method("object_interact")):
+			objects_in_range.append(parent_ref)
 
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
@@ -260,6 +261,8 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		if (parent_ref.has_method("interact")):
 			if (parent_ref in resources_in_range):
 				resources_in_range.erase(parent_ref)
+			elif (parent_ref in objects_in_range):
+				objects_in_range.erase(parent_ref)
 
 func handle_minigame_end(damage: ResourceMinigame.DamageType):
 	combo_comp.process_input(damage)

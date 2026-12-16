@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xri6300nrou2"]
 
 [ext_resource type="Shader" uid="uid://cppaed06veu1i" path="res://Assets/Shaders/GDShader/blueprint.gdshader" id="1_efslx"]
-[ext_resource type="ArrayMesh" uid="uid://cogwvmpey1gcr" path="res://Assets/Models/Meshes/tile_base.res" id="1_ki401"]
+[ext_resource type="ArrayMesh" uid="uid://ioy0da0qwxka" path="res://Assets/Models/Meshes/tile_base.res" id="1_ki401"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_asj12"]
 render_priority = 0

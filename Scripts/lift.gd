@@ -77,7 +77,7 @@ func _update_ropes() -> void:
 	main_rope.end_point = Vector3(0, lift_height + 2.5, 0)
 	main_rope.update_rope()
 
-func interact() -> void:
+func object_interact() -> void:
 	if is_platform_moving:
 		is_in_sky = !is_in_sky
 		velocity = - velocity
