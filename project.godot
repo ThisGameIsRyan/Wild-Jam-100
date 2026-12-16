@@ -319,9 +319,13 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [layer_names]
 
+3d_render/layer_3="Object"
+3d_render/layer_5="Enemy"
+3d_render/layer_11="player"
 3d_physics/layer_1="Ground or Non-interactable"
 3d_physics/layer_2="Resource"
 3d_physics/layer_3="Object"
+3d_physics/layer_4="Item"
 3d_physics/layer_9="Player"
 3d_physics/layer_10="Blueprint"
 
@@ -345,6 +349,10 @@ anti_aliasing/quality/msaa_3d=2
 [shader_globals]
 
 wind_speed={
+"type": "float",
+"value": 0.0
+}
+wind_offset={
 "type": "float",
 "value": 0.0
 }
