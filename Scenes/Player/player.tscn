@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/Player/player_controller.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="2_rcvs5"]
 [ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/Player/player_camera.tscn" id="3_igrcy"]
 [ext_resource type="AudioStream" uid="uid://dwdxkg6q0oer3" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft A.wav" id="3_pu2lt"]
 [ext_resource type="AudioStream" uid="uid://bvl4balnwcjsf" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft B.wav" id="4_ukyrk"]
@@ -27,6 +28,8 @@ height = 0.8
 [sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
 radius = 1.0046462
 
+[sub_resource type="BoxMesh" id="BoxMesh_aqm4k"]
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g3esq"]
 streams_count = 5
 stream_0/stream = ExtResource("3_pu2lt")
@@ -47,6 +50,7 @@ collision_layer = 256
 collision_mask = 255
 platform_floor_layers = 4278190335
 script = ExtResource("1_cvnsp")
+rope_scene = ExtResource("2_rcvs5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1964124975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -65,10 +69,15 @@ texture = ExtResource("1_v0iea")
 [node name="PlayerCamera" parent="." unique_id=2094592138 instance=ExtResource("3_igrcy")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1709487448]
-collision_mask = 7
+collision_mask = 8199
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=611648276]
 shape = SubResource("SphereShape3D_xfxh1")
+
+[node name="LineMesh" type="MeshInstance3D" parent="Area3D" unique_id=980118144]
+transform = Transform3D(1, 3.5311132e-10, 0, -3.5311132e-10, 1, 0, 0, 0, 1, 0, 5.9604645e-08, 0)
+visible = false
+mesh = SubResource("BoxMesh_aqm4k")
 
 [node name="FootstepSounds" type="Node3D" parent="." unique_id=2105675399]
 
