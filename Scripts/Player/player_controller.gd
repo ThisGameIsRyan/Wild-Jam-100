@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-const SPEED := 3.0
+#const SPEED := 3.0
 const JUMP_VELOCITY := 4.5
 const CAMERA_OFFSET := Vector3(0, 6, 10)
 const CAMERA_START_ANGLE_X := -PI / 6
@@ -13,6 +13,29 @@ const CAMERA_ANGLE_RANGE := -PI / 128
 
 @onready var camera: Camera3D = $PlayerCamera
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+
+# replace speed constant with below
+# speed can change with # of items being carried
+@export var moveSpeed := 3
+@export var strength := 5
+
+@export var acceleration := 5
+@export var deceleration := 3
+
+@export var jointScene: PackedScene
+@onready var area: Area3D = $Area3D
+
+# @onready var line_mesh: MeshInstance3D = $LineMesh
+@export var rope_scene: PackedScene
+var rope_list: Array[Node3D] = []
+
+@export var spring_strength := 5.0
+@export var spring_damping := 6.0
+@export var spring_length := 0.25
+
+# list tracking resources
+var itemList: Array[RigidBody3D] = []
+var jointList: Array[Generic6DOFJoint3D] = []
 
 # audio vars
 @export var step_interval := 0.5 # seconds between steps
@@ -35,6 +58,11 @@ func _ready() -> void:
 
 	combo_comp = get_node("ComboComponent")
 
+	# var material := StandardMaterial3D.new()
+	# material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	# material.albedo_color = Color.CYAN
+	# line_mesh.material_override = material
+
 func _process(_delta: float) -> void:
 	if get_viewport().get_visible_rect().size != viewport_size:
 		viewport_size = get_viewport().get_visible_rect().size
@@ -45,21 +73,62 @@ func _process(_delta: float) -> void:
 			can_hit = true
 			time_since_last_hit = 0.0
 
+	update_connection_lines()
+
 func _physics_process(delta):
+	# Spring physics for carried resources
+	var player_velocity = Vector3(velocity.x, 0, velocity.z)
+	var drag_direction = Vector3.ZERO
+	
+	if player_velocity.length() > 0.1:
+		drag_direction = -player_velocity.normalized()
+	
+	var target_position = global_position + drag_direction * spring_length
+
+	for item in itemList:
+		if not is_instance_valid(item):
+			continue
+
+		# Spring force toward trailing position
+		var offset = target_position - item.global_position
+		var force = offset * spring_strength
+
+		# Damping relative to player movement
+		var relative_velocity = item.linear_velocity - player_velocity
+		force -= relative_velocity * spring_damping
+
+		# Apply spring force
+		item.apply_central_force(force)
+	
 	if can_jump and is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y += JUMP_VELOCITY
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
+	# Carry multiplier
+	var carryMultiplier := 1.0
+	if strength > 0:
+		carryMultiplier = max(1.0 - float(itemList.size()) / float(strength), 0.0)
+
+	var currentSpeed := moveSpeed * carryMultiplier
+
 	var input_direction = Input.get_vector("left", "right", "up", "down")
 	var direction = (transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
+	
+	var horizontalVelocity := Vector3(velocity.x, 0, velocity.z)
+	
 	if direction:
-		velocity.x = velocity.move_toward(direction * SPEED, SPEED * delta * 5).x
-		velocity.z = velocity.move_toward(direction * SPEED, SPEED * delta * 5).z
+		# velocity.x = velocity.move_toward(direction * SPEED, SPEED * delta * 5).x
+		# velocity.z = velocity.move_toward(direction * SPEED, SPEED * delta * 5).z
+		horizontalVelocity = horizontalVelocity.move_toward(direction * currentSpeed, moveSpeed * delta * acceleration)
 	else:
-		velocity.x = velocity.move_toward(Vector3.ZERO, SPEED * delta * 3).x
-		velocity.z = velocity.move_toward(Vector3.ZERO, SPEED * delta * 3).z
+		# velocity.x = velocity.move_toward(Vector3.ZERO, SPEED * delta * 3).x
+		# velocity.z = velocity.move_toward(Vector3.ZERO, SPEED * delta * 3).z
+		horizontalVelocity = horizontalVelocity.move_toward(Vector3.ZERO, moveSpeed * delta * deceleration)
+
+	velocity.x = horizontalVelocity.x
+	velocity.z = horizontalVelocity.z
 
 	move_and_slide()
 	
@@ -72,7 +141,6 @@ func _physics_process(delta):
 			_step_timer = step_interval
 	else:
 		_step_timer = 0
-
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -93,6 +161,83 @@ func _input(event):
 			if (closest_resource != null and closest_resource.has_method("interact")):
 				closest_resource.interact(combo_comp.current_combo, self)
 				can_hit = false
+
+# connecting and releasing resources
+func _unhandled_input(event:InputEvent)->void:
+	if event.is_action_pressed("interact"):
+		print("INTERACT PRESSED!")
+		
+		var items: = area.get_overlapping_bodies()
+		print("Detected ", items.size())
+		
+		for item in items:
+			print("Connecting to: ", item.name)
+			print("Class: ", item.get_class())
+			print("Is RigidBody3D: ", item is RigidBody3D)
+			
+			# if !itemList.has(item):
+			if item is RigidBody3D and not itemList.has(item):
+			# if item is StaticBody3D and not itemList.has(item):
+				print("Connecting to: ", item.name)
+				ConnectItem(item)
+				return
+	
+		print("No new resource found!")
+		RemoveItem()
+
+func ConnectItem(item: RigidBody3D) -> void:
+	if itemList.size() >= strength:
+		return
+
+	if itemList.has(item):
+		return
+
+	item.sleeping = false
+	itemList.append(item)
+
+	var rope = rope_scene.instantiate()
+
+	# Set endpoints before adding to the scene
+	rope.start_point = global_position
+	rope.end_point = item.global_position
+	rope.use_world = true
+
+	get_tree().current_scene.add_child(rope)
+
+	rope_list.append(rope)
+
+	# Generate rope after initialization
+	rope.update_rope()
+
+func RemoveItem() -> void:
+	if itemList.is_empty():
+		return
+
+	itemList.pop_back()
+
+	if not rope_list.is_empty():
+		var rope = rope_list.pop_back()
+
+		if is_instance_valid(rope):
+			rope.queue_free()
+
+func update_connection_lines():
+	for i in range(itemList.size()):
+		if i >= rope_list.size():
+			continue
+
+		var item = itemList[i]
+		var rope = rope_list[i]
+
+		if not is_instance_valid(item) or not is_instance_valid(rope):
+			continue
+
+		# Update endpoints
+		rope.start_point = global_position
+		rope.end_point = item.global_position
+
+		# Regenerate mesh
+		rope.update_rope()
 
 func play_step_sounds():
 	if floor_type_detector.is_colliding():
