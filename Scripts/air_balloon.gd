@@ -5,12 +5,13 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var player_camera: Camera3D = $Player/PlayerCamera
 @onready var blueprint_raycast: RayCast3D = $Player/PlayerCamera/RayCast3D
+@onready var bluprint_ui: TextureRect = $UI/Blueprint
 
 const adjacent_directions: Array[Vector3i] = [Vector3i(-1, 0, 0), Vector3i(1, 0, 0), Vector3i(0, 0, 1), Vector3i(0, 0, -1)]
 
-var placeables_info: Array
+var placeables_info: Dictionary
 
-var placeables_scenes: Array[PackedScene]
+var placeables_scenes: Dictionary
 var placeables_proxy_scenes: Dictionary
 var tile_materials: Dictionary = {
 	"wood" = preload("res://Assets/Shaders/wood.tres")
@@ -23,13 +24,13 @@ var pole_node_positions: Array
 var tile_container: Node3D
 var object_container: Node3D
 
-var bluprint_mode: bool = true
+var bluprint_mode: bool = false
 var bluprint_is_tile: bool = true
 var bluprint_shader: ShaderMaterial = preload("res://Assets/Shaders/blueprint.tres")
 
 var bluprint_spawn_location: Vector3i = Vector3i.ZERO
 var bluprint_node: Node3D = null
-var bluprint_spawn_index: int = 0
+var bluprint_spawn_name: String = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -41,11 +42,27 @@ func _ready():
 
 	placeables_info = json.data
 
-	for placeable: Dictionary in placeables_info:
+	for placeable_name: String in placeables_info:
+		var placeable: Dictionary = placeables_info[placeable_name]
+
 		var main_path: String = "res://Scenes/Objects/" if placeable.type == "object" else "res://Scenes/Tiles/"
 		if placeable.has_proxy:
-			placeables_proxy_scenes[placeable.name] = (load(str(main_path, "proxy_", placeable.scene_file)))
-		placeables_scenes.append(load(str(main_path, placeable.scene_file)))
+			placeables_proxy_scenes[placeable_name] = load(str(main_path, "proxy_", placeable.scene_file))
+		placeables_scenes[placeable_name] = load(str(main_path, placeable.scene_file))
+
+		var button_path = str("UI/Blueprint/HBoxContainer/", placeable.categoty, "Button/", placeable.categoty, "Categoty/VBoxContainer/ScrollContainer/MarginContainer/GridContainer")
+		var button_Container = get_node(button_path)
+
+		var placeable_button := TextureButton.new()
+		placeable_button.ignore_texture_size = true
+		placeable_button.stretch_mode = TextureButton.STRETCH_SCALE
+		placeable_button.custom_minimum_size = Vector2(40.0, 40.0)
+		placeable_button.pressed.connect(_select.bind(placeable_name))
+
+		if !placeable.has("icon_file") or placeable.icon_file == "":
+			placeable_button.texture_normal = load("res://Assets/GUI/placeholder.png")
+		
+		button_Container.add_child(placeable_button)
 
 	tile_container = Node3D.new()
 	tile_container.name = "TileContainer"
@@ -55,7 +72,7 @@ func _ready():
 	object_container.name = "ObjectContainer"
 	add_child(object_container)
 
-	bluprint_spawn_index = 0
+	bluprint_spawn_name = "wood"
 	for i in range(5):
 		for j in range(5):
 			bluprint_spawn_location = Vector3i(i - 2, 60, j - 2)
@@ -66,26 +83,15 @@ func _ready():
 			bluprint_spawn_location = Vector3i(i * 4 - 2, 60, j + 3)
 			_add_placeable()
 	
+	bluprint_spawn_name = "pole"
 	for i in range(2):
 		for j in range(2):
-			var spawn_position: Vector3i = Vector3i(i * 4 - 2, 60, j * 4 - 2)
-			pole_node_positions.append(spawn_position)
-			
-			var new_pole = placeables_scenes[1].instantiate()
-			new_pole.position = spawn_position
-
-			var new_rope = new_pole.get_node("Rope")
-			new_rope.end_point = Vector3(2.181, 63.784, 2.181) * Vector3(sign(new_pole.position.x), 1, sign(new_pole.position.z))
-			new_rope.start_point = new_pole.position + Vector3(0, 0.9, 0)
-			new_rope.end_rotation = 45 * sign(new_pole.position.x) * sign(new_pole.position.z)
-			new_rope.start_rotation = -45 * sign(new_pole.position.x) * sign(new_pole.position.z)
-
-			object_container.add_child(new_pole)
+			bluprint_spawn_location = Vector3i(i * 4 - 2, 60, j * 4 - 2)
+			_add_placeable()
 
 	bluprint_spawn_location = Vector3i(0, 60, 4)
-	bluprint_spawn_index = 2
+	bluprint_spawn_name = "lift"
 	_add_placeable()
-	bluprint_spawn_index = 2
 	
 	_recalculate_stability()
 	
@@ -97,9 +103,12 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and bluprint_mode and blueprint_raycast.is_colliding():
+		if !placeables_info.has(bluprint_spawn_name):
+			return
+		
 		bluprint_spawn_location = Vector3i(snapped(blueprint_raycast.get_collision_point(), Vector3(1.0, 1.0, 1.0)))
 
-		var placeable = placeables_info[bluprint_spawn_index]
+		var placeable: Dictionary = placeables_info[bluprint_spawn_name]
 
 		if floor_tiles.has(bluprint_spawn_location) and placeable.type == "tile":
 			if bluprint_node != null:
@@ -107,7 +116,8 @@ func _input(event: InputEvent) -> void:
 			return
 
 		if bluprint_node == null:
-			bluprint_node = placeables_proxy_scenes[placeable.name].instantiate() if placeable.has_proxy else placeables_scenes[bluprint_spawn_index].instantiate()
+			var scenes: Dictionary = placeables_proxy_scenes if placeable.has_proxy else placeables_scenes
+			bluprint_node = scenes[bluprint_spawn_name].instantiate()
 			if bluprint_node is MeshInstance3D:
 				bluprint_node.material_overlay = bluprint_shader
 				bluprint_node.material_overlay.set_shader_parameter("is_active", true)
@@ -121,11 +131,18 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
 		_add_placeable()
-		if placeables_info[bluprint_spawn_index].type == "tile":
+		if placeables_info[bluprint_spawn_name].type == "tile":
 			_recalculate_stability()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and !event.pressed:
+		clear_blueprint()
+		bluprint_spawn_name = ""
+		bluprint_spawn_location = Vector3.ZERO
 
 func _add_placeable(stability: int = -1):
-	var placeable = placeables_info[bluprint_spawn_index]
+	if !placeables_info.has(bluprint_spawn_name):
+		return
+
+	var placeable: Dictionary = placeables_info[bluprint_spawn_name]
 	var can_place = true
 
 	var tiles_to_add: Dictionary = {}
@@ -144,14 +161,18 @@ func _add_placeable(stability: int = -1):
 	if !can_place:
 		return
 
-	_clear_blueprint()
+	clear_blueprint()
 
-	var placeable_node: Node3D = placeables_scenes[bluprint_spawn_index].instantiate()
+	if bluprint_spawn_name == "pole":
+		pole_node_positions.append(bluprint_spawn_location)
+
+	var placeable_node: Node3D = placeables_scenes[bluprint_spawn_name].instantiate()
 	placeable_node.position = bluprint_spawn_location
 	
 	if placeable.type == "object":
 		object_container.add_child(placeable_node)
 		floor_tiles.merge(tiles_to_add)
+		placeable_node.placement()
 		return
 	
 	stability = _get_stability(stability)
@@ -211,11 +232,12 @@ func _recalculate_stability() -> void:
 			floor_tiles.erase(pos)
 
 
-func _clear_blueprint():
+func clear_blueprint():
 	if bluprint_node != null:
 		bluprint_node.queue_free()
 		bluprint_node = null
 
-func _select(placeable_index: int):
-	_clear_blueprint()
-	bluprint_spawn_index = placeable_index
+func _select(placeable_name: String):
+	assert(placeables_info.has(placeable_name), "Unknown placeable: " + placeable_name)
+	clear_blueprint()
+	bluprint_spawn_name = placeable_name

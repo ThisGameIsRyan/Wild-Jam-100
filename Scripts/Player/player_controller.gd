@@ -261,7 +261,8 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		if (parent_ref.has_method("interact")):
 			if (parent_ref in resources_in_range):
 				resources_in_range.erase(parent_ref)
-			elif (parent_ref in objects_in_range):
+		elif (parent_ref.has_method("object_interact")):
+			if objects_in_range.has(parent_ref):
 				objects_in_range.erase(parent_ref)
 
 func handle_minigame_end(damage: ResourceMinigame.DamageType):

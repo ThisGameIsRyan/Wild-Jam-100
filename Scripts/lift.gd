@@ -72,6 +72,8 @@ func _physics_process(delta):
 		player.can_jump = true
 		platform.get_node("PlayerLock").disabled = true
 
+func placement():
+	_update_ropes()
 
 func _update_ropes() -> void:
 	main_rope.end_point = Vector3(0, lift_height + 2.5, 0)
