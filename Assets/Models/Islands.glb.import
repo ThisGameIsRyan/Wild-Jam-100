@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c4uon7vknpsws"
-path="res://.godot/imported/Island_2.glb-d2a4bf7895b2d15cc8b07f3af95ac3b5.scn"
+uid="uid://85tjs22s4y7h"
+path="res://.godot/imported/Islands.glb-073fc27d8321ebe4dfa9cb3b6b28d6b8.scn"
 
 [deps]
 
-source_file="res://Assets/Models/Island_2.glb"
-dest_files=["res://.godot/imported/Island_2.glb-d2a4bf7895b2d15cc8b07f3af95ac3b5.scn"]
+source_file="res://Assets/Models/Islands.glb"
+dest_files=["res://.godot/imported/Islands.glb-073fc27d8321ebe4dfa9cb3b6b28d6b8.scn"]
 
 [params]
 
@@ -42,26 +42,45 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"dirt_to_grass": {
+"Plane_002_1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Shaders/grass_fill.tres",
+"use_external/path": "uid://fm3oh82np6g5"
+},
+"Plane_002_2": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Assets/Shaders/dirt_to_grass.tres",
 "use_external/path": "uid://dppnaho3afanx"
 },
-"grass_fill": {
+"Plane_1": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Assets/Shaders/grass_fill.tres",
 "use_external/path": "uid://fm3oh82np6g5"
+},
+"Plane_2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/Shaders/dirt_to_grass.tres",
+"use_external/path": "uid://dppnaho3afanx"
 }
 },
 "meshes": {
-"Island_2_Plane": {
+"Islands_Plane": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Assets/Models/Meshes/island_2.mesh",
-"save_to_file/path": "uid://b3xax7dsjw1me"
+"save_to_file/fallback_path": "res://Assets/Models/Meshes/Island_1.res",
+"save_to_file/path": "uid://bjwxq34sjrisb"
+},
+"Islands_Plane_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Models/Meshes/Island_2.res",
+"save_to_file/path": "uid://2ghpjw84hyrf"
 }
 }
 }
