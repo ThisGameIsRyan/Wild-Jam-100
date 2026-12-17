@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_o82wq")
 expand_mode = 2
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1686041514]
 layout_mode = 1
@@ -38,7 +38,7 @@ offset_right = 576.0
 offset_bottom = -188.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 103
+theme_override_constants/separation = 127
 alignment = 1
 
 [node name="IslandButton10" parent="HBoxContainer" unique_id=897240838 node_paths=PackedStringArray("down_button") instance=ExtResource("2_i4ws6")]
@@ -54,10 +54,18 @@ layout_mode = 2
 down_button = NodePath("../../HBoxContainer3/IslandButton9")
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="." unique_id=1967009602]
-layout_mode = 0
-offset_top = 209.0
-offset_right = 1152.0
-offset_bottom = 259.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -115.0
+offset_right = 576.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 194
 alignment = 1
 
@@ -77,10 +85,18 @@ connections = [NodePath("../../HBoxContainer/IslandButton12"), NodePath("../../H
 down_button = NodePath("../../HBoxContainer4/IslandButton6")
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="." unique_id=2105571149]
-layout_mode = 0
-offset_top = 356.0
-offset_right = 1152.0
-offset_bottom = 406.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 270
 alignment = 1
 
@@ -100,10 +116,18 @@ connections = [NodePath("../../HBoxContainer3/IslandButton9"), NodePath("../../H
 down_button = NodePath("../../HBoxContainer5/IslandButton3")
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="." unique_id=1649241881]
-layout_mode = 0
-offset_top = 547.0
-offset_right = 1152.0
-offset_bottom = 597.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 223.0
+offset_right = 576.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 355
 alignment = 1
 
