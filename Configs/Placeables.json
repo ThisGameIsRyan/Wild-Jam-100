@@ -2,7 +2,7 @@
 	"wood": {
 		"type": "tile",
 		"categoty": "Base",
-		"has_proxy": false,
+		"has_proxy": true,
 		"scene_file": "floor_wood.tscn",
 		"icon_file": ""
 	},
