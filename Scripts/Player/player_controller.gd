@@ -170,9 +170,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var items := area.get_overlapping_bodies()
 		# print("Detected ", items.size())
 		
+		print("")
 		for item in items:
-			# print("Connecting to: ", item.name)
-			# print("Class: ", item.get_class())
+			print("Connecting to: ", item.name)
+			print("Class: ", item.get_class())
 			# print("Is RigidBody3D: ", item is RigidBody3D)
 			# if !itemList.has(item):
 			if item is RigidBody3D and not itemList.has(item):
