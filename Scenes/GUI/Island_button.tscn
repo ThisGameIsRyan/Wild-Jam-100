@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b4s56icj83ytl"]
+
+[ext_resource type="Texture2D" uid="uid://c2xbx3rqsc7tu" path="res://Assets/circle.svg" id="1_ljhm0"]
+[ext_resource type="Texture2D" uid="uid://sa8fkwkvkvtt" path="res://Assets/Temp/temp_arrow.png" id="2_cf2tk"]
+[ext_resource type="Script" uid="uid://dpbgv8epltx3e" path="res://Scripts/GUI/island_button.gd" id="2_xlxid"]
+
+[node name="IslandButton" type="TextureButton" unique_id=897240838]
+custom_minimum_size = Vector2(50, 50)
+texture_normal = ExtResource("1_ljhm0")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_xlxid")
+
+[node name="Arrow" type="TextureRect" parent="." unique_id=1188429273]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_top = -100.0
+offset_right = 23.0
+offset_bottom = -8.0
+grow_horizontal = 2
+texture = ExtResource("2_cf2tk")
+expand_mode = 1
+stretch_mode = 4
