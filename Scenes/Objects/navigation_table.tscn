@@ -19,6 +19,7 @@ shape = SubResource("BoxShape3D_6jnhc")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1590894189]
 transform = Transform3D(0.667, 0, 0, 0, 0.667, 0, 0, 0, 0.667, 0.5, 1, 0)
+layers = 4
 billboard = 2
 shaded = true
 alpha_cut = 1
