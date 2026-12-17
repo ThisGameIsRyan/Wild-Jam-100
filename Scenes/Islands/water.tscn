@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8oapasdtgbpg"]
 
 [ext_resource type="Shader" uid="uid://bwqmia1ber52m" path="res://Assets/Shaders/GDShader/water.gdshader" id="1_lrmro"]
+[ext_resource type="Shader" uid="uid://lpcon3op53o6" path="res://Assets/Shaders/GDShader/invisible.gdshader" id="2_exk3c"]
 
 [sub_resource type="Gradient" id="Gradient_8f4h4"]
 colors = PackedColorArray(0.5589, 0.69, 0.648485, 1, 0.7708, 0.82, 0.80442, 1)
@@ -51,17 +52,24 @@ shader_parameter/tile_size = 300.0
 material = SubResource("ShaderMaterial_o52tu")
 size = Vector2(600, 600)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_exk3c"]
+render_priority = 0
+shader = ExtResource("2_exk3c")
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_gkyrh"]
+material = SubResource("ShaderMaterial_exk3c")
 size = Vector2(600, 600)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lrmro"]
 size = Vector3(200, 0.001, 200)
 
 [node name="Water" type="MeshInstance3D" unique_id=1775580744]
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_8f4h4")
 
 [node name="SeaFloor" type="MeshInstance3D" parent="." unique_id=2039024557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_gkyrh")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=532524397 groups=["water"]]
