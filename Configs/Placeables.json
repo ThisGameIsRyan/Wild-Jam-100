@@ -23,7 +23,7 @@
 			-2.0,
 			-1.0
 		],
-		"blocked_size_x": 5,
+		"blocked_size_x": 5.0,
 		"blocked_tiles": [
 			false,
 			true,
@@ -46,7 +46,22 @@
 		"type": "object",
 		"categoty": "",
 		"has_proxy": false,
-		"scene_file": "burner.tscn",
-		"icon_file": ""
+		"scene_file": "burner.tscn"
+	},
+	"navigation_table": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": false,
+		"scene_file": "navigation_table.tscn",
+		"icon_file": "",
+		"offset": [
+			0.0,
+			0.0
+		],
+		"blocked_size_x": 2.0,
+		"blocked_tiles": [
+			false,
+			false
+		]
 	}
 }

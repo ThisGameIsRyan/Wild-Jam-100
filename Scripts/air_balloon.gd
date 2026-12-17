@@ -26,7 +26,6 @@ var tile_container: Node3D
 var object_container: Node3D
 
 var bluprint_mode: bool = false
-var bluprint_is_tile: bool = true
 var bluprint_shader: ShaderMaterial = preload("res://Assets/Shaders/blueprint.tres")
 
 var bluprint_spawn_location: Vector3i = Vector3i.ZERO
@@ -109,6 +108,10 @@ func _ready():
 
 	bluprint_spawn_location = Vector3i(-5, 60, 0)
 	bluprint_spawn_name = "lift"
+	_add_placeable(true)
+
+	bluprint_spawn_location = Vector3i(5, 60, 0)
+	bluprint_spawn_name = "navigation_table"
 	_add_placeable(true)
 	
 	bluprint_spawn_name = ""
