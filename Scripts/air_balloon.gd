@@ -26,10 +26,10 @@ var tile_container: Node3D
 var object_container: Node3D
 
 var bluprint_mode: bool = false
-var bluprint_is_tile: bool = true
 var bluprint_shader: ShaderMaterial = preload("res://Assets/Shaders/blueprint.tres")
 
 var bluprint_spawn_location: Vector3i = Vector3i.ZERO
+var bluprint_spawn_rotation: float = 0.0
 var bluprint_node: Node3D = null
 var bluprint_spawn_name: String = ""
 
@@ -77,29 +77,42 @@ func _ready():
 	add_child(object_container)
 
 	bluprint_spawn_name = "wood"
-	for i in range(5):
-		for j in range(5):
-			bluprint_spawn_location = Vector3i(i - 2, 60, j - 2)
-			_add_placeable()
+	for i in range(7):
+		for j in range(7):
+			bluprint_spawn_location = Vector3i(i - 3, 60, j - 3)
+			_add_placeable(true)
 	
-	for i in range(2):
-		for j in range(3):
-			bluprint_spawn_location = Vector3i(i * 4 - 2, 60, j + 3)
-			_add_placeable()
+	for i in range(3):
+		for j in range(2):
+			bluprint_spawn_location = Vector3i(i - 6, 60, j * 4 - 2)
+			_add_placeable(true)
+
+	for j in range(5):
+		bluprint_spawn_location = Vector3i(-7, 60, j - 2)
+		_add_placeable(true)
+
+	for i in range(4):
+		for j in range(5):
+			bluprint_spawn_location = Vector3i(i + 4, 60, j - 2)
+			_add_placeable(true)
 
 	bluprint_spawn_location = Vector3i(0, 60, 0)
 	bluprint_spawn_name = "burner"
-	_add_placeable()
+	_add_placeable(true)
 	
 	bluprint_spawn_name = "pole"
 	for i in range(2):
 		for j in range(2):
-			bluprint_spawn_location = Vector3i(i * 4 - 2, 60, j * 4 - 2)
-			_add_placeable()
+			bluprint_spawn_location = Vector3i(i * 6 - 3, 60, j * 6 - 3)
+			_add_placeable(true)
 
-	bluprint_spawn_location = Vector3i(0, 60, 4)
+	bluprint_spawn_location = Vector3i(-5, 60, 0)
 	bluprint_spawn_name = "lift"
-	_add_placeable()
+	_add_placeable(true)
+
+	bluprint_spawn_location = Vector3i(5, 60, 0)
+	bluprint_spawn_name = "navigation_table"
+	_add_placeable(true)
 	
 	bluprint_spawn_name = ""
 
@@ -121,8 +134,7 @@ func _input(event: InputEvent) -> void:
 		var placeable: Dictionary = placeables_info[bluprint_spawn_name]
 
 		if floor_tiles.has(bluprint_spawn_location) and placeable.type == "tile":
-			if bluprint_node != null:
-				bluprint_node.queue_free()
+			clear_blueprint()
 			return
 
 		if bluprint_node == null:
@@ -144,35 +156,51 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
 		_add_placeable()
-		if placeables_info[bluprint_spawn_name].type == "tile":
-			_recalculate_stability()
+		# if placeables_info[bluprint_spawn_name].type == "tile":
+		# 	_recalculate_stability()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and !event.pressed:
 		clear_blueprint()
 		bluprint_spawn_name = ""
 		bluprint_spawn_location = Vector3.ZERO
 
-func _add_placeable(stability: int = -1):
+func _add_placeable(no_resource_req: bool = false, stability: int = -1) -> Node3D:
 	if !placeables_info.has(bluprint_spawn_name):
-		return
+		return null
 
 	var placeable: Dictionary = placeables_info[bluprint_spawn_name]
-	var can_place = true
+	var can_place = placeable.type == "object" or !floor_tiles.has(bluprint_spawn_location)
 
 	var tiles_to_add: Dictionary = {}
+	var tiles_to_occupy: Array = []
+
+	if !placeable.has("blocked_tiles") and placeable.type == "object":
+		placeable.offset = [0, 0]
+		placeable.blocked_size_x = 1
+		placeable.blocked_tiles = [false]
 
 	if placeable.has("blocked_tiles"):
 		for i in range(placeable.blocked_tiles.size() / placeable.blocked_size_x):
 			for j in range(placeable.blocked_size_x):
-				var test_pos = Vector3i(j, 0, i) + bluprint_spawn_location + Vector3i(placeable.offset[0], 0, placeable.offset[1])
-				blocked_tiles.append(test_pos)
+				var local_pos: Vector3 = Vector3(j + placeable.offset[0], 0, i + placeable.offset[1]).rotated(Vector3.UP, bluprint_spawn_rotation).round()
+				var test_pos = bluprint_spawn_location + Vector3i(local_pos)
+				tiles_to_occupy.append(test_pos)
 				var needs_tile = placeable.blocked_tiles[i * placeable.blocked_size_x + j]
 				can_place = can_place and floor_tiles.has(test_pos) != needs_tile
-				if needs_tile:
+				if !needs_tile:
 					continue
 				tiles_to_add[test_pos] = null
-				
+	elif placeable.type == "object":
+		tiles_to_occupy.append(bluprint_spawn_location)
+
+	if placeable.type == "object":
+		for tile in tiles_to_occupy:
+			can_place = can_place and !blocked_tiles.has(tile)
+
 	if !can_place:
-		return
+		return null
+
+	if !no_resource_req:
+		return null
 
 	clear_blueprint()
 
@@ -181,20 +209,29 @@ func _add_placeable(stability: int = -1):
 
 	var placeable_node: Node3D = placeables_scenes[bluprint_spawn_name].instantiate()
 	placeable_node.position = bluprint_spawn_location
-	
+	placeable_node.rotation.y = bluprint_spawn_rotation
+
 	if placeable.type == "object":
 		object_container.add_child(placeable_node)
 		objects_positions[bluprint_spawn_location] = placeable_node
+		blocked_tiles.append_array(tiles_to_occupy)
 		floor_tiles.merge(tiles_to_add)
-		placeable_node.placement()
-		return
+
+		if placeable_node.has_method("placement"):
+			placeable_node.placement()
+		
+		return placeable_node
 	
 	stability = _get_stability(stability)
 	
 	tile_container.add_child(placeable_node)
-	placeable_node.material_overlay = null
 	tiles_to_add[bluprint_spawn_location] = {"stability": stability, "node": placeable_node}
 	floor_tiles.merge(tiles_to_add)
+
+	if placeable_node.has_method("placement"):
+		placeable_node.placement()
+		
+	return placeable_node
 
 
 func _get_stability(stability: int = -1) -> int:
@@ -202,7 +239,7 @@ func _get_stability(stability: int = -1) -> int:
 		var max_stability = -1
 		for direction in adjacent_directions:
 			var test_pos = bluprint_spawn_location - direction
-			if floor_tiles.has(test_pos) and floor_tiles[test_pos]["stability"] > max_stability:
+			if floor_tiles.get(test_pos) != null and floor_tiles[test_pos]["stability"] > max_stability:
 				max_stability = floor_tiles[test_pos]["stability"]
 		stability = max_stability
 	
@@ -216,7 +253,7 @@ func _recalculate_stability() -> void:
 
 	for pos in pole_node_positions:
 		var recalculated_tiles: Dictionary = {}
-		var tiles_to_recalculate: Dictionary = {pos: 6} # 6 is how many tiles away a pole can support
+		var tiles_to_recalculate: Dictionary = {pos: 8} # 8 is how many tiles away a pole can support
 
 		while tiles_to_recalculate.size() > 0:
 			var test_pos: Vector3i = tiles_to_recalculate.keys()[0]

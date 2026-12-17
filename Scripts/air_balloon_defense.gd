@@ -4,6 +4,8 @@ extends Node3D
 
 @onready var air_balloon: Node3D = get_parent()
 
+var towers: Dictionary = {}
+
 var enemies: Dictionary = {}
 var enemy_info: Dictionary = {}
 

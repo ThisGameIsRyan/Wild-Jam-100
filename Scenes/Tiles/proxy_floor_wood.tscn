@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c2mf7vqs8cqab"]
+
+[ext_resource type="Material" uid="uid://b0u6cvgfi2kvs" path="res://Assets/Shaders/blueprint.tres" id="1_nae8w"]
+[ext_resource type="ArrayMesh" uid="uid://ioy0da0qwxka" path="res://Assets/Models/Meshes/tile_base.res" id="2_658er"]
+
+[node name="FloorWood" type="MeshInstance3D" unique_id=639028578]
+material_overlay = ExtResource("1_nae8w")
+cast_shadow = 0
+mesh = ExtResource("2_658er")
