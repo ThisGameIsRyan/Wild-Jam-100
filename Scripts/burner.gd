@@ -1,6 +1,7 @@
 extends StaticBody3D
 
 @onready var sprite: Sprite3D = $Sprite3D
+@onready var current_scene = get_tree().current_scene
 
 var max_health: int = 100
 @onready var health: int = max_health
@@ -36,12 +37,13 @@ func _process(delta):
 
 	var acceleration = fly_speed / 6.0
 
-	if next_island_distance < 350.0:
+	if next_island_distance < 350.0 and current_scene.is_balloon_moving:
 		if island_loaded == null:
 			load_island()
 		island_loaded.position.z = - next_island_distance
 	
 	if next_island_distance <= 0.0:
+		current_scene.is_balloon_moving = false
 		return
 	
 	var max_speed := minf(fly_speed, sqrt(2.0 * acceleration * next_island_distance))
