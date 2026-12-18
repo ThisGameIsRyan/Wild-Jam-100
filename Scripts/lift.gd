@@ -80,6 +80,13 @@ func _update_ropes() -> void:
 	main_rope.update_rope()
 
 func object_interact() -> void:
+	if get_tree().current_scene.is_balloon_moving:
+		is_in_sky = false
+		velocity = 0.0
+		is_platform_moving = true
+		flip_lever = false
+		return
+	
 	if is_platform_moving:
 		is_in_sky = !is_in_sky
 		velocity = - velocity
