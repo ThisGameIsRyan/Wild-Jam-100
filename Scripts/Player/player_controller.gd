@@ -10,6 +10,8 @@ const JUMP_VELOCITY := 4.5
 @onready var camera: Camera3D = $PlayerCamera
 @onready var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 
+var trail_direction := Vector3.ZERO
+
 # replace speed constant with below
 # speed can change with # of items being carried
 @export var moveSpeed := 3
@@ -24,10 +26,11 @@ const JUMP_VELOCITY := 4.5
 # @onready var line_mesh: MeshInstance3D = $LineMesh
 @export var rope_scene: PackedScene
 var rope_list: Array[Node3D] = []
+var rope_start_offset: Vector3 = Vector3(0, 0.25, 0)
 
-@export var spring_strength := 5.0
-@export var spring_damping := 6.0
-@export var spring_length := 0.25
+@export var spring_strength := 0.35
+@export var spring_damping := 8.0
+@export var spring_length := 0.75
 
 # list tracking resources
 var itemList: Array[RigidBody3D] = []
@@ -73,28 +76,31 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta):
 	# Spring physics for carried resources
-	var player_velocity = Vector3(velocity.x, 0, velocity.z)
-	var drag_direction = Vector3.ZERO
-	
-	if player_velocity.length() > 0.1:
-		drag_direction = - player_velocity.normalized()
-	
-	var target_position = global_position + drag_direction * spring_length
+	var spring_acceleration = spring_strength / 5.0
+
+	var horizontalVelocity := Vector3(velocity.x, 0, velocity.z)
+	if horizontalVelocity.length_squared() > 0.1:
+		trail_direction = - horizontalVelocity.normalized()
 
 	for item in itemList:
 		if not is_instance_valid(item):
 			continue
 
-		# Spring force toward trailing position
-		var offset = target_position - item.global_position
-		var force = offset * spring_strength
+		if item.global_position.distance_to(global_position) < spring_length:
+			continue
 
-		# Damping relative to player movement
-		var relative_velocity = item.linear_velocity - player_velocity
-		force -= relative_velocity * spring_damping
+		# Spring force toward trailing position
+		var offset = global_position - item.global_position
+		var max_speed := minf(spring_strength, sqrt(2.0 * spring_acceleration * offset.length()))
 
 		# Apply spring force
-		item.apply_central_force(force)
+		item.linear_velocity += item.global_position.direction_to(global_position) * max_speed
+
+		# Apply dampining
+		var damping_force = 1.0 - spring_damping * delta
+		item.linear_velocity.x *= damping_force
+		item.linear_velocity.z *= damping_force
+
 	
 	if can_jump and is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y += JUMP_VELOCITY
@@ -111,8 +117,6 @@ func _physics_process(delta):
 
 	var input_direction = Input.get_vector("left", "right", "up", "down")
 	var direction = (transform.basis * Vector3(input_direction.x, 0, input_direction.y)).normalized()
-	
-	var horizontalVelocity := Vector3(velocity.x, 0, velocity.z)
 	
 	if direction:
 		# velocity.x = velocity.move_toward(direction * SPEED, SPEED * delta * 5).x
@@ -162,6 +166,9 @@ func _input(_event):
 				closest_object.object_interact()
 				can_hit = false
 				get_viewport().set_input_as_handled()
+	if Input.is_action_just_pressed("drop"):
+		RemoveItem()
+		get_viewport().set_input_as_handled()
 
 # connecting and releasing resources
 func _unhandled_input(event: InputEvent) -> void:
@@ -170,10 +177,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var items := area.get_overlapping_bodies()
 		# print("Detected ", items.size())
 		
-		print("")
+		# print("")
 		for item in items:
-			print("Connecting to: ", item.name)
-			print("Class: ", item.get_class())
+			# print("Connecting to: ", item.name)
+			# print("Class: ", item.get_class())
 			# print("Is RigidBody3D: ", item is RigidBody3D)
 			# if !itemList.has(item):
 			if item is RigidBody3D and not itemList.has(item):
@@ -181,9 +188,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				# print("Connecting to: ", item.name)
 				ConnectItem(item)
 				return
-	
-		# print("No new resource found!")
-		RemoveItem()
 
 func ConnectItem(item: RigidBody3D) -> void:
 	if itemList.size() >= strength:
@@ -198,7 +202,7 @@ func ConnectItem(item: RigidBody3D) -> void:
 	var rope = rope_scene.instantiate()
 
 	# Set endpoints before adding to the scene
-	rope.start_point = global_position
+	rope.start_point = global_position + rope_start_offset
 	rope.end_point = item.global_position
 	rope.use_world = true
 
@@ -213,10 +217,18 @@ func RemoveItem() -> void:
 	if itemList.is_empty():
 		return
 
-	itemList.pop_back()
+	var furthest_index: int = 0
+	var max_distance: float = 0.0
+	for i in itemList.size():
+		var test_distance = itemList[i].global_position.distance_squared_to(global_position)
+		if test_distance > max_distance:
+			furthest_index = i
+			max_distance = test_distance
+
+	itemList.remove_at(furthest_index)
 
 	if not rope_list.is_empty():
-		var rope = rope_list.pop_back()
+		var rope = rope_list.pop_at(furthest_index)
 
 		if is_instance_valid(rope):
 			rope.queue_free()
@@ -233,7 +245,7 @@ func update_connection_lines():
 			continue
 
 		# Update endpoints
-		rope.start_point = global_position
+		rope.start_point = global_position + rope_start_offset
 		rope.end_point = item.global_position
 
 		# Regenerate mesh
