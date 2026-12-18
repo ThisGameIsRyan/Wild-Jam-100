@@ -5,23 +5,17 @@ extends TextureButton
 @export var is_start = false
 
 @onready var arrow = $Arrow
-@onready var burner = get_tree().current_scene.get_node("ObjectContainer/Burner")
 @onready var nav = get_parent().get_parent()
 
 var is_next_island: bool = false
 
 var paths_indices: Array[int]
 var paths_distances: Array[int]
+var trailing_connections: Array[TextureButton]
 
 var distance_to_end = 40020
 
 var offset := Vector2(25.0, 25.0)
-
-# islands
-var island_scenes: Array[PackedScene] = [
-	preload("res://Scenes/Islands/island_1.tscn"),
-	preload("res://Scenes/Islands/island_2.tscn")
-]
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -36,8 +30,18 @@ func _ready():
 func _on_pressed():
 	if !is_next_island:
 		return
-	
-	load_island()
+
+	for button in trailing_connections:
+		if not button.arrow.visible:
+			continue
+		var connection_index: int = button.connections.find(self)
+		var slot: int = button.paths_indices.find(connection_index)
+		if slot >= 0:
+			var current_scene = get_tree().current_scene
+			current_scene.is_balloon_moving = true
+			current_scene.get_node("ObjectContainer/Burner").next_island_distance = button.paths_distances[slot]
+			current_scene.get_node("ObjectContainer/Lift").object_interact()
+		break
 	
 	for button in nav.get_node("HBoxContainer4").get_children():
 		button.is_next_island = false
@@ -66,6 +70,8 @@ func find_next_path() -> void:
 		if arrow.visible:
 			connections[i].is_next_island = true
 		connections[i].distance_to_end = distance_to_end - 1334
+		if not connections[i].trailing_connections.has(self):
+			connections[i].trailing_connections.append(self)
 		connections[i].find_next_path()
 	queue_redraw()
 
@@ -112,29 +118,26 @@ func would_cross(target: TextureButton) -> bool:
 func propagate_down() -> void:
 	if down_button == null:
 		return
+	
 	down_button.propagate_down()
 	down_button.modulate = modulate
 	down_button.arrow.visible = arrow.visible
 	down_button.paths_indices = paths_indices.duplicate()
 	down_button.paths_distances = paths_distances.duplicate()
 	down_button.distance_to_end = distance_to_end
+
+	down_button.trailing_connections.clear()
+	for button in trailing_connections:
+		if button.down_button != null:
+			down_button.trailing_connections.append(button.down_button)
+	
 	if connections.is_empty():
+		trailing_connections.clear()
 		modulate.a = 0.0
 		if down_button.modulate.a > 0.0:
 			down_button.find_next_path.call_deferred()
+	
 	down_button.queue_redraw()
-
-func load_island() -> void:
-	if nav.island_loaded != null:
-		nav.island_loaded.queue_free()
-	
-	var current_scene = get_tree().current_scene
-
-	nav.island_loaded = island_scenes.pick_random().instantiate()
-
-	nav.island_loaded.position = current_scene.get_node("ObjectContainer/Lift").position - Vector3(0.0, 60.0, 0.0)
-	
-	current_scene.add_child(nav.island_loaded)
 
 func _draw() -> void:
 	for i in range(1, get_child_count()):

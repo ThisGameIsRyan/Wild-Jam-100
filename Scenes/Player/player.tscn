@@ -89,11 +89,12 @@ stream = SubResource("AudioStreamRandomizer_4pgej")
 
 [node name="FloorTypeDetector" type="RayCast3D" parent="." unique_id=1853533762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18625219, 0)
-collision_mask = 4
+collision_mask = 5
 
 [node name="EnviormentDetector" type="Node3D" parent="." unique_id=2057014252]
 script = ExtResource("12_pu2lt")
 ring_spacing = 0.7
+ray_mask = 1024
 debug_draw = false
 wave_sounds = Array[AudioStream]([ExtResource("13_qqcod"), ExtResource("14_igrcy"), ExtResource("15_fs7ks"), ExtResource("16_l6n3p"), ExtResource("17_olqyp")])
 wave_wait = Vector2(-2.485, 1.575)
