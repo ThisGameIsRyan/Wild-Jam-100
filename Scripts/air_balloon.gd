@@ -33,6 +33,8 @@ var bluprint_spawn_rotation: float = 0.0
 var bluprint_node: Node3D = null
 var bluprint_spawn_name: String = ""
 
+var is_balloon_moving = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var json := JSON.new()

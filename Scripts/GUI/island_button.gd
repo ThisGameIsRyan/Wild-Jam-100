@@ -37,8 +37,11 @@ func _on_pressed():
 		var connection_index: int = button.connections.find(self)
 		var slot: int = button.paths_indices.find(connection_index)
 		if slot >= 0:
-			print(button.paths_distances[slot])
-			get_tree().current_scene.get_node("ObjectContainer/Burner").next_island_distance = button.paths_distances[slot]
+			var current_scene = get_tree().current_scene
+			current_scene.is_balloon_moving = true
+			current_scene.get_node("ObjectContainer/Burner").next_island_distance = button.paths_distances[slot]
+			current_scene.get_node("ObjectContainer/Lift").object_interact()
+		break
 	
 	for button in nav.get_node("HBoxContainer4").get_children():
 		button.is_next_island = false

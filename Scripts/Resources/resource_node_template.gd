@@ -5,8 +5,8 @@ extends Node3D
 @export var weak_damage: int = 0
 @export var normal_damage: int = 1
 @export var critical_damage: int = 3
-@export var drop_min : int = 1
-@export var drop_max : int = 4
+@export var drop_min: int = 1
+@export var drop_max: int = 4
 @export var drop_radius := 0.75
 
 var minigame_ref: ResourceMinigame
@@ -15,7 +15,7 @@ var player_ref: CharacterBody3D
 
 var drop_node_scene: PackedScene = preload("res://Scenes/Resources/resource_drop_template.tscn")
 
-var drops: Array #should be set by spawner to be an array of the items this resource drops
+var drops: Array # should be set by spawner to be an array of the items this resource drops
 
 
 # Called when the node enters the scene tree for the first time.
@@ -58,8 +58,8 @@ func update_health():
 
 func destory():
 	for i in range(randi_range(drop_min, drop_max)):
-		var x_step := drop_radius * (int(i%4 != 0)) * (-1 if int((i/4) % 2 != 0) else 1)
-		var z_step := drop_radius * (int((i+2)%4 != 0)) * (-1 if int((i+1)/4) % 2 == 0 else 1)
+		var x_step := drop_radius * (int(i % 4 != 0)) * (-1 if int((i / 4) % 2 != 0) else 1)
+		var z_step := drop_radius * (int((i + 2) % 4 != 0)) * (-1 if int((i + 1) / 4) % 2 == 0 else 1)
 		
 		var drop = drop_node_scene.instantiate()
 		
@@ -67,7 +67,7 @@ func destory():
 		
 		drop.name = drop_data["name"]
 		drop.get_node("Sprite3D").texture = (load(drop_data["sprite"]))
-		get_parent().add_child(drop)
-		drop.position = self.position + Vector3(x_step, 0, z_step) #take my position move it by an offset
+		get_tree().current_scene.add_child(drop)
+		drop.global_position = self.global_position + Vector3(x_step, 0.25, z_step) # take my position move it by an offset
 		
 	queue_free()
