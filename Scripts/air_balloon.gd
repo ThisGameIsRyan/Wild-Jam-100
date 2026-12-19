@@ -5,6 +5,7 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var player_camera: Camera3D = $Player/PlayerCamera
 @onready var blueprint_raycast: RayCast3D = $Player/PlayerCamera/RayCast3D
+@onready var blueprint_item_range: Area3D = $BlueprintItemRange
 @onready var bluprint_ui: TextureRect = $UI/Blueprint
 
 const adjacent_directions: Array[Vector3i] = [Vector3i(-1, 0, 0), Vector3i(1, 0, 0), Vector3i(0, 0, 1), Vector3i(0, 0, -1)]
@@ -202,7 +203,22 @@ func _add_placeable(no_resource_req: bool = false, stability: int = -1) -> Node3
 		return null
 
 	if !no_resource_req:
-		return null
+		blueprint_item_range.position = bluprint_spawn_location
+
+		var item_counts: Dictionary = {}
+		for item in blueprint_item_range.get_overlapping_bodies():
+			if !item_counts.has(item.item_name):
+				item_counts[item.item_name] = 1
+				continue
+			item_counts[item.item_name] += 1
+		
+		var has_enough_resources = true
+		for resource in placeable.resources_req.keys():
+			has_enough_resources = has_enough_resources and item_counts.has(resource) and item_counts[resource] >= placeable.resources_req[resource]
+			
+		if !has_enough_resources:
+			print(item_counts)
+			return
 
 	clear_blueprint()
 
