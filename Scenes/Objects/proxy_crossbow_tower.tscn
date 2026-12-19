@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://gqg77v4ckow5"]
+
+[ext_resource type="ArrayMesh" uid="uid://dwtsortilc1jo" path="res://Assets/Models/Meshes/tower_base.res" id="1_4eiox"]
+[ext_resource type="Material" uid="uid://b0u6cvgfi2kvs" path="res://Assets/Shaders/blueprint.tres" id="1_6iqh7"]
+[ext_resource type="ArrayMesh" uid="uid://cca107jsxwd38" path="res://Assets/Models/Meshes/crossbow.res" id="2_6iqh7"]
+
+[node name="CrossbowTower" type="Node3D" unique_id=2093038891]
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=585852894]
+material_overlay = ExtResource("1_6iqh7")
+mesh = ExtResource("1_4eiox")
+
+[node name="Crossbow" type="MeshInstance3D" parent="." unique_id=228810372]
+material_overlay = ExtResource("1_6iqh7")
+mesh = ExtResource("2_6iqh7")

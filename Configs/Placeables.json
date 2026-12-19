@@ -94,5 +94,16 @@
 			false,
 			false
 		]
+	},
+	"crossbow_tower": {
+		"type": "object",
+		"categoty": "Defense",
+		"has_proxy": true,
+		"scene_file": "crossbow_tower.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 2.0,
+			"stone": 4.0
+		}
 	}
 }

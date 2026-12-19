@@ -108,6 +108,11 @@ func _ready():
 		for j in range(2):
 			bluprint_spawn_location = Vector3i(i * 6 - 3, 60, j * 6 - 3)
 			_add_placeable(true)
+	
+	bluprint_spawn_name = "crossbow_tower"
+	for i in range(2):
+		bluprint_spawn_location = Vector3i(i * 4 - 2, 60, -2)
+		_add_placeable(true)
 
 	bluprint_spawn_location = Vector3i(-5, 60, 0)
 	bluprint_spawn_name = "lift"
@@ -224,8 +229,8 @@ func _add_placeable(no_resource_req: bool = false, stability: int = -1) -> Node3
 		var amounts_left = placeable.resources_req.duplicate()
 		for item in item_nodes:
 			var resource_type = item.item_name
-			
-			if amounts_left[resource_type] <= 0:
+
+			if !amounts_left.has(resource_type) or amounts_left[resource_type] <= 0:
 				continue
 			
 			amounts_left[resource_type] -= 1
