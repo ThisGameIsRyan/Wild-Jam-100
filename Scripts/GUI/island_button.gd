@@ -12,6 +12,8 @@ var is_next_island: bool = false
 var paths_indices: Array[int]
 var paths_distances: Array[int]
 var trailing_connections: Array[TextureButton]
+var wave_positions: Array[int]
+var wave_strengths: Array[int]
 
 var distance_to_end = 40020
 
@@ -28,7 +30,9 @@ func _ready():
 		find_next_path()
 
 func _on_pressed():
-	if !is_next_island:
+	var current_scene = get_tree().current_scene
+	var burner = current_scene.get_node("ObjectContainer/Burner")
+	if !is_next_island or burner.next_island_distance > 0.0:
 		return
 
 	for button in trailing_connections:
@@ -37,9 +41,16 @@ func _on_pressed():
 		var connection_index: int = button.connections.find(self)
 		var slot: int = button.paths_indices.find(connection_index)
 		if slot >= 0:
-			var current_scene = get_tree().current_scene
 			current_scene.is_balloon_moving = true
-			current_scene.get_node("ObjectContainer/Burner").next_island_distance = button.paths_distances[slot]
+
+			burner.next_island_distance = button.paths_distances[slot]
+			burner.distance_to_wave = button.wave_positions[slot]
+			burner.wave_strength = button.wave_strengths[slot]
+
+			if burner.island_loaded != null:
+				burner.island_loaded.queue_free()
+				burner.island_loaded = null
+
 			current_scene.get_node("ObjectContainer/Lift").object_interact()
 		break
 	
@@ -88,7 +99,12 @@ func add_random_paths() -> void:
 		var index: int = valid.pick_random()
 		if not paths_indices.has(index):
 			paths_indices.append(index)
-			paths_distances.append(int(roundf(randfn(1334.0, 200.0) if index == 0 else randfn(1886.5, 200.0))))
+
+			var distance = int(roundf(randfn(1334.0, 200.0) if index == 0 else randfn(1886.5, 200.0)))
+			paths_distances.append(distance)
+
+			wave_positions.append(int(distance / 2.0))
+			wave_strengths.append(randf_range(1, 1))
 
 func add_final_path() -> void:
 	var row := connections[0].get_parent()
@@ -99,7 +115,12 @@ func add_final_path() -> void:
 
 	var straight := center.get_index() == get_index()
 	paths_indices.append(index)
-	paths_distances.append(roundf(randfn(1334.0, 200.0) if straight else randfn(1886.5, 200.0)))
+
+	var distance = int(roundf(randfn(1334.0, 200.0) if index == 0 else randfn(1886.5, 200.0)))
+	paths_distances.append(distance)
+
+	wave_positions.append(int(distance / 2.0))
+	wave_strengths.append(randf_range(1, 1))
 
 func would_cross(target: TextureButton) -> bool:
 	var from := get_index()
@@ -124,6 +145,8 @@ func propagate_down() -> void:
 	down_button.arrow.visible = arrow.visible
 	down_button.paths_indices = paths_indices.duplicate()
 	down_button.paths_distances = paths_distances.duplicate()
+	down_button.wave_positions = wave_positions.duplicate()
+	down_button.wave_strengths = wave_strengths.duplicate()
 	down_button.distance_to_end = distance_to_end
 
 	down_button.trailing_connections.clear()
