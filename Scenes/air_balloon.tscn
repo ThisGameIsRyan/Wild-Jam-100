@@ -157,7 +157,6 @@ shape = SubResource("WorldBoundaryShape3D_c66w7")
 [node name="UI" type="CanvasLayer" parent="." unique_id=951562440]
 
 [node name="Blueprint" type="TextureRect" parent="UI" unique_id=1831348385]
-visible = false
 material = SubResource("ShaderMaterial_6ctja")
 anchors_preset = 15
 anchor_right = 1.0
@@ -235,6 +234,67 @@ theme_override_constants/margin_left = 6
 theme_override_constants/margin_top = 4
 
 [node name="GridContainer" type="GridContainer" parent="UI/Blueprint/HBoxContainer/BaseButton/BaseCategoty/VBoxContainer/ScrollContainer/MarginContainer" unique_id=609959034]
+layout_mode = 2
+size_flags_horizontal = 20
+theme_override_constants/h_separation = 4
+columns = 3
+
+[node name="DefenseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=2013109829]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("GradientTexture2D_n7m1d")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("11_hkc6s")
+
+[node name="DefenseCategoty" type="Panel" parent="UI/Blueprint/HBoxContainer/DefenseButton" unique_id=402247422]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -351.0
+offset_right = 151.0
+offset_bottom = -51.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty" unique_id=1146814655]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="CategotyLabel" type="Panel" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty/VBoxContainer" unique_id=1144881167]
+custom_minimum_size = Vector2(0, 11)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lkpfx")
+
+[node name="Label" type="Label" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty/VBoxContainer/CategotyLabel" unique_id=944694659]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = -1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+text = "Defense"
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty/VBoxContainer" unique_id=1706795182]
+custom_minimum_size = Vector2(0, 288)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty/VBoxContainer/ScrollContainer" unique_id=300184106]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+
+[node name="GridContainer" type="GridContainer" parent="UI/Blueprint/HBoxContainer/DefenseButton/DefenseCategoty/VBoxContainer/ScrollContainer/MarginContainer" unique_id=1554006017]
 layout_mode = 2
 size_flags_horizontal = 20
 theme_override_constants/h_separation = 4
