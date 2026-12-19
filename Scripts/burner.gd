@@ -1,7 +1,9 @@
 extends StaticBody3D
 
 @onready var sprite: Sprite3D = $Sprite3D
+@onready var suck_range: Area3D = $Area3D
 @onready var current_scene = get_tree().current_scene
+@onready var player = current_scene.get_node("Player")
 
 var max_health: int = 100
 @onready var health: int = max_health
@@ -31,15 +33,39 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	_suck_in_fuel()
+
+	_process_fuel(delta)
+
+func _suck_in_fuel():
+	for item: RigidBody3D in suck_range.get_overlapping_bodies():
+		if item.item_name != "wood":
+			continue
+		
+		var target_pos = Vector3(global_position.x, item.global_position.y, global_position.z)
+		item.apply_central_force((item.global_position - target_pos) * -2.0)
+
+		if item.global_position.distance_to(target_pos) < 0.5:
+			var item_index = player.itemList.find(item)
+			if item_index < 0:
+				continue
+
+			player.itemList.remove_at(item_index)
+			player.rope_list.pop_at(item_index).queue_free()
+			item.queue_free()
+
+			fuel += 10
+
+func _process_fuel(delta) -> void:
 	var log_scale = log(fuel * 0.01 + 1) / log(10)
 	fuel_consumption_rate = log_scale * 2 + 0.1
-	fly_speed = log_scale * 24 + 0.1
+	fly_speed = log_scale * 24 + 0.1 + 50
 
 	var acceleration = fly_speed / 6.0
 
 	if next_island_distance < 350.0 and current_scene.is_balloon_moving:
 		if island_loaded == null:
-			load_island()
+			_load_island()
 		island_loaded.position.z = - next_island_distance
 	
 	if next_island_distance <= 0.0:
@@ -55,9 +81,7 @@ func _process(delta):
 	RenderingServer.global_shader_parameter_set("wind_speed", velocity)
 	RenderingServer.global_shader_parameter_set("wind_offset", wind_offset)
 
-func load_island() -> void:
-	var current_scene = get_tree().current_scene
-
+func _load_island() -> void:
 	island_loaded = island_scenes.pick_random().instantiate()
 
 	island_loaded.position = current_scene.get_node("ObjectContainer/Lift").position - Vector3(0.0, 60.0, next_island_distance)

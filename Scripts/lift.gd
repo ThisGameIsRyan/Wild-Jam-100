@@ -21,6 +21,10 @@ var flip_lever: bool = false
 @export var rope_up: AudioStream
 @export var rope_down: AudioStream
 
+# signals
+signal finished
+signal movement_start
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	platform.position = Vector3.ZERO
@@ -71,6 +75,7 @@ func _physics_process(delta):
 		is_platform_moving = false
 		player.can_jump = true
 		platform.get_node("PlayerLock").disabled = true
+		finished.emit()
 
 func placement():
 	_update_ropes()
@@ -80,11 +85,15 @@ func _update_ropes() -> void:
 	main_rope.update_rope()
 
 func object_interact() -> void:
+	if is_platform_moving:
+		return
+
 	if get_tree().current_scene.is_balloon_moving:
 		is_in_sky = false
 		velocity = 0.0
 		is_platform_moving = true
 		flip_lever = false
+		movement_start.emit()
 		return
 	
 	if is_platform_moving:
@@ -94,6 +103,7 @@ func object_interact() -> void:
 	player.can_jump = false
 	flip_lever = !flip_lever
 	platform.get_node("PlayerLock").disabled = false
+	movement_start.emit()
 	play_sound()
 
 func play_sound() -> void:

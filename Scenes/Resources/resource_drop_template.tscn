@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://dulbcu2vsg13a"]
 
 [ext_resource type="Texture2D" uid="uid://cpmy6hdmyf4vy" path="res://Assets/ConceptArt.jpg" id="1_jylbl"]
+[ext_resource type="Script" uid="uid://c4hrpvp2hhu8t" path="res://Scripts/Resources/resource_item_template.gd" id="1_lt5cq"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fkv5e"]
+friction = 0.3
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_rcvs5"]
 radius = 0.25
 
 [node name="ResourceDropTemplate" type="RigidBody3D" unique_id=1133297490]
 collision_layer = 8
-collision_mask = 13
+collision_mask = 9
 mass = 0.75
+physics_material_override = SubResource("PhysicsMaterial_fkv5e")
 lock_rotation = true
+script = ExtResource("1_lt5cq")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1937747729]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
