@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://baqjovaw3fywn"]
+
+[ext_resource type="Script" uid="uid://cyjddthhho8a4" path="res://Scripts/navigation_table.gd" id="1_jw5p4"]
+[ext_resource type="Material" uid="uid://b0u6cvgfi2kvs" path="res://Assets/Shaders/blueprint.tres" id="2_1jb5x"]
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="2_kdttn"]
+
+[node name="NavigationTable" type="Node3D" unique_id=1410373365]
+script = ExtResource("1_jw5p4")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1590894189]
+transform = Transform3D(0.667, 0, 0, 0, 0.667, 0, 0, 0, 0.667, 0.5, 1, 0)
+layers = 4
+material_overlay = ExtResource("2_1jb5x")
+shaded = true
+alpha_cut = 1
+texture = ExtResource("2_kdttn")

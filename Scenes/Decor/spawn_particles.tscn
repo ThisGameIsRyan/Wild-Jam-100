@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b3ckcvy8a33jp"]
+
+[ext_resource type="ArrayMesh" uid="uid://8eyuiqm2nqoc" path="res://Assets/Models/Meshes/icosphere.res" id="1_2owc6"]
+
+[sub_resource type="Curve" id="Curve_iowla"]
+_data = [Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.03678929, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kdttn"]
+curve = SubResource("Curve_iowla")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xnjls"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_kdttn")
+
+[node name="SpawnParticles" type="GPUParticles3D" unique_id=229524012]
+emitting = false
+amount = 200
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.9
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("ParticleProcessMaterial_xnjls")
+draw_pass_1 = ExtResource("1_2owc6")
