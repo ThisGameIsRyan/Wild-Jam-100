@@ -205,8 +205,10 @@ func _add_placeable(no_resource_req: bool = false, stability: int = -1) -> Node3
 	if !no_resource_req:
 		blueprint_item_range.position = bluprint_spawn_location
 
+		var item_nodes: Array[Node3D] = blueprint_item_range.get_overlapping_bodies()
+
 		var item_counts: Dictionary = {}
-		for item in blueprint_item_range.get_overlapping_bodies():
+		for item in item_nodes:
 			if !item_counts.has(item.item_name):
 				item_counts[item.item_name] = 1
 				continue
@@ -217,8 +219,18 @@ func _add_placeable(no_resource_req: bool = false, stability: int = -1) -> Node3
 			has_enough_resources = has_enough_resources and item_counts.has(resource) and item_counts[resource] >= placeable.resources_req[resource]
 			
 		if !has_enough_resources:
-			print(item_counts)
 			return
+		
+		var amounts_left = placeable.resources_req.duplicate()
+		for item in item_nodes:
+			var resource_type = item.item_name
+			
+			if amounts_left[resource_type] <= 0:
+				continue
+			
+			amounts_left[resource_type] -= 1
+			item.queue_free()
+
 
 	clear_blueprint()
 
