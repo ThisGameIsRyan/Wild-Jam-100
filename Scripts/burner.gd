@@ -19,7 +19,9 @@ var island_loaded: Node3D
 var next_island_distance: float = 0.0
 var island_scenes: Array[PackedScene] = [
 	preload("res://Scenes/Islands/island_1.tscn"),
-	preload("res://Scenes/Islands/island_2.tscn")
+	preload("res://Scenes/Islands/island_2.tscn"),
+	preload("res://Scenes/Islands/island_3.tscn"),
+	preload("res://Scenes/Islands/island_4.tscn"),
 ]
 
 var wave_info: Dictionary

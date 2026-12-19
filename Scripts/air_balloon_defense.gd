@@ -3,6 +3,7 @@ extends Node3D
 @export var attack_animation_curve: Curve
 
 @onready var air_balloon: Node3D = get_parent()
+var burner: Node3D
 
 var towers: Array = []
 
@@ -28,6 +29,9 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if burner == null:
+		burner = air_balloon.get_node("ObjectContainer/Burner")
+
 	for tower in towers:
 		var min_enemy_dist: float = INF
 		var clostest_enemy: Node3D

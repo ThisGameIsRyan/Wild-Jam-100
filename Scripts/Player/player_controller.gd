@@ -15,7 +15,7 @@ var trail_direction := Vector3.ZERO
 # replace speed constant with below
 # speed can change with # of items being carried
 @export var moveSpeed := 3
-@export var strength := 5
+@export var strength := 10
 
 @export var acceleration := 5
 @export var deceleration := 3
