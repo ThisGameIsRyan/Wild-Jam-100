@@ -4,7 +4,7 @@ extends Node3D
 
 @onready var air_balloon: Node3D = get_parent()
 
-var towers: Dictionary = {}
+var towers: Array = []
 
 var enemies: Dictionary = {}
 var enemy_info: Dictionary = {}
@@ -22,11 +22,36 @@ func _ready():
 	enemy_info = json.data
 	
 	# for i in range(10):
-	# 	spawn_enemy(Vector2(i * 2 - 10, -4), "grunt")
+	# 	for j in range(2):
+	# 		spawn_enemy(Vector2(i * 2 - 10, -j * 2 - 20), "grunt")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	for tower in towers:
+		var min_enemy_dist: float = INF
+		var clostest_enemy: Node3D
+		for enemy: Node3D in enemies.keys():
+			var enemy_dist = enemy.global_position.distance_squared_to(tower.global_position)
+			if enemy_dist < min_enemy_dist:
+				min_enemy_dist = enemy_dist
+				clostest_enemy = enemy
+
+
+		if sqrt(min_enemy_dist) >= tower.tower_range:
+			continue
+		tower.time -= delta
+
+		if tower.time >= 0.0:
+			continue
+		tower.time += tower.recharge
+		tower.look_at_enemy(clostest_enemy)
+		enemies[clostest_enemy].health -= 1
+
+		if enemies[clostest_enemy].health <= 0:
+			enemies.erase(clostest_enemy)
+			clostest_enemy.queue_free()
+
 	for enemy: Node3D in enemies.keys():
 		var data: Dictionary = enemies[enemy]
 
