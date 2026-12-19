@@ -66,6 +66,7 @@ func destory():
 		var drop_data = drops[randi_range(0, drops.size() - 1)]
 		
 		drop.name = drop_data["name"]
+		drop.item_name = drop_data["name"]
 		drop.get_node("Sprite3D").texture = (load(drop_data["sprite"]))
 		get_tree().current_scene.add_child(drop)
 		drop.global_position = self.global_position + Vector3(x_step, 0.25, z_step) # take my position move it by an offset
