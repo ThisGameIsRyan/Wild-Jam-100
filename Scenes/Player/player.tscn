@@ -66,7 +66,7 @@ shape = SubResource("CapsuleShape3D_87osi")
 [node name="SpineSprite3D" type="SpineSprite3D" parent="." unique_id=2145666866]
 skeleton_data_res = SubResource("SpineSkeletonDataResource_uymn8")
 pixel_size = 0.001001
-alpha_cutoff = 0.683
+alpha_cutoff = 0.928
 lighting_enabled = true
 shadow_casting = 2
 shadow_alpha_cutoff = 0.19
