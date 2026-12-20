@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bj3rs2qcxf5xt"]
 
 [ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/Player/player_controller.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://le17mfyvjx4l" path="res://Assets/Temp/kogota.png" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="2_rcvs5"]
 [ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/Player/player_camera.tscn" id="3_igrcy"]
 [ext_resource type="AudioStream" uid="uid://dwdxkg6q0oer3" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft A.wav" id="3_pu2lt"]
 [ext_resource type="AudioStream" uid="uid://bvl4balnwcjsf" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft B.wav" id="4_ukyrk"]
 [ext_resource type="AudioStream" uid="uid://ibpboxrdhipw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft C.wav" id="5_7dp3o"]
+[ext_resource type="Script" uid="uid://chippjfu5ivc" path="res://Scripts/Player/player_spine.gd" id="5_eksi1"]
 [ext_resource type="AudioStream" uid="uid://b01cvgixad3kw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft D.wav" id="6_h4iuc"]
 [ext_resource type="AudioStream" uid="uid://bige0fe0mr060" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft E.wav" id="7_fd4e3"]
 [ext_resource type="AudioStream" uid="uid://6s20hxpqinxr" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Wood Hard A.wav" id="8_qqcod"]
@@ -20,10 +20,17 @@
 [ext_resource type="AudioStream" uid="uid://k1hvval6mklo" path="res://Assets/Sounds/Ambience/Waves/wave_4.mp3" id="16_l6n3p"]
 [ext_resource type="AudioStream" uid="uid://bjbj1wpptpaaf" path="res://Assets/Sounds/Ambience/Waves/wave_5.mp3" id="17_olqyp"]
 [ext_resource type="PackedScene" uid="uid://dj267wvaollr7" path="res://Scenes/Player/combo_component.tscn" id="19_aqm4k"]
+[ext_resource type="SpineAtlasResource" uid="uid://deb8pnccvvnt0" path="res://Assets/Spine/wiwikiwi.atlas" id="21_eksi1"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://rp80oguubr3f" path="res://Assets/Spine/wiwikiwi.skel" id="22_jincj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
 radius = 0.3
 height = 0.8
+
+[sub_resource type="SpineSkeletonDataResource" id="SpineSkeletonDataResource_uymn8"]
+atlas_res = ExtResource("21_eksi1")
+skeleton_file_res = ExtResource("22_jincj")
+default_mix = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
 radius = 1.0046462
@@ -56,15 +63,19 @@ rope_scene = ExtResource("2_rcvs5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("CapsuleShape3D_87osi")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=823443556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24334942, 0)
-layers = 1024
-billboard = 2
-shaded = true
-double_sided = false
-alpha_cut = 1
-texture_filter = 2
-texture = ExtResource("1_v0iea")
+[node name="SpineSprite3D" type="SpineSprite3D" parent="." unique_id=2145666866]
+skeleton_data_res = SubResource("SpineSkeletonDataResource_uymn8")
+pixel_size = 0.001001
+alpha_cutoff = 0.572
+lighting_enabled = true
+shadow_casting = 2
+shadow_alpha_cutoff = 0.19
+preview_skin = "default"
+preview_animation = "-- Empty --"
+preview_frame = false
+preview_time = 0.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4533202, 0)
+script = ExtResource("5_eksi1")
 
 [node name="PlayerCamera" parent="." unique_id=2094592138 instance=ExtResource("3_igrcy")]
 

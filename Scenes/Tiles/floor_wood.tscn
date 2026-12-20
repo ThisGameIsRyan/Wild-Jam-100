@@ -5,6 +5,7 @@
 [sub_resource type="HeightMapShape3D" id="HeightMapShape3D_wxe08"]
 
 [node name="FloorWood" type="MeshInstance3D" unique_id=639028578]
+layers = 513
 mesh = ExtResource("1_ki401")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1133161103 groups=["wood"]]
