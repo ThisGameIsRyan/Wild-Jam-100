@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7nix6nvkmll6"
-path="res://.godot/imported/eye.png-63da3a7896518e6935ddc2f5e4f2c9ed.ctex"
+uid="uid://cahflc2siyqiy"
+path="res://.godot/imported/firesprite.png-425ae56ace7e98b9b5c5750b646ee86e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/eye.png"
-dest_files=["res://.godot/imported/eye.png-63da3a7896518e6935ddc2f5e4f2c9ed.ctex"]
+source_file="res://Assets/Spine/Burner/firesprite.png"
+dest_files=["res://.godot/imported/firesprite.png-425ae56ace7e98b9b5c5750b646ee86e.ctex"]
 
 [params]
 

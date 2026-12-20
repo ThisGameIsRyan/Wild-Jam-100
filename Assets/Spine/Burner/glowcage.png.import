@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5n6hjkfdssp8"
-path="res://.godot/imported/footL.png-02f4b253bf55d729018872b99c52d103.ctex"
+uid="uid://btkkcjcao0845"
+path="res://.godot/imported/glowcage.png-fbc30ee25a2ed5c83c7017f09c1a7907.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/footL.png"
-dest_files=["res://.godot/imported/footL.png-02f4b253bf55d729018872b99c52d103.ctex"]
+source_file="res://Assets/Spine/Burner/glowcage.png"
+dest_files=["res://.godot/imported/glowcage.png-fbc30ee25a2ed5c83c7017f09c1a7907.ctex"]
 
 [params]
 

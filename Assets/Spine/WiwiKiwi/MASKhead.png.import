@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chwkcxqssytys"
-path="res://.godot/imported/legR.png-718035b5be3bf44743628484716cb0be.ctex"
+uid="uid://bwgq53wrvrsfi"
+path="res://.godot/imported/MASKhead.png-db7b65eedd76312a2b36253d14cb2913.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/legR.png"
-dest_files=["res://.godot/imported/legR.png-718035b5be3bf44743628484716cb0be.ctex"]
+source_file="res://Assets/Spine/WiwiKiwi/MASKhead.png"
+dest_files=["res://.godot/imported/MASKhead.png-db7b65eedd76312a2b36253d14cb2913.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4hwbnle5qdyx"
-path="res://.godot/imported/neck.png-d234c35318c2286f927110c8d16b36f0.ctex"
+uid="uid://i8lukwmarv3p"
+path="res://.godot/imported/glowrim.png-91fd4e60cc45affedeee543591a4ee53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/neck.png"
-dest_files=["res://.godot/imported/neck.png-d234c35318c2286f927110c8d16b36f0.ctex"]
+source_file="res://Assets/Spine/Burner/glowrim.png"
+dest_files=["res://.godot/imported/glowrim.png-91fd4e60cc45affedeee543591a4ee53.ctex"]
 
 [params]
 

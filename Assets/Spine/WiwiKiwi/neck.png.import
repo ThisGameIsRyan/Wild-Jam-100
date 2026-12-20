@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciiaqvyf0f6kq"
-path="res://.godot/imported/legL2.png-217454c2b3f00bba83161044305ac261.ctex"
+uid="uid://di5fusvr30anw"
+path="res://.godot/imported/neck.png-b18f50febc32833e8d84a2ef1435a932.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/legL2.png"
-dest_files=["res://.godot/imported/legL2.png-217454c2b3f00bba83161044305ac261.ctex"]
+source_file="res://Assets/Spine/WiwiKiwi/neck.png"
+dest_files=["res://.godot/imported/neck.png-b18f50febc32833e8d84a2ef1435a932.ctex"]
 
 [params]
 

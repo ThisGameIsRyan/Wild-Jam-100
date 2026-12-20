@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyuw44hqr6slt"
-path="res://.godot/imported/footR.png-c98d3fbd3d9f04062d361ed21c32b8fa.ctex"
+uid="uid://6ww822j8a20"
+path="res://.godot/imported/body.png-efba04ea8ef58e2ead4dfa79d49cc3ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/footR.png"
-dest_files=["res://.godot/imported/footR.png-c98d3fbd3d9f04062d361ed21c32b8fa.ctex"]
+source_file="res://Assets/Spine/WiwiKiwi/body.png"
+dest_files=["res://.godot/imported/body.png-efba04ea8ef58e2ead4dfa79d49cc3ec.ctex"]
 
 [params]
 

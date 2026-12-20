@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dxicnm54uw82p" path="res://Scripts/Player/player_controller.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="2_rcvs5"]
+[ext_resource type="SpineAtlasResource" uid="uid://tuxqka0s8lbv" path="res://Assets/Spine/WiwiKiwi/wiwikiwi.atlas" id="3_eksi1"]
 [ext_resource type="PackedScene" uid="uid://brijxgwqtdw7g" path="res://Scenes/Player/player_camera.tscn" id="3_igrcy"]
 [ext_resource type="AudioStream" uid="uid://dwdxkg6q0oer3" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft A.wav" id="3_pu2lt"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://c2lixhgrpngbh" path="res://Assets/Spine/WiwiKiwi/wiwikiwi.skel" id="4_jincj"]
 [ext_resource type="AudioStream" uid="uid://bvl4balnwcjsf" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft B.wav" id="4_ukyrk"]
 [ext_resource type="AudioStream" uid="uid://ibpboxrdhipw" path="res://Assets/Sounds/SFX/Footsteps/Bare Step Grass Soft C.wav" id="5_7dp3o"]
 [ext_resource type="Script" uid="uid://chippjfu5ivc" path="res://Scripts/Player/player_spine.gd" id="5_eksi1"]
@@ -20,16 +22,14 @@
 [ext_resource type="AudioStream" uid="uid://k1hvval6mklo" path="res://Assets/Sounds/Ambience/Waves/wave_4.mp3" id="16_l6n3p"]
 [ext_resource type="AudioStream" uid="uid://bjbj1wpptpaaf" path="res://Assets/Sounds/Ambience/Waves/wave_5.mp3" id="17_olqyp"]
 [ext_resource type="PackedScene" uid="uid://dj267wvaollr7" path="res://Scenes/Player/combo_component.tscn" id="19_aqm4k"]
-[ext_resource type="SpineAtlasResource" uid="uid://deb8pnccvvnt0" path="res://Assets/Spine/wiwikiwi.atlas" id="21_eksi1"]
-[ext_resource type="SpineSkeletonFileResource" uid="uid://rp80oguubr3f" path="res://Assets/Spine/wiwikiwi.skel" id="22_jincj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_87osi"]
 radius = 0.3
 height = 0.8
 
 [sub_resource type="SpineSkeletonDataResource" id="SpineSkeletonDataResource_uymn8"]
-atlas_res = ExtResource("21_eksi1")
-skeleton_file_res = ExtResource("22_jincj")
+atlas_res = ExtResource("3_eksi1")
+skeleton_file_res = ExtResource("4_jincj")
 default_mix = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xfxh1"]
@@ -66,7 +66,7 @@ shape = SubResource("CapsuleShape3D_87osi")
 [node name="SpineSprite3D" type="SpineSprite3D" parent="." unique_id=2145666866]
 skeleton_data_res = SubResource("SpineSkeletonDataResource_uymn8")
 pixel_size = 0.001001
-alpha_cutoff = 0.572
+alpha_cutoff = 0.683
 lighting_enabled = true
 shadow_casting = 2
 shadow_alpha_cutoff = 0.19
