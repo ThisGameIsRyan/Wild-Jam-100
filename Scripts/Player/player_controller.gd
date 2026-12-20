@@ -187,7 +187,7 @@ func _input(_event):
 
 # connecting and releasing resources
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("pickup"):
 		# print("INTERACT PRESSED!")
 		var items := area.get_overlapping_bodies()
 		# print("Detected ", items.size())

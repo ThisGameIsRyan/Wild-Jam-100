@@ -19,6 +19,7 @@ var velocity := 0.0
 
 var island_loaded: Node3D
 var next_island_distance: float = 0.0
+var tutorial_island: PackedScene = preload("res://Scenes/Islands/tutorial_island.tscn")
 var island_scenes: Array[PackedScene] = [
 	preload("res://Scenes/Islands/island_1.tscn"),
 	preload("res://Scenes/Islands/island_2.tscn"),
@@ -38,6 +39,10 @@ signal burner_destroyed
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	island_loaded = tutorial_island.instantiate()
+	island_loaded.position.x = -5
+	current_scene.add_child(island_loaded)
+
 	var json := JSON.new()
 	var error := json.parse(FileAccess.get_file_as_string("res://Configs/EnemyWaves.json"))
 

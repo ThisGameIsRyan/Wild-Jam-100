@@ -96,7 +96,7 @@ collision_mask = 8
 shape = SubResource("SphereShape3D_frojg")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.453396, 0, 1.2570648)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755108867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 63.784172, 0)
