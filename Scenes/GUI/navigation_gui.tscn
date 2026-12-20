@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://7o65vrkjyem8"]
+
+[ext_resource type="Script" uid="uid://c4uef4gc2ho6p" path="res://Scripts/GUI/navigation_gui.gd" id="1_gmiv7"]
+[ext_resource type="Texture2D" uid="uid://cs8mlh1vmnxe2" path="res://Assets/Temp/temp_map.png" id="1_o82wq"]
+[ext_resource type="PackedScene" uid="uid://b4s56icj83ytl" path="res://Scenes/GUI/Island_button.tscn" id="2_i4ws6"]
+
+[node name="Navigation" type="Control" unique_id=1441361190 node_paths=PackedStringArray("top_island_buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gmiv7")
+top_island_buttons = [NodePath("HBoxContainer/IslandButton10"), NodePath("HBoxContainer/IslandButton11"), NodePath("HBoxContainer/IslandButton12")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1264136398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_o82wq")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1686041514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -238.0
+offset_right = 576.0
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 127
+alignment = 1
+
+[node name="IslandButton10" parent="HBoxContainer" unique_id=897240838 node_paths=PackedStringArray("down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+down_button = NodePath("../../HBoxContainer3/IslandButton7")
+
+[node name="IslandButton11" parent="HBoxContainer" unique_id=576975223 node_paths=PackedStringArray("down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+down_button = NodePath("../../HBoxContainer3/IslandButton8")
+
+[node name="IslandButton12" parent="HBoxContainer" unique_id=1615804665 node_paths=PackedStringArray("down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+down_button = NodePath("../../HBoxContainer3/IslandButton9")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="." unique_id=1967009602]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -115.0
+offset_right = 576.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 194
+alignment = 1
+
+[node name="IslandButton7" parent="HBoxContainer3" unique_id=1825925742 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer/IslandButton10"), NodePath("../../HBoxContainer/IslandButton11")]
+down_button = NodePath("../../HBoxContainer4/IslandButton4")
+
+[node name="IslandButton8" parent="HBoxContainer3" unique_id=1807284704 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer/IslandButton11"), NodePath("../../HBoxContainer/IslandButton10"), NodePath("../../HBoxContainer/IslandButton12")]
+down_button = NodePath("../../HBoxContainer4/IslandButton5")
+
+[node name="IslandButton9" parent="HBoxContainer3" unique_id=1772860709 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer/IslandButton12"), NodePath("../../HBoxContainer/IslandButton11")]
+down_button = NodePath("../../HBoxContainer4/IslandButton6")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="." unique_id=2105571149]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 270
+alignment = 1
+
+[node name="IslandButton4" parent="HBoxContainer4" unique_id=1744152492 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer3/IslandButton7"), NodePath("../../HBoxContainer3/IslandButton8")]
+down_button = NodePath("../../HBoxContainer5/IslandButton1")
+
+[node name="IslandButton5" parent="HBoxContainer4" unique_id=1291826020 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer3/IslandButton8"), NodePath("../../HBoxContainer3/IslandButton7"), NodePath("../../HBoxContainer3/IslandButton9")]
+down_button = NodePath("../../HBoxContainer5/IslandButton2")
+
+[node name="IslandButton6" parent="HBoxContainer4" unique_id=1174704761 node_paths=PackedStringArray("connections", "down_button") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer3/IslandButton9"), NodePath("../../HBoxContainer3/IslandButton8")]
+down_button = NodePath("../../HBoxContainer5/IslandButton3")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="." unique_id=1649241881]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 223.0
+offset_right = 576.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 355
+alignment = 1
+
+[node name="IslandButton1" parent="HBoxContainer5" unique_id=1330838607 node_paths=PackedStringArray("connections") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer4/IslandButton4"), NodePath("../../HBoxContainer4/IslandButton5")]
+
+[node name="IslandButton2" parent="HBoxContainer5" unique_id=291185943 node_paths=PackedStringArray("connections") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer4/IslandButton5"), NodePath("../../HBoxContainer4/IslandButton4"), NodePath("../../HBoxContainer4/IslandButton6")]
+is_start = true
+
+[node name="IslandButton3" parent="HBoxContainer5" unique_id=1372134164 node_paths=PackedStringArray("connections") instance=ExtResource("2_i4ws6")]
+layout_mode = 2
+connections = [NodePath("../../HBoxContainer4/IslandButton6"), NodePath("../../HBoxContainer4/IslandButton5")]

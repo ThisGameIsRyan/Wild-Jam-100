@@ -1,0 +1,29 @@
+[gd_resource type="Theme" format=3 uid="uid://ivdytnifypts"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7m1d"]
+bg_color = Color(0.51060003, 0.60927004, 0.69, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.05490196, 0.047058824, 0.16862746, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+corner_detail = 4
+expand_margin_left = 1.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yb3vh"]
+bg_color = Color(0.396, 0.50820005, 0.6, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[resource]
+Label/colors/font_color = Color(0.05417332, 0.0459, 0.17, 1)
+Label/font_sizes/font_size = 10
+Panel/styles/panel = SubResource("StyleBoxFlat_n7m1d")
+ScrollBar/styles/grabber = SubResource("StyleBoxFlat_yb3vh")

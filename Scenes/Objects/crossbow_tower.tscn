@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://f4435csrqels"]
+
+[ext_resource type="ArrayMesh" uid="uid://dwtsortilc1jo" path="res://Assets/Models/Meshes/tower_base.res" id="1_6uymo"]
+[ext_resource type="Script" uid="uid://dx3ai6f3shp0a" path="res://Scripts/crossbow_tower.gd" id="1_kop22"]
+[ext_resource type="ArrayMesh" uid="uid://cca107jsxwd38" path="res://Assets/Models/Meshes/crossbow.res" id="2_kop22"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6uymo"]
+height = 0.5
+radius = 0.4
+
+[node name="CrossbowTower" type="StaticBody3D" unique_id=464698397]
+script = ExtResource("1_kop22")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=585852894]
+mesh = ExtResource("1_6uymo")
+
+[node name="Crossbow" type="MeshInstance3D" parent="." unique_id=228810372]
+mesh = ExtResource("2_kop22")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2028977076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CylinderShape3D_6uymo")

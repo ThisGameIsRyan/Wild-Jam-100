@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://xwhp2y4ybx46"]
+
+[ext_resource type="Script" uid="uid://dpe3lbo0y5xrw" path="res://Scripts/burner.gd" id="1_hlmkr"]
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_nlpp2"]
+[ext_resource type="Texture2D" uid="uid://c2xbx3rqsc7tu" path="res://Assets/circle.svg" id="2_hlmkr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wqaot"]
+height = 3.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hlmkr"]
+radius = 1.5
+
+[node name="Burner" type="StaticBody3D" unique_id=712261463]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_hlmkr")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1007819174]
+transform = Transform3D(0.667, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 2.25, 0)
+layers = 4
+billboard = 2
+transparent = false
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_nlpp2")
+
+[node name="Decal" type="Decal" parent="." unique_id=441185935]
+size = Vector3(3, 1, 3)
+texture_albedo = ExtResource("2_hlmkr")
+cull_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1517282591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_wqaot")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1718094778]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1464825366]
+shape = SubResource("SphereShape3D_hlmkr")

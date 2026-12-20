@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="AmbienceProfile" format=3 uid="uid://tmkiqw3sf1k3"]
+
+[ext_resource type="Script" uid="uid://c1ugadlj8rhyy" path="res://Assets/Sounds/Ambience/gust_entry.gd" id="1_swv6q"]
+[ext_resource type="AudioStream" uid="uid://dymggs61cdy4i" path="res://Assets/Sounds/Ambience/Wind Gusts/main_light_gust.mp3" id="2_eqx3b"]
+[ext_resource type="Script" uid="uid://ba2c7nve12idh" path="res://Assets/Sounds/Ambience/ambience_profile.gd" id="2_hr2xq"]
+[ext_resource type="AudioStream" uid="uid://csaifa41bxao0" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_long_drawn.mp3" id="3_ra6uh"]
+[ext_resource type="AudioStream" uid="uid://cniigr1r5c1r1" path="res://Assets/Sounds/Ambience/Wind Gusts/wind_oooh.mp3" id="4_4230n"]
+[ext_resource type="AudioStream" uid="uid://dk1dgq1qnt1l4" path="res://Assets/Sounds/Ambience/Background/balloon_wind_background_noise.ogg" id="5_s0bkb"]
+[ext_resource type="AudioStream" uid="uid://b7l6orclspth1" path="res://Assets/Sounds/Music/Air Balloon Music_pt1_v3.mp3" id="6_ra6uh"]
+
+[sub_resource type="Resource" id="Resource_yqh36"]
+script = ExtResource("1_swv6q")
+stream = ExtResource("2_eqx3b")
+pitch_range = Vector2(0.94, 1.305)
+volume_range = Vector2(-6.965, -0.645)
+wait_range = Vector2(-2.065, -0.365)
+metadata/_custom_type_script = "uid://c1ugadlj8rhyy"
+
+[sub_resource type="Resource" id="Resource_5morp"]
+script = ExtResource("1_swv6q")
+stream = ExtResource("3_ra6uh")
+pitch_range = Vector2(0.86, 1.2)
+volume_range = Vector2(-9.895, -5.19)
+wait_range = Vector2(-2.055, -0.52)
+metadata/_custom_type_script = "uid://c1ugadlj8rhyy"
+
+[sub_resource type="Resource" id="Resource_lkpfx"]
+script = ExtResource("1_swv6q")
+stream = ExtResource("4_4230n")
+pitch_range = Vector2(0.895, 1.17)
+volume_range = Vector2(-11.85, -7.91)
+wait_range = Vector2(-3.025, -0.32)
+weight = 0.2
+metadata/_custom_type_script = "uid://c1ugadlj8rhyy"
+
+[resource]
+script = ExtResource("2_hr2xq")
+music_tracks = Array[AudioStream]([ExtResource("6_ra6uh")])
+music_volume_db = 0.0
+loop = ExtResource("5_s0bkb")
+gusts = Array[ExtResource("1_swv6q")]([SubResource("Resource_yqh36"), SubResource("Resource_5morp"), SubResource("Resource_lkpfx")])
+gust_overlap = 3
+metadata/_custom_type_script = "uid://ba2c7nve12idh"

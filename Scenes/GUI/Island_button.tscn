@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b4s56icj83ytl"]
+
+[ext_resource type="Texture2D" uid="uid://c2xbx3rqsc7tu" path="res://Assets/circle.svg" id="1_ljhm0"]
+[ext_resource type="Script" uid="uid://dpbgv8epltx3e" path="res://Scripts/GUI/island_button.gd" id="2_xlxid"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlxid"]
+font_color = Color(0, 0, 0, 1)
+outline_size = 40
+
+[node name="IslandButton" type="TextureButton" unique_id=897240838]
+self_modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(50, 50)
+texture_normal = ExtResource("1_ljhm0")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_xlxid")
+
+[node name="Arrow" type="TextureRect" parent="." unique_id=1669890549]
+visible = false
+self_modulate = Color(0.40279996, 0.57, 0.0684, 1)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ljhm0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1426347274]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_xlxid")
+
+[node name="Label2" type="Label" parent="." unique_id=150795763]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_xlxid")
+
+[node name="Label3" type="Label" parent="." unique_id=31546139]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_xlxid")
