@@ -40,3 +40,33 @@ func _ready():
 	else:
 		print("JSON parse error: ", json.get_error_message())
 	GlobalAudioPlayer.apply_profile(ambience)
+	
+# day/night cycle code
+var current_day: int = 1
+@onready var day_label: Label = $"../CanvasLayer/DayLabel"
+
+func advance_day():
+	current_day += 1
+	day_label.text = "Day " + str(current_day)
+
+# clock code
+var current_hour: int = 12
+@onready var clock_label: Label = $"../CanvasLayer/ClockLabel"
+
+func advance_hour():
+	current_hour += 1
+
+	# Midnight rollover
+	if current_hour >= 24:
+		current_hour = 0
+
+	var display_hour = current_hour % 12
+	if display_hour == 0:
+		display_hour = 12
+
+	var am_pm = "AM"
+	if current_hour >= 12:
+		am_pm = "PM"
+
+	var time_string = "%02d:00 %s" % [display_hour, am_pm]
+	clock_label.text = time_string
