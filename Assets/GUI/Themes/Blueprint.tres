@@ -6,7 +6,11 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+<<<<<<< HEAD
 border_color = Color(0.05490196, 0.047058824, 0.16862746, 1)
+=======
+border_color = Color(1, 1, 1, 1)
+>>>>>>> origin/main
 corner_radius_top_left = 1
 corner_radius_top_right = 1
 corner_radius_bottom_right = 1
@@ -17,6 +21,7 @@ expand_margin_right = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yb3vh"]
 bg_color = Color(0.396, 0.50820005, 0.6, 1)
+<<<<<<< HEAD
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -27,3 +32,56 @@ Label/colors/font_color = Color(0.05417332, 0.0459, 0.17, 1)
 Label/font_sizes/font_size = 10
 Panel/styles/panel = SubResource("StyleBoxFlat_n7m1d")
 ScrollBar/styles/grabber = SubResource("StyleBoxFlat_yb3vh")
+=======
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31764707, 0.3882353, 0.4509804, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hybn"]
+bg_color = Color(0.44879997, 0.57596004, 0.68, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31764707, 0.3882353, 0.4509804, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ersyg"]
+bg_color = Color(0.44879997, 0.57596004, 0.68, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31764707, 0.3882353, 0.4509804, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_widv1"]
+content_margin_left = 6.0
+bg_color = Color(0.4366, 0.52097005, 0.59, 1)
+border_color = Color(0.31764707, 0.3882353, 0.4509804, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[resource]
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/font_sizes/font_size = 10
+Panel/styles/panel = SubResource("StyleBoxFlat_n7m1d")
+ScrollBar/styles/grabber = SubResource("StyleBoxFlat_yb3vh")
+ScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_7hybn")
+ScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_ersyg")
+ScrollBar/styles/scroll = SubResource("StyleBoxFlat_widv1")
+>>>>>>> origin/main

@@ -35,6 +35,7 @@ func _play_grab():
 	_play_idle()
 
 func _stop_grab():
+	AnimationState.is_facing_left = !AnimationState.is_facing_left
 	if !AnimationState.is_idle:
 		_play_walk()
 		return

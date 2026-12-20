@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://dr0u4w8qxlx2r"]
 
-[ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="1_1xlko"]
-[ext_resource type="Material" uid="uid://b0u6cvgfi2kvs" path="res://Assets/Shaders/blueprint.tres" id="1_uxvi1"]
+[ext_resource type="Shader" uid="uid://cppaed06veu1i" path="res://Assets/Shaders/GDShader/blueprint.gdshader" id="1_1xlko"]
+[ext_resource type="Texture2D" uid="uid://b7rel23uti6jg" path="res://Assets/Sprites/pole.png" id="2_uxvi1"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wxe08"]
-radius = 0.075
-height = 0.9597168
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1xlko"]
+render_priority = 0
+shader = ExtResource("1_1xlko")
+shader_parameter/is_active = true
+shader_parameter/number_of_bands = 200
+shader_parameter/alpha_fall_off = 1.0
+shader_parameter/alpha_offset = 0.4
+shader_parameter/alpha_contrast = 0.1
+shader_parameter/fresnel_intensty = 1.0
+shader_parameter/noise_intensty = 0.2
+shader_parameter/color = Color(0.2236, 0.60543996, 0.86, 1)
+shader_parameter/fresnel_color = Color(0.4959, 0.726595, 0.87, 1)
+shader_parameter/mask = ExtResource("2_uxvi1")
 
-[node name="Pole" type="StaticBody3D" unique_id=1582608091]
+[node name="Pole" type="Node3D" unique_id=444156616]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=822782286]
-transform = Transform3D(0.15, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0.48, 0)
-material_overlay = ExtResource("1_uxvi1")
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.5, 0)
+material_overlay = SubResource("ShaderMaterial_1xlko")
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("1_1xlko")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1263784858]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4798584, 0)
-shape = SubResource("CapsuleShape3D_wxe08")
-disabled = true
+texture = ExtResource("2_uxvi1")

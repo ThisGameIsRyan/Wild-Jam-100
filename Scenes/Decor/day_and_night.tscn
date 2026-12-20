@@ -1,0 +1,326 @@
+[gd_scene format=3 uid="uid://dx0ydi1uirixr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nvy74"]
+
+[sub_resource type="Sky" id="Sky_6a3i2"]
+sky_material = SubResource("ProceduralSkyMaterial_nvy74")
+
+[sub_resource type="Environment" id="Environment_qhg6b"]
+background_mode = 2
+background_color = Color(0.37630305, 0.45845044, 0.7228, 1)
+sky = SubResource("Sky_6a3i2")
+ambient_light_color = Color(1, 0.9751203, 0.40704, 1)
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_depth_begin = 250.0
+fog_depth_end = 300.0
+
+[sub_resource type="Animation" id="Animation_gdmdy"]
+length = 0.43333334
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:fog_light_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.518, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:fog_light_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.553, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:fog_light_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.608, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:fog_light_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_twy36"]
+resource_name = "skyColor"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:fog_light_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0.7225, 0, 0, 0.92222226, 0, 0.7225, -0.92222226, 0, 0.07777779, 0, 0.11, -0.07777779, 0, 2, 0, 0.11, -2, 0, 0.0666666, 0, 0.7225, -0.0666666, 0, 0.9333334, 0, 0.7225, -0.9333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.7666667, 3, 9, 9.2, 12)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:fog_light_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0.826625, 0, 0, 0.92222226, 0, 0.826625, -0.92222226, 0, 0.07777779, 0, 0.16366665, -0.07777779, 0, 2, 0, 0.16366665, -2, 0, 0.0666666, 0, 0.826625, -0.0666666, 0, 0.9333334, 0, 0.826625, -0.9333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.7666667, 3, 9, 9.2, 12)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:fog_light_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0.85, 0, 0, 0.92222226, 0, 0.85, -0.92222226, 0, 0.07777779, 0, 0.25, -0.07777779, 0, 2, 0, 0.25, -2, 0, 0.0666666, 0, 0.85, -0.0666666, 0, 0.9333334, 0, 0.85, -0.9333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.7666667, 3, 9, 9.2, 12)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:fog_light_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.92222226, 0, 1, -0.92222226, 0, 0.07777779, 0, 1, -0.07777779, 0, 2, 0, 1, -2, 0, 0.0666666, 0, 1, -0.0666666, 0, 0.9333334, 0, 1, -0.9333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2.7666667, 3, 9, 9.2, 12)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_amfr3"]
+_data = {
+&"RESET": SubResource("Animation_gdmdy"),
+&"skyColor": SubResource("Animation_twy36")
+}
+
+[sub_resource type="Animation" id="Animation_w3pi5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../DirectionalLight3D:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_8mvt4"]
+resource_name = "SunRotation"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.95, 9.05, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.3, 0.0, 0.0, 0.3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../IslandTemplate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1, 1.5, 2, 2.4666667, 3, 3.5, 3.9666667, 4.5, 4.9666667, 5.5333333, 5.9333334, 5.9666667, 6.4666667, 6.9666667, 7.4666667, 8, 8.5, 9, 9.5, 10, 10.5, 10.966666, 11.466666, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_day"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}, {
+"args": [],
+"method": &"advance_hour"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.2831855)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../DirectionalLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.05, 6, 8.95, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.05, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gdmdy"]
+_data = {
+&"RESET": SubResource("Animation_w3pi5"),
+&"SunRotation": SubResource("Animation_8mvt4")
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1493546567]
+environment = SubResource("Environment_qhg6b")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=157178550]
+libraries/ = SubResource("AnimationLibrary_amfr3")
+autoplay = &"skyColor"
+speed_scale = 0.01
+
+[node name="Node3D" type="Node3D" parent="." unique_id=81847314]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node3D" unique_id=10303792]
+transform = Transform3D(1, 0, 0, 0, 0.8241262, -0.56640625, 0, 0.56640625, 0.8241262, 0, -8, 0)
+visible = false
+shadow_enabled = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.3
+directional_shadow_split_3 = 0.71
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Node3D" unique_id=1930007600]
+transform = Transform3D(1, 0, 0, 0, 0.8241262, 0.56640625, 0, -0.56640625, 0.8241262, 0, 8, 0)
+light_energy = 0.0
+shadow_enabled = true
+shadow_contact_shadows_allow = false
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.3
+directional_shadow_split_3 = 0.71
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 300.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D/DirectionalLight3D2" unique_id=395263169]
+libraries/ = SubResource("AnimationLibrary_gdmdy")
+autoplay = &"SunRotation"
+speed_scale = 0.01
