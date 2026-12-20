@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://tmkiqw3sf1k3" path="res://Assets/Sounds/Ambience/balloon_ambience.tres" id="2_tteii"]
 [ext_resource type="PackedScene" uid="uid://t50qg15xgev1" path="res://Scenes/air_balloon_defense.tscn" id="3_hkc6s"]
 [ext_resource type="ArrayMesh" uid="uid://c04yy3rmeeuog" path="res://Assets/Models/Meshes/air_balloon_rings.mesh" id="3_t7nd6"]
+[ext_resource type="PackedScene" uid="uid://dx0ydi1uirixr" path="res://Scenes/Decor/day_and_night.tscn" id="3_vbte4"]
 [ext_resource type="ArrayMesh" uid="uid://8h1oknytaswu" path="res://Assets/Models/Meshes/air_balloon_top.mesh" id="4_ue805"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="6_y78vn"]
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
@@ -17,22 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://cxgmae2416ryj" path="res://Assets/GUI/hammer-02.svg" id="12_fkv5e"]
 [ext_resource type="PackedScene" uid="uid://7o65vrkjyem8" path="res://Scenes/GUI/navigation_gui.tscn" id="13_frojg"]
 [ext_resource type="Texture2D" uid="uid://br2umk80w6ngd" path="res://Assets/GUI/shield.svg" id="14_v1tow"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
-
-[sub_resource type="Sky" id="Sky_6a3i2"]
-sky_material = SubResource("ProceduralSkyMaterial_ksahd")
-
-[sub_resource type="Environment" id="Environment_t7nd6"]
-background_mode = 2
-sky = SubResource("Sky_6a3i2")
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.85, 0.92249995, 1, 1)
-fog_light_energy = 0.8
-fog_density = 1.0
-fog_depth_begin = 250.0
-fog_depth_end = 300.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_frojg"]
 radius = 20.0
@@ -70,19 +55,7 @@ expand_margin_right = 1.0
 script = ExtResource("1_ksahd")
 ambience = ExtResource("2_tteii")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=469891897]
-transform = Transform3D(0.80385685, -0.33691135, 0.49020907, 0, 0.8241262, 0.56640625, -0.5948228, -0.45530954, 0.66247946, 0, 0, 0)
-light_energy = 0.1
-shadow_enabled = true
-directional_shadow_split_1 = 0.172
-directional_shadow_split_2 = 0.435
-directional_shadow_split_3 = 0.667
-directional_shadow_blend_splits = true
-directional_shadow_fade_start = 1.0
-directional_shadow_max_distance = 295.0
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1937689375]
-environment = SubResource("Environment_t7nd6")
+[node name="WorldEnvironment" parent="." unique_id=1493546567 instance=ExtResource("3_vbte4")]
 
 [node name="AirBalloonDefense" parent="." unique_id=1102369575 instance=ExtResource("3_hkc6s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
