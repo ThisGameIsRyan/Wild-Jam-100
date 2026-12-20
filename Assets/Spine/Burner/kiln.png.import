@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbavggrtco3vx"
-path="res://.godot/imported/body.png-bb9e45516a7b60cccf91c3c5a35a7c48.ctex"
+uid="uid://16umu22uaai2"
+path="res://.godot/imported/kiln.png-524859a7e7cd7a205c6eb73e56999c59.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/body.png"
-dest_files=["res://.godot/imported/body.png-bb9e45516a7b60cccf91c3c5a35a7c48.ctex"]
+source_file="res://Assets/Spine/Burner/kiln.png"
+dest_files=["res://.godot/imported/kiln.png-524859a7e7cd7a205c6eb73e56999c59.ctex"]
 
 [params]
 

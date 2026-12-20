@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7nix6nvkmll6"
-path="res://.godot/imported/eye.png-63da3a7896518e6935ddc2f5e4f2c9ed.ctex"
+uid="uid://i8lukwmarv3p"
+path="res://.godot/imported/glowrim.png-91fd4e60cc45affedeee543591a4ee53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Spine/eye.png"
-dest_files=["res://.godot/imported/eye.png-63da3a7896518e6935ddc2f5e4f2c9ed.ctex"]
+source_file="res://Assets/Spine/Burner/glowrim.png"
+dest_files=["res://.godot/imported/glowrim.png-91fd4e60cc45affedeee543591a4ee53.ctex"]
 
 [params]
 

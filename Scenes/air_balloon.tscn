@@ -10,9 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
 [ext_resource type="Shader" uid="uid://dfpvacq4sd0ex" path="res://Assets/Shaders/GDShader/blueprint_vignette.gdshader" id="9_lkpfx"]
+[ext_resource type="Texture2D" uid="uid://bvwon5q75m382" path="res://Assets/GUI/distance_bar.png" id="10_cc123"]
 [ext_resource type="Theme" uid="uid://ivdytnifypts" path="res://Assets/GUI/Themes/Blueprint.tres" id="10_lkpfx"]
 [ext_resource type="Script" uid="uid://dooh23tqbmhul" path="res://Scripts/GUI/categoty_button.gd" id="11_hkc6s"]
+[ext_resource type="Texture2D" uid="uid://q1lkbipceea5" path="res://Assets/GUI/distance_bar_full.png" id="11_vbte4"]
+[ext_resource type="Texture2D" uid="uid://cxgmae2416ryj" path="res://Assets/GUI/hammer-02.svg" id="12_fkv5e"]
 [ext_resource type="PackedScene" uid="uid://7o65vrkjyem8" path="res://Scenes/GUI/navigation_gui.tscn" id="13_frojg"]
+[ext_resource type="Texture2D" uid="uid://br2umk80w6ngd" path="res://Assets/GUI/shield.svg" id="14_v1tow"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ksahd"]
 
@@ -49,21 +53,13 @@ colors = PackedColorArray(0, 0, 0, 1)
 gradient = SubResource("Gradient_5morp")
 width = 1
 
-[sub_resource type="Gradient" id="Gradient_lkpfx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_n7m1d"]
-gradient = SubResource("Gradient_lkpfx")
-width = 100
-height = 100
-fill_to = Vector2(1, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkpfx"]
-bg_color = Color(0.714, 0.84, 0.8316, 1)
+bg_color = Color(0.3195, 0.3891, 0.45, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.05490196, 0.047058824, 0.16862746, 1)
+border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 1
 corner_radius_top_right = 1
 corner_detail = 4
@@ -100,7 +96,7 @@ collision_mask = 8
 shape = SubResource("SphereShape3D_frojg")
 
 [node name="Player" parent="." unique_id=995331674 instance=ExtResource("2_6a3i2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.453396, 0, 1.2570648)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=755108867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 63.784172, 0)
@@ -156,7 +152,21 @@ shape = SubResource("WorldBoundaryShape3D_c66w7")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=951562440]
 
+[node name="DistanceProgressBar" type="TextureProgressBar" parent="UI" unique_id=966855176]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 600.0
+offset_bottom = 45.0
+grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+step = 0.01
+texture_under = ExtResource("10_cc123")
+texture_progress = ExtResource("11_vbte4")
+
 [node name="Blueprint" type="TextureRect" parent="UI" unique_id=1831348385]
+visible = false
 material = SubResource("ShaderMaterial_6ctja")
 anchors_preset = 15
 anchor_right = 1.0
@@ -173,15 +183,15 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 5.0
-offset_top = -55.0
+offset_top = -30.0
 offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="BaseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=604206080]
-custom_minimum_size = Vector2(50, 50)
+custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-texture_normal = SubResource("GradientTexture2D_n7m1d")
+texture_normal = ExtResource("12_fkv5e")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("11_hkc6s")
@@ -192,9 +202,9 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 1.0
-offset_top = -351.0
+offset_top = -327.0
 offset_right = 151.0
-offset_bottom = -51.0
+offset_bottom = -27.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 
@@ -240,9 +250,9 @@ theme_override_constants/h_separation = 4
 columns = 3
 
 [node name="DefenseButton" type="TextureButton" parent="UI/Blueprint/HBoxContainer" unique_id=2013109829]
-custom_minimum_size = Vector2(50, 50)
+custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-texture_normal = SubResource("GradientTexture2D_n7m1d")
+texture_normal = ExtResource("14_v1tow")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("11_hkc6s")
@@ -253,9 +263,9 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 1.0
-offset_top = -351.0
+offset_top = -327.0
 offset_right = 151.0
-offset_bottom = -51.0
+offset_bottom = -27.0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0, 1)
 

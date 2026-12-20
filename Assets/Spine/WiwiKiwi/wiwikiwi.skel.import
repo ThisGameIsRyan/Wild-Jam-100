@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://c2lixhgrpngbh"
+path="res://.godot/imported/wiwikiwi.skel-f144d75fa41d7a2b2bfa3aba9d90fbab.spskel"
+
+[deps]
+
+source_file="res://Assets/Spine/WiwiKiwi/wiwikiwi.skel"
+dest_files=["res://.godot/imported/wiwikiwi.skel-f144d75fa41d7a2b2bfa3aba9d90fbab.spskel"]
+
+[params]
+

@@ -116,7 +116,7 @@ func _ready():
 
 	bluprint_spawn_location = Vector3i(-5, 60, 0)
 	bluprint_spawn_name = "lift"
-	_add_placeable(true)
+	_add_placeable(true).object_interact()
 
 	bluprint_spawn_location = Vector3i(5, 60, 0)
 	bluprint_spawn_name = "navigation_table"
