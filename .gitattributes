@@ -8,5 +8,6 @@
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.blend filter=lfs diff=lfs merge=lfs -text
+*.clip filter=lfs diff=lfs merge=lfs -text
 Assets/Sprites/clip[[:space:]]files/mapbg.clip filter=lfs diff=lfs merge=lfs -text
 Assets/Sprites/clip[[:space:]]files/navigatortable.clip filter=lfs diff=lfs merge=lfs -text
