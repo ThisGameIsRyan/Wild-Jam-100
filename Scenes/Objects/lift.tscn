@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="4_3db5y"]
 [ext_resource type="ArrayMesh" uid="uid://ccmblo18p2r4p" path="res://Assets/Models/Meshes/lever_base.res" id="4_smoqu"]
 [ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="5_3db5y"]
+[ext_resource type="Texture2D" uid="uid://tlvop17qf5m0" path="res://Assets/Sprites/lift.png" id="8_by716"]
 [ext_resource type="Script" uid="uid://c0toa8eoufka4" path="res://Scripts/lift_ramp.gd" id="9_j8avt"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_e5sko"]
@@ -15,7 +16,7 @@ height = 0.4
 radius = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoqu"]
-albedo_texture = ExtResource("1_wf2ht")
+albedo_texture = ExtResource("8_by716")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ob6qx"]
 material = SubResource("StandardMaterial3D_smoqu")
@@ -86,6 +87,7 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Platform" unique_id=1278942331]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 layers = 4
 mesh = SubResource("PlaneMesh_ob6qx")
 

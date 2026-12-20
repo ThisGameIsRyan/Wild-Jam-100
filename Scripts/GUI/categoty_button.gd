@@ -10,3 +10,7 @@ func _ready():
 
 func _on_pressed():
 	child_node.visible = !child_node.visible
+	for child in get_parent().get_children():
+		if child == self:
+			continue
+		child.child_node.visible = false

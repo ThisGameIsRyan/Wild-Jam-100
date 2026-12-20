@@ -15,7 +15,7 @@ var trail_direction := Vector3.ZERO
 # replace speed constant with below
 # speed can change with # of items being carried
 @export var moveSpeed := 3
-@export var strength := 5
+@export var strength := 10
 
 @export var acceleration := 5
 @export var deceleration := 3
@@ -26,7 +26,7 @@ var trail_direction := Vector3.ZERO
 # @onready var line_mesh: MeshInstance3D = $LineMesh
 @export var rope_scene: PackedScene
 var rope_list: Array[Node3D] = []
-var rope_start_offset: Vector3 = Vector3(0, 0.25, 0)
+var beak_offset: Vector3
 
 @export var spring_strength := 0.35
 @export var spring_damping := 8.0
@@ -75,6 +75,8 @@ func _process(_delta: float) -> void:
 	update_connection_lines()
 
 func _physics_process(delta):
+	beak_offset = Vector3(-0.65, 0.13, 0) if AnimationState.is_facing_left != AnimationState.is_pulling else Vector3(0.65, 0.13, 0)
+
 	# Spring physics for carried resources
 	var spring_acceleration = spring_strength / 5.0
 
@@ -86,15 +88,15 @@ func _physics_process(delta):
 		if not is_instance_valid(item):
 			continue
 
-		if item.global_position.distance_to(global_position) < spring_length:
+		if item.global_position.distance_to(global_position + beak_offset) < spring_length:
 			continue
 
 		# Spring force toward trailing position
-		var offset = global_position - item.global_position
+		var offset = global_position - item.global_position + beak_offset
 		var max_speed := minf(spring_strength, sqrt(2.0 * spring_acceleration * offset.length()))
 
 		# Apply spring force
-		item.linear_velocity += item.global_position.direction_to(global_position) * max_speed
+		item.linear_velocity += item.global_position.direction_to(global_position + beak_offset) * max_speed
 
 		# Apply dampining
 		var damping_force = 1.0 - spring_damping * delta
@@ -131,6 +133,19 @@ func _physics_process(delta):
 	velocity.z = horizontalVelocity.z
 
 	move_and_slide()
+
+	if input_direction.x < 0.0:
+		AnimationState.is_facing_left = true
+	elif input_direction.x > 0.0:
+		AnimationState.is_facing_left = false
+		
+
+	if input_direction.length_squared() > 0.1 and AnimationState.is_idle:
+		AnimationState.is_idle = false
+		AnimationState.start_walk.emit()
+	elif input_direction.length_squared() <= 0.0 and !AnimationState.is_idle:
+		AnimationState.is_idle = true
+		AnimationState.start_idle.emit()
 	
 	# footstep audio
 	var moving := is_on_floor() and velocity.length() > 1
@@ -172,7 +187,7 @@ func _input(_event):
 
 # connecting and releasing resources
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("pickup"):
 		# print("INTERACT PRESSED!")
 		var items := area.get_overlapping_bodies()
 		# print("Detected ", items.size())
@@ -199,11 +214,16 @@ func ConnectItem(item: RigidBody3D) -> void:
 	item.sleeping = false
 	itemList.append(item)
 
+	# Play grab animation
+	if !AnimationState.is_pulling:
+		AnimationState.start_grab.emit()
+
 	var rope = rope_scene.instantiate()
 
 	# Set endpoints before adding to the scene
-	rope.start_point = global_position + rope_start_offset
+	rope.start_point = global_position
 	rope.end_point = item.global_position
+	rope.width = 0.075
 	rope.use_world = true
 
 	get_tree().current_scene.add_child(rope)
@@ -227,6 +247,10 @@ func RemoveItem() -> void:
 
 	itemList.remove_at(furthest_index)
 
+	if itemList.is_empty():
+		AnimationState.is_pulling = false
+		AnimationState.stop_grab.emit()
+
 	if not rope_list.is_empty():
 		var rope = rope_list.pop_at(furthest_index)
 
@@ -245,7 +269,7 @@ func update_connection_lines():
 			continue
 
 		# Update endpoints
-		rope.start_point = global_position + rope_start_offset
+		rope.start_point = global_position + beak_offset
 		rope.end_point = item.global_position
 
 		# Regenerate mesh

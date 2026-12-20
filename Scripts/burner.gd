@@ -5,6 +5,8 @@ extends StaticBody3D
 @onready var current_scene = get_tree().current_scene
 @onready var player = current_scene.get_node("Player")
 @onready var air_balloon_defense = current_scene.get_node("AirBalloonDefense")
+@onready var distance_progress_bar = current_scene.get_node("UI/DistanceProgressBar")
+
 
 var max_health: int = 100
 @onready var health: int = max_health
@@ -17,9 +19,12 @@ var velocity := 0.0
 
 var island_loaded: Node3D
 var next_island_distance: float = 0.0
+var tutorial_island: PackedScene = preload("res://Scenes/Islands/tutorial_island.tscn")
 var island_scenes: Array[PackedScene] = [
 	preload("res://Scenes/Islands/island_1.tscn"),
-	preload("res://Scenes/Islands/island_2.tscn")
+	preload("res://Scenes/Islands/island_2.tscn"),
+	preload("res://Scenes/Islands/island_3.tscn"),
+	preload("res://Scenes/Islands/island_4.tscn"),
 ]
 
 var wave_info: Dictionary
@@ -34,6 +39,10 @@ signal burner_destroyed
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	island_loaded = tutorial_island.instantiate()
+	island_loaded.position.x = -5
+	current_scene.add_child(island_loaded)
+
 	var json := JSON.new()
 	var error := json.parse(FileAccess.get_file_as_string("res://Configs/EnemyWaves.json"))
 
@@ -56,18 +65,23 @@ func _suck_in_fuel():
 			continue
 		
 		var target_pos = Vector3(global_position.x, item.global_position.y, global_position.z)
-		item.apply_central_force((item.global_position - target_pos) * -2.0)
+		item.apply_central_force((item.global_position - target_pos) * -5.0)
 
-		if item.global_position.distance_to(target_pos) < 0.75:
+		if item.global_position.distance_to(target_pos) < 0.5:
 			var item_index = player.itemList.find(item)
 			if item_index < 0:
+				item.queue_free()
 				continue
 
 			player.itemList.remove_at(item_index)
 			player.rope_list.pop_at(item_index).queue_free()
 			item.queue_free()
 
-			fuel += 30
+			if player.itemList.is_empty():
+				AnimationState.is_pulling = false
+				AnimationState.stop_grab.emit()
+
+			fuel += 25
 
 func _process_fuel(delta) -> void:
 	var log_scale = log(fuel * 0.01 + 1) / log(10)
@@ -90,6 +104,8 @@ func _process_fuel(delta) -> void:
 		island_loaded.position.z = - next_island_distance
 	
 	if next_island_distance <= 0.0:
+		if current_scene.is_balloon_moving:
+			distance_progress_bar.value += 1
 		current_scene.is_balloon_moving = false
 		return
 	

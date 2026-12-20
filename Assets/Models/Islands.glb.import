@@ -42,25 +42,15 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"Plane_002_1": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Assets/Shaders/grass_fill.tres",
-"use_external/path": "uid://fm3oh82np6g5"
-},
-"Plane_002_2": {
+"dirt_to_grass": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Assets/Shaders/dirt_to_grass.tres",
 "use_external/path": "uid://dppnaho3afanx"
 },
-"Plane_1": {
+"grass_fill": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Assets/Shaders/grass_fill.tres",
 "use_external/path": "uid://fm3oh82np6g5"
-},
-"Plane_2": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://Assets/Shaders/dirt_to_grass.tres",
-"use_external/path": "uid://dppnaho3afanx"
 }
 },
 "meshes": {
@@ -81,6 +71,24 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://Assets/Models/Meshes/Island_2.res",
 "save_to_file/path": "uid://2ghpjw84hyrf"
+},
+"Islands_Plane_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Models/Meshes/Island_3.res",
+"save_to_file/path": "uid://v7rvttekki5h"
+},
+"Islands_Plane_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://Assets/Models/Meshes/Island_4.res",
+"save_to_file/path": "uid://37p3paf0k1qn"
 }
 }
 }
