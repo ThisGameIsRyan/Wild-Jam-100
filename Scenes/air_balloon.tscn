@@ -10,10 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://gdti457lwib4" path="res://Scenes/Decor/cloud.tscn" id="8_yqh36"]
 [ext_resource type="PackedScene" uid="uid://8oapasdtgbpg" path="res://Scenes/Islands/water.tscn" id="9_5morp"]
 [ext_resource type="Shader" uid="uid://dfpvacq4sd0ex" path="res://Assets/Shaders/GDShader/blueprint_vignette.gdshader" id="9_lkpfx"]
-[ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="10_cc123"]
+[ext_resource type="Texture2D" uid="uid://bvwon5q75m382" path="res://Assets/GUI/distance_bar.png" id="10_cc123"]
 [ext_resource type="Theme" uid="uid://ivdytnifypts" path="res://Assets/GUI/Themes/Blueprint.tres" id="10_lkpfx"]
 [ext_resource type="Script" uid="uid://dooh23tqbmhul" path="res://Scripts/GUI/categoty_button.gd" id="11_hkc6s"]
-[ext_resource type="Texture2D" uid="uid://dxsgiophg5c6a" path="res://Assets/Temp/bar_air.png" id="11_vbte4"]
+[ext_resource type="Texture2D" uid="uid://q1lkbipceea5" path="res://Assets/GUI/distance_bar_full.png" id="11_vbte4"]
 [ext_resource type="Texture2D" uid="uid://cxgmae2416ryj" path="res://Assets/GUI/hammer-02.svg" id="12_fkv5e"]
 [ext_resource type="PackedScene" uid="uid://7o65vrkjyem8" path="res://Scenes/GUI/navigation_gui.tscn" id="13_frojg"]
 [ext_resource type="Texture2D" uid="uid://br2umk80w6ngd" path="res://Assets/GUI/shield.svg" id="14_v1tow"]
@@ -152,15 +152,16 @@ shape = SubResource("WorldBoundaryShape3D_c66w7")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=951562440]
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="UI" unique_id=966855176]
-texture_filter = 3
+[node name="DistanceProgressBar" type="TextureProgressBar" parent="UI" unique_id=966855176]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -48.0
-offset_right = 48.0
-offset_bottom = 32.0
+offset_left = -200.0
+offset_right = 600.0
+offset_bottom = 45.0
 grow_horizontal = 2
+scale = Vector2(0.5, 0.5)
+step = 0.01
 texture_under = ExtResource("10_cc123")
 texture_progress = ExtResource("11_vbte4")
 

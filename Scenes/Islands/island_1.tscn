@@ -49,15 +49,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2946253, 2, -3.3422542)
 [node name="Marker3D9" type="Marker3D" parent="ResourceSpawns" unique_id=1274275875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2328997, 2, -3.882027)
 
-[node name="Marker3D10" type="Marker3D" parent="ResourceSpawns" unique_id=1525550586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.765234, 2, -7.90344)
-
-[node name="Marker3D11" type="Marker3D" parent="ResourceSpawns" unique_id=48987789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7985773, 2, -8.749777)
-
-[node name="Marker3D12" type="Marker3D" parent="ResourceSpawns" unique_id=1458893273]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3566656, 2, -8.271467)
-
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2078804669 groups=["grass"]]
 collision_layer = 5
 

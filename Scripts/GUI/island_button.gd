@@ -22,6 +22,10 @@ var offset := Vector2(25.0, 25.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var distance_progress_bar = get_tree().current_scene.get_node("UI/DistanceProgressBar")
+
+	distance_progress_bar.max_value = max_distance_to_end
+
 	arrow.visible = is_start
 	modulate.a = 1.0 if is_start else 0.0
 
