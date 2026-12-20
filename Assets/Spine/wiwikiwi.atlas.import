@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://deb8pnccvvnt0"
+path="res://.godot/imported/wiwikiwi.atlas-73cbfc244373eed365d9f99dcde7ef7a.spatlas"
+
+[deps]
+
+source_file="res://Assets/Spine/wiwikiwi.atlas"
+dest_files=["res://.godot/imported/wiwikiwi.atlas-73cbfc244373eed365d9f99dcde7ef7a.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"
