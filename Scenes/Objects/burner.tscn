@@ -25,9 +25,10 @@ alpha_cut = 1
 texture = ExtResource("1_nlpp2")
 
 [node name="Decal" type="Decal" parent="." unique_id=441185935]
+layers = 512
 size = Vector3(3, 1, 3)
 texture_albedo = ExtResource("2_hlmkr")
-cull_mask = 1
+cull_mask = 512
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1517282591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)

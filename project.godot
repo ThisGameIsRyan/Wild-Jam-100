@@ -23,6 +23,7 @@ driver/output_latency=50
 [autoload]
 
 GlobalAudioPlayer="*uid://dofclsvp15eff"
+AnimationState="*uid://ce7wufd66hr4o"
 
 [display]
 
