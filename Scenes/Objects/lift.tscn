@@ -2,8 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bgejw20wle0tj" path="res://Scripts/lift.gd" id="1_smoqu"]
 [ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_wf2ht"]
+[ext_resource type="AudioStream" uid="uid://de6vorfraj6f1" path="res://Assets/Sounds/SFX/Custom/lift_up.ogg" id="2_6ctja"]
 [ext_resource type="ArrayMesh" uid="uid://yu7466d62aqn" path="res://Assets/Models/Meshes/lift_log_Cylinder.res" id="2_ob6qx"]
+[ext_resource type="AudioStream" uid="uid://bv45sty3cx7mw" path="res://Assets/Sounds/SFX/Custom/lift_down.ogg" id="3_j8avt"]
 [ext_resource type="PackedScene" uid="uid://dmg80mo4jeotl" path="res://Scenes/Decor/rope.tscn" id="4_3db5y"]
+[ext_resource type="ArrayMesh" uid="uid://ccmblo18p2r4p" path="res://Assets/Models/Meshes/lever_base.res" id="4_smoqu"]
+[ext_resource type="Texture2D" uid="uid://b1tkkt140vbku" path="res://Assets/Temp/bar.png" id="5_3db5y"]
+[ext_resource type="Script" uid="uid://c0toa8eoufka4" path="res://Scripts/lift_ramp.gd" id="9_j8avt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e5sko"]
+height = 0.4
+radius = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoqu"]
 albedo_texture = ExtResource("1_wf2ht")
@@ -18,17 +27,27 @@ points = PackedVector3Array(-1.5, 0, -1.5, 1.5, 0, 1.5, -1.5, 0, 1.5, 1.5, 0, -1
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ttues"]
 data = PackedVector3Array(-1.5, -1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, 1.5, -1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, -1.5, 1.5, 1.5, 1.5, 1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, -1.5, 1.5, 1.5, 1.5, 1.5, -1.5, 1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, -1.5, -1.5, 1.5, 1.5)
 
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_by716"]
+data = PackedVector3Array(0.5, 0, 1.5, -0.5, 0, 1.5, 0.5, 0, -1.5, -0.5, 0, 1.5, -0.5, 0, -1.5, 0.5, 0, -1.5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j8avt"]
+size = Vector2(1, 3)
+
 [node name="Lift" type="Node3D" unique_id=1623470758]
 script = ExtResource("1_smoqu")
+rope_up = ExtResource("2_6ctja")
+rope_down = ExtResource("3_j8avt")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=815269146]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.5, 2.1855698e-08)
+layers = 4
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_wf2ht")
 
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=2000649699]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 1.5, -2.1855698e-08)
+layers = 4
 shaded = true
 alpha_cut = 1
 texture = ExtResource("1_wf2ht")
@@ -37,9 +56,37 @@ texture = ExtResource("1_wf2ht")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 mesh = ExtResource("2_ob6qx")
 
+[node name="Lever" type="AnimatableBody3D" parent="." unique_id=572427124]
+collision_layer = 4
+collision_mask = 256
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="Lever" type="MeshInstance3D" parent="Lever" unique_id=1719447060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = ExtResource("4_smoqu")
+
+[node name="Pivot" type="Node3D" parent="Lever/Lever" unique_id=1468816830]
+transform = Transform3D(0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Lever/Lever/Pivot" unique_id=1619269177]
+transform = Transform3D(-4.371139e-08, -0.5, 0, 1, -2.1855694e-08, 0, 0, 0, 1, 0, 0.5, 0)
+layers = 4
+texture = ExtResource("5_3db5y")
+
+[node name="LeverCollider" type="CollisionShape3D" parent="Lever" unique_id=1579814311]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 1)
+shape = SubResource("CylinderShape3D_e5sko")
+
 [node name="Platform" type="AnimatableBody3D" parent="." unique_id=1096369086]
+collision_mask = 0
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Platform" unique_id=1278942331]
+layers = 4
 mesh = SubResource("PlaneMesh_ob6qx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=455773506]
@@ -61,3 +108,63 @@ disabled = true
 [node name="Rope4" parent="Platform/Ropes" unique_id=1165721533 instance=ExtResource("4_3db5y")]
 
 [node name="Rope5" parent="Platform/Ropes" unique_id=1435284834 instance=ExtResource("4_3db5y")]
+
+[node name="Ramps" type="Node3D" parent="Platform" unique_id=1818209877]
+
+[node name="MeshInstance3D" type="StaticBody3D" parent="Platform/Ramps" unique_id=1588772195]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 1.933, -0.25, 0)
+script = ExtResource("9_j8avt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/Ramps/MeshInstance3D" unique_id=1079451981]
+shape = SubResource("ConcavePolygonShape3D_by716")
+
+[node name="RayCast3D" type="RayCast3D" parent="Platform/Ramps/MeshInstance3D" unique_id=1538320849]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.49998903, 6.377697e-06, 0)
+target_position = Vector3(0, -5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/Ramps/MeshInstance3D" unique_id=1391520]
+mesh = SubResource("PlaneMesh_j8avt")
+
+[node name="MeshInstance3D2" type="StaticBody3D" parent="Platform/Ramps" unique_id=1830342926]
+transform = Transform3D(-0.8660254, -0.5, -8.742278e-08, -0.5, 0.8660254, 0, 7.5710346e-08, 4.371139e-08, -1, -1.933, -0.25, 0)
+script = ExtResource("9_j8avt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/Ramps/MeshInstance3D2" unique_id=732389117]
+shape = SubResource("ConcavePolygonShape3D_by716")
+
+[node name="RayCast3D" type="RayCast3D" parent="Platform/Ramps/MeshInstance3D2" unique_id=1889314069]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.49998903, 6.377697e-06, 0)
+target_position = Vector3(0, -5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/Ramps/MeshInstance3D2" unique_id=2134168755]
+mesh = SubResource("PlaneMesh_j8avt")
+
+[node name="MeshInstance3D3" type="StaticBody3D" parent="Platform/Ramps" unique_id=472648853]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, -1, -0.5, 0.8660254, 0, 0.8660254, 0.5, -4.371139e-08, 0, -0.25, 1.933)
+script = ExtResource("9_j8avt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/Ramps/MeshInstance3D3" unique_id=745438560]
+shape = SubResource("ConcavePolygonShape3D_by716")
+
+[node name="RayCast3D" type="RayCast3D" parent="Platform/Ramps/MeshInstance3D3" unique_id=46767872]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.49998903, 6.377697e-06, 0)
+target_position = Vector3(0, -5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/Ramps/MeshInstance3D3" unique_id=600584581]
+mesh = SubResource("PlaneMesh_j8avt")
+
+[node name="MeshInstance3D4" type="StaticBody3D" parent="Platform/Ramps" unique_id=1332541734]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, -4.371139e-08, 0, -0.25, -1.933)
+script = ExtResource("9_j8avt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform/Ramps/MeshInstance3D4" unique_id=2064785006]
+shape = SubResource("ConcavePolygonShape3D_by716")
+
+[node name="RayCast3D" type="RayCast3D" parent="Platform/Ramps/MeshInstance3D4" unique_id=345023837]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, -0.49998903, 6.377697e-06, 0)
+target_position = Vector3(0, -5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platform/Ramps/MeshInstance3D4" unique_id=1448159527]
+mesh = SubResource("PlaneMesh_j8avt")
+
+[node name="RopeSound" type="AudioStreamPlayer3D" parent="." unique_id=1072604032]

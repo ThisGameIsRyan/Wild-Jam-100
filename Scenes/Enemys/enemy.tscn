@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://o7dpnd0lqo80"]
+
+[ext_resource type="Texture2D" uid="uid://h5igmjqbm54f" path="res://Assets/Temp/devilhead.png" id="1_nntky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t27v0"]
+atlas = ExtResource("1_nntky")
+region = Rect2(3, 0, 58, 32)
+
+[node name="Sprite3D" type="Sprite3D" unique_id=834430109]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+layers = 16
+shaded = true
+texture_filter = 0
+texture = SubResource("AtlasTexture_t27v0")

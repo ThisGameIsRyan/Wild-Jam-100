@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b6nmv7vn0ait1"]
+
+[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_1c0ga"]
+[ext_resource type="Script" uid="uid://cyjddthhho8a4" path="res://Scripts/navigation_table.gd" id="1_6jnhc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6jnhc"]
+size = Vector3(2, 2, 0.5)
+
+[node name="NavigationTable" type="Node3D" unique_id=1410373365]
+script = ExtResource("1_6jnhc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=543731616]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=238464212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+shape = SubResource("BoxShape3D_6jnhc")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1590894189]
+transform = Transform3D(0.667, 0, 0, 0, 0.667, 0, 0, 0, 0.667, 0.5, 1, 0)
+layers = 4
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_1c0ga")

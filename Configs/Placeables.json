@@ -1,0 +1,109 @@
+{
+	"wood": {
+		"type": "tile",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "floor_wood.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 1.0
+		}
+	},
+	"pole": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "pole.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 1.0,
+			"stone": 1.0
+		}
+	},
+	"lift": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "lift.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 5.0,
+			"stone": 8.0
+		},
+		"offset": [
+			-2.0,
+			-1.0
+		],
+		"blocked_size_x": 5.0,
+		"blocked_tiles": [
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false,
+			false,
+			true,
+			true,
+			true,
+			false
+		]
+	},
+	"burner": {
+		"type": "object",
+		"categoty": "",
+		"has_proxy": false,
+		"scene_file": "burner.tscn",
+		"offset": [
+			-1.0,
+			-1.0
+		],
+		"blocked_size_x": 3.0,
+		"blocked_tiles": [
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false,
+			false
+		]
+	},
+	"navigation_table": {
+		"type": "object",
+		"categoty": "Base",
+		"has_proxy": true,
+		"scene_file": "navigation_table.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 4.0,
+			"stone": 1.0
+		},
+		"offset": [
+			0.0,
+			0.0
+		],
+		"blocked_size_x": 2.0,
+		"blocked_tiles": [
+			false,
+			false
+		]
+	},
+	"crossbow_tower": {
+		"type": "object",
+		"categoty": "Defense",
+		"has_proxy": true,
+		"scene_file": "crossbow_tower.tscn",
+		"icon_file": "",
+		"resources_req": {
+			"wood": 2.0,
+			"stone": 4.0
+		}
+	}
+}

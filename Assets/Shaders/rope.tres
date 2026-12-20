@@ -1,8 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dilosg1nas3d3"]
 
-[ext_resource type="Texture2D" uid="uid://fgcd82bum338" path="res://Assets/Temp/placeholder.png" id="1_3mg4u"]
+[ext_resource type="Texture2D" uid="uid://cbbd27dinx0lg" path="res://Assets/Sprites/rope.png" id="1_3mg4u"]
 
 [resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 cull_mode = 2
-albedo_color = Color(0.75, 0.55525, 0.44250003, 1)
 albedo_texture = ExtResource("1_3mg4u")

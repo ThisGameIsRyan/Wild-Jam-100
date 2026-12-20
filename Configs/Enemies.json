@@ -1,0 +1,10 @@
+{
+	"grunt": {
+		"health": 4.0,
+		"speed": 1.0,
+		"fly_height": 1.0,
+		"target_x": 0.0,
+		"target_y": 0.0,
+		"attack_range": 1.5
+	}
+}
