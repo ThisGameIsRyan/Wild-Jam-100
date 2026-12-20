@@ -131,6 +131,19 @@ func _physics_process(delta):
 	velocity.z = horizontalVelocity.z
 
 	move_and_slide()
+
+	if input_direction.x < 0.0:
+		AnimationState.is_facing_left = true
+	elif input_direction.x > 0.0:
+		AnimationState.is_facing_left = false
+		
+
+	if input_direction.length_squared() > 0.1 and AnimationState.is_idle:
+		AnimationState.is_idle = false
+		AnimationState.start_walk.emit()
+	elif input_direction.length_squared() <= 0.0 and !AnimationState.is_idle:
+		AnimationState.is_idle = true
+		AnimationState.start_idle.emit()
 	
 	# footstep audio
 	var moving := is_on_floor() and velocity.length() > 1
@@ -199,6 +212,10 @@ func ConnectItem(item: RigidBody3D) -> void:
 	item.sleeping = false
 	itemList.append(item)
 
+	# Play grab animation
+	if !AnimationState.is_pulling:
+		AnimationState.start_grab.emit()
+
 	var rope = rope_scene.instantiate()
 
 	# Set endpoints before adding to the scene
@@ -226,6 +243,10 @@ func RemoveItem() -> void:
 			max_distance = test_distance
 
 	itemList.remove_at(furthest_index)
+
+	if itemList.is_empty():
+		AnimationState.is_pulling = false
+		AnimationState.stop_grab.emit()
 
 	if not rope_list.is_empty():
 		var rope = rope_list.pop_at(furthest_index)
